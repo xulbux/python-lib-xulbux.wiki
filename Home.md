@@ -8,7 +8,7 @@ For the libraries latest changes, see the [change log](https://github.com/XulbuX
 
 # Installation
 
-Open a console and run the command.
+Open a console and run the command:
 ```css
 pip install XulbuX
 ```
