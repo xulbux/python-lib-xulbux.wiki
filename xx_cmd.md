@@ -1,4 +1,4 @@
-## `Cmd`
+# `Cmd`
 This class includes functions for logging and other actions within the console.
 
 <br>
