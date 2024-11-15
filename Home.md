@@ -214,7 +214,7 @@ Will print a nicely formatted log message.<br>
 The log message supports special formatting codes. For more detailed information about formatting codes, see the [`xx_format_codes` documentation](#xx_format_codes).
 <br>
 
-#### `Cmd.debug()` `Cmd.info()` `Cmd.done()` `Cmd.warn()` `Cmd.fail()` `Cmd.exit()`
+#### `Cmd.debug()`, `Cmd.info()`, `Cmd.done()`, `Cmd.warn()`, `Cmd.fail()`, `Cmd.exit()`
 -----------------------------------------------------------------------------------------
 These functions are all presets for the [`Cmd.log()`](#cmd-log) function, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Cmd.log()` function, with the two additional ones.<br>
 **Additional Params:**
