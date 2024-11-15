@@ -132,4 +132,4 @@ Like in the [`Cmd.log()`](#cmd-log) function, it is possible to use special form
 
 ### `Cmd.pwd_input()`
 This function almost works like the [`Cmd.restricted_input()`](#cmd-restricted_input) function, but it always hides the user's input.<br>
-It has no additional parameters.<br>
+It has no additional parameters.
