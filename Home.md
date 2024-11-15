@@ -1,17 +1,4 @@
-<div id="top" style="width:45px; height:45px; right:10px; top:10px; position:absolute">
-  <a href="#bottom"><abbr title="go to bottom" style="text-decoration:none">
-    <div style="
-      font-size: 2em;
-      font-weight: bold;
-      background: #88889845;
-      border-radius: 0.2em;
-      text-align: center;
-      justify-content: center;
-    "><span style="display:none">go to bottom </span>🠫</div>
-  </abbr></a>
-</div>
 <br>
-
 
 **$\color{#8085FF}\Huge\textsf{XulbuX}$**
 
