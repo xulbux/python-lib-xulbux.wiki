@@ -1,5 +1,3 @@
-# xx_color
-
 <br>
 
 ## `rgba()`
