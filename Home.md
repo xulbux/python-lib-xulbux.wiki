@@ -349,13 +349,13 @@ This function will replace all special space characters with normal spaces.<br>
 
 
 
-<br>
+<br id="bottom">
 <br>
 
 --------------------------------------------------------------
 [View this library on PyPI](https://pypi.org/project/XulbuX/)
 
-<div id="bottom" style="width:45px; height:45px; right:10px; position:absolute">
+<div style="width:45px; height:45px; right:10px; position:absolute">
   <a href="#top"><abbr title="go to top" style="text-decoration:none">
     <div style="
       font-size: 2em;
