@@ -1,5 +1,3 @@
-<br>
-
 ## `rgba()`
 
 An RGB/RGBA color: is a tuple of 3 integers, representing the red (`0`-`255`), green (`0`-`255`), and blue (`0`-`255`).<br>
