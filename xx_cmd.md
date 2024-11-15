@@ -49,7 +49,7 @@ So for the example command line from above, the function would return a dictiona
 
 <br>
 
-#### `Cmd.pause_exit()`
+### `Cmd.pause_exit()`
 
 Will print a prompt and then pause and/or exit the program.<br>
 **Params:**
