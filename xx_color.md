@@ -1,93 +1,77 @@
-## `rgba()`
+<br>
 
-An RGB/RGBA color: is a tuple of 3 integers, representing the red (`0`-`255`), green (`0`-`255`), and blue (`0`-`255`).<br>
-It also includes an optional 4th param, which is a float, that represents the alpha channel (`0.0`-`1.0`):
-```python
-rgba(
-    r: int,
-    g: int,
-    b: int,
-    a: float = None
-)
-```
-Includes methods:
-- `to_hsla()` to convert to HSL color
-- `to_hexa()` to convert to HEX color
-- `has_alpha()` to check if the color has an alpha channel
-- `lighten(amount)` to create a lighter version of the color
-- `darken(amount)` to create a darker version of the color
-- `saturate(amount)` to increase color saturation
-- `desaturate(amount)` to decrease color saturation
-- `rotate(degrees)` to rotate the hue by degrees
-- `invert()` to get the inverse color
-- `grayscale()` to convert to grayscale
-- `blend(other, ratio)` to blend with another color
-- `is_dark()` to check if the color is considered dark
-- `is_light()` to check if the color is considered light
-- `is_grayscale()` to check if the color is grayscale
-- `is_opaque()` to check if the color has no transparency
-- `with_alpha(alpha)` to create a new color with different alpha
-- `complementary()` to get the complementary color
+**$\color{#8085FF}\Huge\textsf{XulbuX}$**
+
+-------------------------------------------------------------
+
+**$\color{#8085FF}\textsf{XulbuX}$** is a library which includes a lot of really helpful classes, types and functions.<br>
+For the libraries latest changes, see the [change log](https://github.com/XulbuX-dev/Python/blob/main/Libraries/XulbuX/CHANGELOG.md).
 
 <br>
 
-## `hsla()`
+# Installation
 
-A HSL/HSLA color: is a tuple of 3 integers, representing hue (`0`-`360`), saturation (`0`-`100`), and lightness (`0`-`100`).<br>
-It also includes an optional 4th param, which is a float, that represents the alpha channel (`0.0`-`1.0`).\n
-```python
-hsla(
-    h: int,
-    s: int,
-    l: int,
-    a: float = None
-)
+Open a console and run the command:
+```css
+pip install XulbuX
 ```
-Includes methods:
-- `to_rgba()` to convert to RGB color
-- `to_hexa()` to convert to HEX color
-- `has_alpha()` to check if the color has an alpha channel
-- `lighten(amount)` to create a lighter version of the color
-- `darken(amount)` to create a darker version of the color
-- `saturate(amount)` to increase color saturation
-- `desaturate(amount)` to decrease color saturation
-- `rotate(degrees)` to rotate the hue by degrees
-- `invert()` to get the inverse color
-- `grayscale()` to convert to grayscale
-- `blend(other, ratio)` to blend with another color
-- `is_dark()` to check if the color is considered dark
-- `is_light()` to check if the color is considered light
-- `is_grayscale()` to check if the color is grayscale
-- `is_opaque()` to check if the color has no transparency
-- `with_alpha(alpha)` to create a new color with different alpha
-- `complementary()` to get the complementary color
+This should install the latest version of the library, along with some other required libraries.<br>
+To upgrade the library (*if there is a new release*) run the following command in your console:
+```css
+pip install --upgrade XulbuX
+```
 
 <br>
 
-## `hexa()`
+# Usage
 
-A HEX color: is a string representing a hexadecimal color code with optional alpha channel.
+This imports the full library under the alias `xx`, so it"s classes, types and functions are accessible with `xx.Class.method()`, `xx.type()` and `xx.function()`:
 ```python
-hexa(
-    color: str | int
-)
+import XulbuX as xx
 ```
-Supports formats: RGB, RGBA, RRGGBB, RRGGBBAA (*with or without prefix*)<br>
-Includes methods:
-- `to_rgba()` to convert to RGB color
-- `to_hsla()` to convert to HSL color
-- `has_alpha()` to check if the color has an alpha channel
-- `lighten(amount)` to create a lighter version of the color
-- `darken(amount)` to create a darker version of the color
-- `saturate(amount)` to increase color saturation
-- `desaturate(amount)` to decrease color saturation
-- `rotate(degrees)` to rotate the hue by degrees
-- `invert()` to get the inverse color
-- `grayscale()` to convert to grayscale
-- `blend(other, ratio)` to blend with another color
-- `is_dark()` to check if the color is considered dark
-- `is_light()` to check if the color is considered light
-- `is_grayscale()` to check if the color is grayscale
-- `is_opaque()` to check if the color has no transparency
-- `with_alpha(alpha)` to create a new color with different alpha
-- `complementary()` to get the complementary color
+So you don"t have to write `xx` in front of the library"s types, you can import them directly:
+```python
+from XulbuX import rgba, hsla, hexa
+```
+
+<br>
+
+# Modules
+
+- [xx_color](xx_color.md)
+- [xx_cmd](xx_cmd.md)
+- [xx_code](xx_code.md)
+
+
+<br>
+
+### `String.normalize_spaces()`
+
+This function will replace all special space characters with normal spaces.<br>
+**Params:**
+- <code>code: *str*</code> the string to normalize
+- <code>tab_spaces: *int*</code> the amount of spaces to replace tab characters with (*default* `4`)
+
+**Returns:** the normalized string
+<br>
+
+
+
+<br id="bottom">
+<br>
+
+--------------------------------------------------------------
+[View this library on PyPI](https://pypi.org/project/XulbuX/)
+
+<div style="width:45px; height:45px; right:10px; position:absolute">
+  <a href="#top"><abbr title="go to top" style="text-decoration:none">
+    <div style="
+      font-size: 2em;
+      font-weight: bold;
+      background: #88889845;
+      border-radius: 0.2em;
+      text-align: center;
+      justify-content: center;
+    "><span style="display:none">go to top </span>🠩</div>
+  </abbr></a>
+</div>
