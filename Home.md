@@ -38,11 +38,13 @@ from XulbuX import rgba, hsla, hexa
 
 # Modules
 
-### [`xx_cmd`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_cmd) | all sorts of actions related to the console (pretty logging, advanced inputs, ...)
-### [`xx_code`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_code) | code-string operations (*changing the indent, finding function calls, ...*)
-### [`xx_color`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_color) | everything around colors (*converting, blending, searching colors in strings, ...*)
-### [`xx_data`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_data) | operations with data structures (*compare, generate path ID's, pretty print/format, ...*)
-<!-- #### [xx_string](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_string) | helpful actions when working with strings. -->
+| | |
+| :--------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------- |
+| <h4>[`xx_cmd`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_cmd)</h4>       | all sorts of actions related to the console (pretty logging, advanced inputs, ...)        |
+| <h4>[`xx_code`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_code)</h4>     | code-string operations (*changing the indent, finding function calls, ...*)               |
+| <h4>[`xx_color`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_color)</h4>   | everything around colors (*converting, blending, searching colors in strings, ...*)       |
+| <h4>[`xx_data`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_data)</h4>     | operations with data structures (*compare, generate path ID's, pretty print/format, ...*) |
+| <h4>[`xx_string`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_string)</h4> | helpful actions when working with strings. (*normalize, escape, decompose, ...*)          |
 
 
 
