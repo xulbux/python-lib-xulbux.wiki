@@ -40,31 +40,31 @@ from XulbuX import rgba, hsla, hexa
 
 <table>
   <tr>
-    <td style="text-align: center;">
+    <td style="text-align:center">
       <h3><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_cmd"><code>xx_cmd</code></a></h3>
     </td>
     <td>all sorts of actions related to the console (pretty logging, advanced inputs, ...)</td>
   </tr>
   <tr>
-    <td style="text-align: center;">
+    <td style="text-align:center">
       <h3><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_code"><code>xx_code</code></a></h3>
     </td>
     <td>code-string operations (<em>changing the indent, finding function calls, ...</em>)</td>
   </tr>
   <tr>
-    <td style="text-align: center;">
+    <td style="text-align:center">
       <h3><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_color"><code>xx_color</code></a></h3>
     </td>
     <td>everything around colors (<em>converting, blending, searching colors in strings, ...</em>)</td>
   </tr>
   <tr>
-    <td style="text-align: center;">
+    <td style="text-align:center">
       <h3><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_data"><code>xx_data</code></a></h3>
     </td>
     <td>operations with data structures (<em>compare, generate path ID's, pretty print/format, ...</em>)</td>
   </tr>
   <tr>
-    <td style="text-align: center;">
+    <td style="text-align:center">
       <h3><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_string"><code>xx_string</code></a></h3>
     </td>
     <td>helpful actions when working with strings. (<em>normalize, escape, decompose, ...</em>)</td>
