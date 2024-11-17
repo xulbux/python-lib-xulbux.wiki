@@ -38,11 +38,11 @@ from XulbuX import rgba, hsla, hexa
 
 # Modules
 
-### [`xx_cmd`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_cmd)
-### [`xx_code`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_code)
-### [`xx_color`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_color)
-### [`xx_data`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_data)
-<!-- #### [xx_string](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_string) -->
+### [`xx_cmd`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_cmd) | all sorts of actions related to the console (pretty logging, advanced inputs, ...)
+### [`xx_code`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_code) | code-string operations (*changing the indent, finding function calls, ...*)
+### [`xx_color`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_color) | everything around colors (*converting, blending, searching colors in strings, ...*)
+### [`xx_data`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_data) | operations with data structures (*compare, generate path ID's, pretty print/format, ...*)
+<!-- #### [xx_string](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_string) | helpful actions when working with strings. -->
 
 
 
