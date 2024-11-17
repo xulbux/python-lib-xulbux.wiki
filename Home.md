@@ -38,7 +38,7 @@ from XulbuX import rgba, hsla, hexa
 
 # Modules
 
-| <div style="width:0; height:0"></div>                                                    | <div style="width:0; height:0"></div>                                                     |
+| | |
 | :--------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------- |
 | <h3>[`xx_cmd`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_cmd)</h3>       | all sorts of actions related to the console (pretty logging, advanced inputs, ...)        |
 | <h3>[`xx_code`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_code)</h3>     | code-string operations (*changing the indent, finding function calls, ...*)               |
