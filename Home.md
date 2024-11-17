@@ -5,7 +5,7 @@
 -------------------------------------------------------------
 
 **$\color{#8085FF}\textsf{XulbuX}$** is a library which includes a lot of really helpful classes, types and functions.<br>
-For the libraries latest changes, see the [change log](https://github.com/XulbuX-dev/Python/blob/main/Libraries/XulbuX/CHANGELOG.md).
+For the libraries latest changes, see the [change log](https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/CHANGELOG.md).
 
 <br>
 
@@ -25,11 +25,11 @@ pip install --upgrade XulbuX
 
 # Usage
 
-This imports the full library under the alias `xx`, so it"s classes, types and functions are accessible with `xx.Class.method()`, `xx.type()` and `xx.function()`:
+This imports the full library under the alias `xx`, so it's classes, types and functions are accessible with `xx.Class.method()`, `xx.type()` and `xx.function()`:
 ```python
 import XulbuX as xx
 ```
-So you don"t have to write `xx` in front of the library"s types, you can import them directly:
+So you don't have to write `xx` in front of the library's types, you can import them directly:
 ```python
 from XulbuX import rgba, hsla, hexa
 ```
