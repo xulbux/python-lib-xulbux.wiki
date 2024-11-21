@@ -1,11 +1,11 @@
 # `Data`
-This class includes functions, used to work with lists, tuples, sets, frozensets and dictionaries.<br>
+This class includes methods, used to work with lists, tuples, sets, frozensets and dictionaries.<br>
 
 <br>
 
 ### `Data.chars_count()`
 
-This function will return the sum of the amount of all the characters (*including the keys if it's a dictionary*) in data.<br>
+This method will return the sum of the amount of all the characters (*including the keys if it's a dictionary*) in data.<br>
 **Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to count the characters in<br>
 **Returns:** the sum of the amount of all the characters
 
@@ -13,7 +13,7 @@ This function will return the sum of the amount of all the characters (*includin
 
 ### `Data.strip()`
 
-This function will remove all leading and trailing whitespaces from data items.<br>
+This method will remove all leading and trailing whitespaces from data items.<br>
 **Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to strip<br>
 **Returns:** the stripped data
 
@@ -21,7 +21,7 @@ This function will remove all leading and trailing whitespaces from data items.<
 
 ### `Data.remove_empty_items()`
 
-This function will remove empty items from data.<br>
+This method will remove empty items from data.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to remove empty items from
 - <code>spaces_are_empty: *bool* = False</code> whether to count items with only spaces as empty
@@ -32,7 +32,7 @@ This function will remove empty items from data.<br>
 
 ### `Data.remove_duplicates()`
 
-This function will remove duplicate items from data.<br>
+This method will remove duplicate items from data.<br>
 **Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to remove duplicates from<br>
 **Returns:** the data with the duplicates removed
 
@@ -40,7 +40,7 @@ This function will remove duplicate items from data.<br>
 
 ### <span id="data-removecomments">`Data.remove_comments()`</span>
 
-This function will remove custom defined comments from the data's keys, items and values.<br>
+This method will remove custom defined comments from the data's keys, items and values.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to remove comments from
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment
@@ -95,7 +95,7 @@ For `key3`, since all its values are just comments, the key will still exist, bu
 
 ### `Data.is_equal()`
 
-This function will check if two data structures are equal (*comments not ignored*).<br>
+This method will check if two data structures are equal (*comments not ignored*).<br>
 **Params:**
 - <code>data1: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the first data structure to compare
 - <code>data2: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the second data structure to compare
@@ -110,7 +110,7 @@ This function will check if two data structures are equal (*comments not ignored
 
 ### <span id="data-getpathid">`Data.get_path_id()`</span>
 
-This function generates a unique ID based on the path to a specific value within a nested data structure.<br>
+This method generates a unique ID based on the path to a specific value within a nested data structure.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to get the path ID from
 - <code>value_paths: *str* | *list*[*str*]</code> the path/s to the value/s to be updated
@@ -141,7 +141,7 @@ The `path_sep` parameter is the separator between the keys/indexes in the value 
 
 ### `Data.get_value_by_path_id()`
 
-This function tries to retrieve a value, using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
+This method tries to retrieve a value, using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to get the value from
 - <code>path_id: *str*</code> the path ID to get the value from
@@ -153,7 +153,7 @@ This function tries to retrieve a value, using the provided path ID (*generated 
 
 ### `Data.set_value_by_path_id()`
 
-This function updates a value (*or a list of values*), using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
+This method updates a value (*or a list of values*), using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to update
 - <code>update_values: *str* | *list*[*str*]</code> the path ID/s along with the new value/s to be inserted
@@ -181,7 +181,7 @@ The `sep` parameter is the separator between the path ID and the new value. In t
 
 ### `Data.print()`
 
-This function prints a nested data structure in a nicely formatted way.<br>
+This method prints a nested data structure in a nicely formatted way.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to print
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
@@ -194,7 +194,7 @@ This function prints a nested data structure in a nicely formatted way.<br>
 
 ### `Data.to_str()`
 
-This function converts a nested data structure into a nicely formatted string.<br>
+This method converts a nested data structure into a nicely formatted string.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to convert
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
