@@ -9,35 +9,43 @@
 - [Source Code](https://github.com/XulbuX-dev/PythonLibraryXulbuX/tree/main/src)
 
 
-<h2>Classifiers</h2>
+<h3>Classifiers</h3>
 
-<h3>Intended Audience:</h3>
 <ul>
-  <li>Developers</li>
+  <li>Intended Audience:
+    <ul>
+      <li>Developers</li>
+    </ul>
+  </li>
+  <li>License:
+    <ul>
+      <li>OSI Approved</li>
+      <li>MIT License</li>
+    </ul>
+  </li>
+  <li>Operating Systems:
+    <ul>
+      <li>Full Library: OS Independent</li>
+    </ul>
+  </li>
+  <li>Programming Language:
+    <ul>
+      <li>Python 3</li>
+      <li>Python 3.10</li>
+      <li>Python 3.11</li>
+      <li>Python 3.12</li>
+      <li>Python 3.13</li>
+    </ul>
+  </li>
+  <li>Topics:
+    <ul>
+      <li>Software Development</li>
+      <li>Libraries</li>
+      <li>Python Modules</li>
+    </ul>
+  </li>
 </ul>
-<h3>License:</h3>
-<ul>
-  <li>OSI Approved</li>
-  <li>MIT License</li>
-</ul>
-<h3>Operating Systems:</h3>
-<ul>
-  <li>Full Library: OS Independent</li>
-</ul>
-<h3>Programming Language:</h3>
-<ul>
-  <li>Python 3</li>
-  <li>Python 3.10</li>
-  <li>Python 3.11</li>
-  <li>Python 3.12</li>
-  <li>Python 3.13</li>
-</ul>
-<h3>Topics:</h3>
-<ul>
-  <li>Software Development</li>
-  <li>Libraries</li>
-  <li>Python Modules</li>
-</ul>
+
 
 <br>
 
