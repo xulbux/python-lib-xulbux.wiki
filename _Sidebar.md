@@ -31,7 +31,7 @@
       <li>Full Library: OS Independent</li>
     </ul>
   </li>
-  <li><b>Programming Language:</b>
+  <li><b>Supported Python Versions:</b>
     <ul>
       <li>Python 3</li>
       <li>Python 3.10</li>
