@@ -1,5 +1,5 @@
-# 🚧 WIP: This Markdown is Under Construction! 🚧
-*Hang tight while I hammer away at the details!*
+# 🚧 **WIP** This Markdown is Under Construction! 🚧
+*Hang tight while we hammer away at the details!*
 
 <br>
 <br>
