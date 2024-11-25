@@ -3,10 +3,12 @@
 
 <h3>Project Links</h3>
 
-- [Bug Reports](https://github.com/XulbuX-dev/PythonLibraryXulbuX/issues)
-- [Changelog](https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/CHANGELOG.md)
-- [Homepage](https://github.com/XulbuX-dev/PythonLibraryXulbuX)
-- [Source Code](https://github.com/XulbuX-dev/PythonLibraryXulbuX/tree/main/src)
+<ul>
+  <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/issues">Bug Reports</a></li>
+  <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/CHANGELOG.md">Changelog</a></li>
+  <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX">Homepage</a></li>
+  <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/tree/main/src">Source Code</a></li>
+</ul>
 
 
 <h3>Classifiers</h3>
