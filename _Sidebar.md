@@ -10,24 +10,34 @@
 
 
 <h2>Classifiers</h2>
-<h3>Intended Audience:</h3>
-- Developers
-<h3>License:</h3>
-- OSI Approved
-- MIT License
-<h3>Operating Systems:</h3>
-- Full Library: OS Independent
-<h3>Programming Language:</h3>
-- Python 3
-- Python 3.10
-- Python 3.11
-- Python 3.12
-- Python 3.13
-<h3>Topics:</h3>
-- Software Development
-- Libraries
-- Python Modules
 
+<h3>Intended Audience:</h3>
+<ul>
+  <li>Developers</li>
+</ul>
+<h3>License:</h3>
+<ul>
+  <li>OSI Approved</li>
+  <li>MIT License</li>
+</ul>
+<h3>Operating Systems:</h3>
+<ul>
+  <li>Full Library: OS Independent</li>
+</ul>
+<h3>Programming Language:</h3>
+<ul>
+  <li>Python 3</li>
+  <li>Python 3.10</li>
+  <li>Python 3.11</li>
+  <li>Python 3.12</li>
+  <li>Python 3.13</li>
+</ul>
+<h3>Topics:</h3>
+<ul>
+  <li>Software Development</li>
+  <li>Libraries</li>
+  <li>Python Modules</li>
+</ul>
 
 <br>
 
