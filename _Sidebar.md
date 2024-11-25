@@ -3,11 +3,31 @@
 
 <h3>Project Links</h3>
 
-- [Homepage](https://github.com/XulbuX-dev/PythonLibraryXulbuX)
 - [Bug Reports](https://github.com/XulbuX-dev/PythonLibraryXulbuX/issues)
-- [Documentation](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki)
-- [Source Code](https://github.com/XulbuX-dev/PythonLibraryXulbuX/tree/main/src)
 - [Changelog](https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/CHANGELOG.md)
+- [Homepage](https://github.com/XulbuX-dev/PythonLibraryXulbuX)
+- [Source Code](https://github.com/XulbuX-dev/PythonLibraryXulbuX/tree/main/src)
+
+
+<h2>Classifiers</h2>
+<h3>Intended Audience:</h3>
+- Developers
+<h3>License:</h3>
+- OSI Approved
+- MIT License
+<h3>Operating Systems:</h3>
+- Full Library: OS Independent
+<h3>Programming Language:</h3>
+- Python 3
+- Python 3.10
+- Python 3.11
+- Python 3.12
+- Python 3.13
+<h3>Topics:</h3>
+- Software Development
+- Libraries
+- Python Modules
+
 
 <br>
 
