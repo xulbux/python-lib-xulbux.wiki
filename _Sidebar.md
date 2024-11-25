@@ -1,0 +1,1 @@
+★ A Python Library by XulbuX ★
