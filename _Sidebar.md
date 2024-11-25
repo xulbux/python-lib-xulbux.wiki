@@ -1,3 +1,3 @@
-<h2>★ <em>A Python Library by</em> <a href="https://github.com/XulbuX-dev"><b>XulbuX</b></a> ★</h2>
+<h2>★ <em>Python Library by</em> <a href="https://github.com/XulbuX-dev"><b>XulbuX</b></a> ★</h2>
 
 ![The XulbuX Logo](https://github.com/XulbuX-dev/XulbuX-dev/blob/main/img/XulbuX.svg?raw=true)
