@@ -1,4 +1,4 @@
-# 🚧 **WIP** This Markdown is Under Construction! 🚧
+# 🚧 **WIP**: This Markdown is Under Construction! 🚧
 *Hang tight while we hammer away at the details!*
 
 <br>
