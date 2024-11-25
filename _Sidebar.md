@@ -33,7 +33,6 @@
   </li>
   <li><b>Supported Python Versions:</b>
     <ul>
-      <li>Python 3</li>
       <li>Python 3.10</li>
       <li>Python 3.11</li>
       <li>Python 3.12</li>
@@ -49,6 +48,15 @@
   </li>
 </ul>
 
+
+<h3>Testing and Formatting</h3>
+
+<ul>
+  <li><a href="https://pypi.org/project/pytest/">pytest</a></li>
+  <li><a href="https://pypi.org/project/black/">black</a></li>
+  <li><a href="https://pypi.org/project/flake8/">flake8</a></li>
+  <li><a href="https://pypi.org/project/isort/">isort</a></li>
+</ul>
 
 <br>
 
