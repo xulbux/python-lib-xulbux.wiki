@@ -1,1 +1,0 @@
-[View this library on PyPI](https://pypi.org/project/XulbuX/)
