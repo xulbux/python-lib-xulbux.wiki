@@ -10,7 +10,9 @@
 - [Changelog](https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/CHANGELOG.md)
 
 
-<h3><a href="https://pypi.org/project/XulbuX/">View this library on PyPI</a></h3>
-
-
 [![The XulbuX Logo](https://github.com/XulbuX-dev/XulbuX-dev/blob/main/img/XulbuX.svg?raw=true)](https://github.com/XulbuX-dev)
+
+<br>
+
+----------------------------------------------------------------------------------
+<h3><a href="https://pypi.org/project/XulbuX/">View this library on PyPI</a></h3>
