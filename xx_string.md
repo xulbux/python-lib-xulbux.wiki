@@ -1,7 +1,6 @@
-# 🚧 **WIP**: This Markdown is Under Construction! 🚧
+# 🚧 **WIP**: This page is under construction! 🚧
 *Hang tight while we hammer away at the details!*
 
-<br>
 <br>
 
 ### `normalize_spaces()`
@@ -11,6 +10,6 @@ This method will replace all special space characters with normal spaces.<br>
 - <code>code: *str*</code> the string to normalize
 - <code>tab_spaces: *int*</code> the amount of spaces to replace tab characters with (*default* `4`)
 
-**Returns:** the normalized string
+**Returns:** the string with all spaces normalized
 
 <br>

@@ -39,13 +39,15 @@ So for the example command line from above, the method would return a dictionary
 
 ### `user()`
 
-**Returns:** the username of the user of the current console session
+**Params:** *no parameters*<br>
+**Returns:** the username of the user of the current console session
 
 <br>
 
 ### `is_admin()`
 
-**Returns:** `True` if the current console session is run as administrator and `False` otherwise
+**Params:** *no parameters*<br>
+**Returns:** `True` if the current console session is run as administrator and `False` otherwise
 
 <br>
 
@@ -59,11 +61,15 @@ Will print a prompt and then pause and/or exit the program.<br>
 - <code>exit_code: *int*</code> the exit code to use if `exit` is true
 - <code>reset_ansi: *bool*</code> whether to reset the ANSI codes after the message was printed
 
+**Returns:** *no return value*
+
 <br>
 
 ### `cls()`
 
-Will clear the console in addition to completely resetting the ANSI formats.
+Will clear the console in addition to completely resetting the ANSI formats.<br>
+**Params:** *no parameters*<br>
+**Returns:** *no return value*
 
 <br>
 
@@ -79,6 +85,8 @@ Will print a nicely formatted log message.<br>
 - <code>default_color: *hexa*|*rgba*</code> the default color of the log message
 The log message supports special formatting codes. For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_format_codes).
 
+**Returns:** *no return value*
+
 <br>
 
 ### `debug()`, `info()`, `done()`, `warn()`, `fail()`, `exit()`
@@ -87,6 +95,8 @@ These methods are all presets for the [`Console.log()`](#cmd-log) method, with t
 **Additional Params:**
 - <code>pause: *bool*</code> whether to pause the program at the message or not (*different default depending on the log preset*)
 - <code>exit: *bool*</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
+
+**Returns:** *no return value*
 
 <br>
 
@@ -118,7 +128,7 @@ This method acts like a standard Python `input()` with the advantage, that you c
 - reset the ANSI formatting codes after the user continues
 
 Like in the [`Console.log()`](#cmd-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
-**Params:**
+<span id="cmd-restrictedinput-params">**Params:**</span>
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>allowed_chars: *str*</code> the allowed text characters the user can type (*default is all characters*)
 - <code>min_length: *int*</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
@@ -126,10 +136,11 @@ Like in the [`Console.log()`](#cmd-log) method, it is possible to use special fo
 - <code>mask_char: *str*</code> the mask character to hide the user's input
 - <code>reset_ansi: *bool*</code> whether to reset the ANSI formatting codes after the user continues
 
-**Returns:** the user's entry as a string
+**Returns:** the user's entry as a string
 
 <br>
 
 ### `pwd_input()`
+
 This method almost works like the [`Console.restricted_input()`](#cmd-restrictedinput) method, but it always hides the user's input.<br>
-It has no additional parameters.
+ ⇾ *no additional [parameters](#cmd-restrictedinput-params)*

@@ -6,16 +6,16 @@ This class includes methods, used to work with lists, tuples, sets, frozensets a
 ### `chars_count()`
 
 This method will return the sum of the amount of all the characters (*including the keys if it's a dictionary*) in data.<br>
-**Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to count the characters in<br>
-**Returns:** the sum of the amount of all the characters
+**Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to count the characters in<br>
+**Returns:** the sum of the amount of all the characters
 
 <br>
 
 ### `strip()`
 
 This method will remove all leading and trailing whitespaces from data items.<br>
-**Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to strip<br>
-**Returns:** the stripped data
+**Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to strip<br>
+**Returns:** the stripped data
 
 <br>
 
@@ -26,15 +26,15 @@ This method will remove empty items from data.<br>
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to remove empty items from
 - <code>spaces_are_empty: *bool* = False</code> whether to count items with only spaces as empty
 
-**Returns:** the data with the empty items removed
+**Returns:** the data with the empty items removed
 
 <br>
 
 ### `remove_duplicates()`
 
 This method will remove duplicate items from data.<br>
-**Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to remove duplicates from<br>
-**Returns:** the data with the duplicates removed
+**Param:** <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data to remove duplicates from<br>
+**Returns:** the data with the duplicates removed
 
 <br>
 
@@ -47,7 +47,7 @@ This method will remove custom defined comments from the data's keys, items and 
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment
 - <code>comment_sep: *str* = ""</code> a string with which a comment will be replaced, if it is in the middle of a string
 
-**Returns:** the data with the comments removed
+**Returns:** the data with the comments removed
 
 **Example:**
 ```python
@@ -104,7 +104,7 @@ This method will check if two data structures are equal (*comments not ignored*)
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
 
-**Returns:** `True` if the data structures are equal, `False` otherwise
+**Returns:** `True` if the data structures are equal, `False` otherwise
 
 <br>
 
@@ -119,7 +119,7 @@ This method generates a unique ID based on the path to a specific value within a
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
 - <code>ignore_not_found: *bool* = False</code> if `True`, will not raise an exception if a path from `value_paths` is not found and instead return `None`
 
-**Returns:** the generated path ID/s
+**Returns:** the generated path ID/s
 
 <span id="data-getpathid-valuepaths">**Value Paths:**</span><br>
 To more easily explain `value_paths`, we'll take this data structure for an example:
@@ -147,7 +147,7 @@ This method tries to retrieve a value, using the provided path ID (*generated wi
 - <code>path_id: *str*</code> the path ID to get the value from
 - <code>get_key: *bool* = False</code> whether to return the value's key instead of the value itself
 
-**Returns:** the value (*or key*) from the path ID location, as long as the structure of `data` hasn't changed since creating the path ID to that value.
+**Returns:** the value (*or key*) from the path ID location, as long as the structure of `data` hasn't changed since creating the path ID to that value.
 
 <br>
 
@@ -159,7 +159,7 @@ This method updates a value (*or a list of values*), using the provided path ID 
 - <code>update_values: *str* | *list*[*str*]</code> the path ID/s along with the new value/s to be inserted
 - <code>sep: *str* = "::"</code> the separator to separate the path ID/s and the new value/s
 
-**Returns:** the updated data structure
+**Returns:** the updated data structure
 
 <span id="data-setvaluebypathid-updatevalues">**Update Values:**</span><br>
 The `update_values` parameter is a combination of the path ID and the new value to be inserted at the location, that ID points to.<br>
@@ -190,6 +190,8 @@ This method prints a nested data structure in a nicely formatted way.<br>
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>as_json: *bool* = False</code> whether to print the data structure in JSON format
 
+**Returns:** *no return value*
+
 <br>
 
 ### `to_str()`
@@ -202,6 +204,8 @@ This method converts a nested data structure into a nicely formatted string.<br>
 - <code>sep: *str* = ", "</code> the separator to use inside of the formatted data structure
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>as_json: *bool* = False</code> whether to format the data structure in JSON format
+
+**Returns:** the formatted data structure as a string
 
 <span id="data-tostr-compactness">**Compactness:**</span><br>
 The `compactness` parameter can be set to three different levels:<br>

@@ -6,8 +6,8 @@ This class includes methods to work with the PATH variable from environment vari
 ### `paths()`
 
 This method will return the PATH variable as a string or a list with the separated paths.<br>
-**Param:** <code>as_list: *bool* = False</code> whether to return the paths as a list or a string<br>
-**Returns:** the PATH variable as a string or a list
+**Param:** <code>as_list: *bool* = False</code> whether to return the paths as a list or a string<br>
+**Returns:** the PATH variable as a string or a list
 
 <br>
 
@@ -19,7 +19,7 @@ This method will check if a path is present in the PATH variable.<br>
 - <code>cwd: *bool* = False</code> whether to check if CWD path is present<br>
 - <code>base_dir: *bool* = False</code> whether to check if the base directory path is present
 
-**Returns:** `True` if the path is present in the PATH variable, `False` otherwise
+**Returns:** `True` if the path is present in the PATH variable, `False` otherwise
 
 <br>
 
@@ -31,6 +31,8 @@ This method will add a path to the PATH variable (*if it's not already present*)
 - <code>cwd: *bool* = False</code> whether to add the current working directory path<br>
 - <code>base_dir: *bool* = False</code> whether to add the base directory path
 
+**Returns:** *no return value*
+
 <br>
 
 ### `remove_path()`
@@ -40,3 +42,5 @@ This method will remove a path from the PATH variable (*if it's present*).<br>
 - <code>path: *str* = None</code> the path to remove<br>
 - <code>cwd: *bool* = False</code> whether to remove the current working directory path<br>
 - <code>base_dir: *bool* = False</code> whether to remove the base directory path
+
+**Returns:** *no return value*
