@@ -48,3 +48,22 @@ from xulbux import rgba, hsla, hexa
 <!--
 | <h3>[`xx_string`](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_string)</h3>     | helpful actions when working with strings. (*normalize, escape, decompose, ...*)          |
 -->
+
+
+
+<br>
+<br>
+
+--------------------------------------------------------------
+<div style="width:45px; height:45px; right:10px; position:absolute">
+  <a href="#top"><abbr title="go to top" style="text-decoration:none">
+    <div style="
+      font-size: 2em;
+      font-weight: bold;
+      background: #88889845;
+      border-radius: 0.2em;
+      text-align: center;
+      justify-content: center;
+    "><span style="display:none">go to top </span>🠩</div>
+  </abbr></a>
+</div>
