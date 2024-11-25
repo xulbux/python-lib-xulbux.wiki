@@ -7,6 +7,7 @@
   <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/issues">Bug Reports</a></li>
   <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/CHANGELOG.md">Changelog</a></li>
   <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX">Homepage</a></li>
+  <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/blob/main/LICENSE">License</a></li>
   <li><a href="https://github.com/XulbuX-dev/PythonLibraryXulbuX/tree/main/src">Source Code</a></li>
 </ul>
 
