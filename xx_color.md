@@ -130,8 +130,8 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *rgba*</code> the color to blend with<br>
-- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)<br>
+- <code>other: *rgba*</code> the color to blend with
+- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `rgba()` color
@@ -327,8 +327,8 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *rgba*</code> the color to blend with<br>
-- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)<br>
+- <code>other: *rgba*</code> the color to blend with
+- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `hsla()` color
@@ -525,8 +525,8 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *rgba*</code> the color to blend with<br>
-- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)<br>
+- <code>other: *rgba*</code> the color to blend with
+- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `hexa()` color

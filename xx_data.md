@@ -99,7 +99,7 @@ This method will check if two data structures are equal (*comments not ignored*)
 **Params:**
 - <code>data1: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the first data structure to compare
 - <code>data2: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the second data structure to compare
-- <code>ignore_paths: *str* | *list*[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#data-getpathid-valuepaths))
+- <code>ignore_paths: *str* | list[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#data-getpathid-valuepaths))
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#data-getpathid-valuepaths))
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
@@ -113,7 +113,7 @@ This method will check if two data structures are equal (*comments not ignored*)
 This method generates a unique ID based on the path to a specific value within a nested data structure.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to get the path ID from
-- <code>value_paths: *str* | *list*[*str*]</code> the path/s to the value/s to be updated
+- <code>value_paths: *str* | list[*str*]</code> the path/s to the value/s to be updated
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
@@ -156,7 +156,7 @@ This method tries to retrieve a value, using the provided path ID (*generated wi
 This method updates a value (*or a list of values*), using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
 **Params:**
 - <code>data: *list* | *tuple* | *set* | *frozenset* | *dict*</code> the data structure to update
-- <code>update_values: *str* | *list*[*str*]</code> the path ID/s along with the new value/s to be inserted
+- <code>update_values: *str* | list[*str*]</code> the path ID/s along with the new value/s to be inserted
 - <code>sep: *str* = "::"</code> the separator to separate the path ID/s and the new value/s
 
 **Returns:** the updated data structure
