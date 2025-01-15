@@ -606,7 +606,7 @@ This method will confirm if the given color is a valid RGBA color.<br>
 
 ### `is_valid_hsla()`
 
-This method  will confirm if the given color is a valid HSLA color.<br>
+This method will confirm if the given color is a valid HSLA color.<br>
 **Params:**
 - <code>color: *str* | *list* | *tuple* | *dict*</code> the color to check
 - <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
@@ -617,7 +617,7 @@ This method  will confirm if the given color is a valid HSLA color.<br>
 
 ### `is_valid_hexa()`
 
-This method  will confirm if the given color is a valid HEXA color.<br>
+This method will confirm if the given color is a valid HEXA color.<br>
 **Params:**
 - <code>color: *str* | *int*</code> the color to check
 - <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
@@ -626,6 +626,17 @@ This method  will confirm if the given color is a valid HEXA color.<br>
 **Returns:**<br>
 if `get_prefix` is false: `True` if the color is valid, `False` otherwise<br>
 if `get_prefix` is true: `(True, <prefix>)` if the color is valid, `(False, None)` otherwise
+
+<br>
+
+### `is_valid()`
+
+This method will confirm if the color is a valid RGBA, HSLA or HEXA color.<br>
+**Params:**
+- <code>color: *str* | *list* | *tuple* | *dict*</code> the color to check
+- <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
+
+**Returns:** `True` if the color is valid, `False` otherwise
 
 <br>
 
@@ -686,7 +697,7 @@ This method will convert the given RGBA color to a HEX integer.<br>
 
 **Returns:** the converted color as a HEX integer
 
-<span id="color-rgbatohexint-preserveoriginal">**Preserve Original:**</span><br>
+<span id="color-rgbatohexint-preserveoriginal">**Preserve Original (*RGBA to HEX int*):**</span><br>
 The problem with converting to an integer is that an integer will not preserve leading zeros.
 
 *Example:*<br>
@@ -697,6 +708,22 @@ Since both colors are the same number as integers, it will lead to wrong results
 
 To fix this, if the converted HEXA color starts with zeros, the first zero will be changed to `1`, so there's no leading zeros any more. This will change the color slightly, but almost unnoticeably.<br>
 If you don't want this behavior, set the `preserve_original` param to `True`.
+
+<br>
+
+### `hex_int_to_rgba()`
+
+This method will convert the given HEX integer to RGBA color channels.
+**Params:**
+- <code>hex_int: *int*</code> the red channel
+- <code>preserve_original: *bool* = False</code> whether to preserve the exact original color ([*not recommended setting this to true*](#color-hexinttorgba-preserveoriginal))
+
+**Returns:** the converted RGBA color channels
+
+<span id="color-hexinttorgba-preserveoriginal">**Preserve Original (*HEX int to RGBA*):**</span><br>
+As [explained for the method `rgba_to_hex_int()`](#color-rgbatohexint-preserveoriginal), if `preserve_original` is true while converting an RGBA color to a HEX integer, if there's leading zeros, the first leading zero will be changed to `1`.
+
+To handle this when converting back to an RGBA color, if `preserve_original` is true and the red channel is only `1`, it will be set to `0`, since it assumes that this comes from the `rgba_to_hex_int()` conversion.
 
 <br>
 
