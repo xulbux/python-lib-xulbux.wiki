@@ -7,7 +7,7 @@ This class includes methods to transform custom formatting codes to ANSI and use
 
 How to change the text format and color?
 Example string with formatting codes:
-```re
+```c
 [bold]This is bold text, [#F08]which is pink now [black|BG:#FF0088] and now it changed to
 black with a pink background. [_]And this is the boring text, where everything is reset.
 ```
@@ -17,16 +17,16 @@ black with a pink background. [_]And this is the boring text, where everything i
 **Auto Resetting:**
 
 You can automatically reset a certain format, behind text like shown in the following example:
-```re
+```c
 This is normal text [b](which is bold now) but now it was automatically reset to normal.
 ```
 This will only reset formats, that have a [specific reset](#formatcodes-thecustomformattingcodes-specificreset) listed below. Colors and BG-colors won't be reset.
 This is what will happen, if you use it with a color-format:
-```re
+```c
 [cyan]This is cyan text [b](which is bold now.) Now it's not bold any more but still cyan.
 ```
 If you want to ignore the `()` brackets you can put a `\\` or `/` between:
-```re
+```c
 [cyan]This is cyan text [b]/(which is bold now.) And now it is still bold and cyan.
 ```
 ⇾ To see these examples in action, you can put them into the `FormatCodes.print()` function.
