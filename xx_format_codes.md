@@ -13,8 +13,8 @@ black with a pink background. [_]And this is the boring text, where everything i
 ```
 ⇾ Instead of writing the formats all separate `[x][y][z]` you can join them like this `[x|y|z]`
 
----
-**Auto Resetting:**
+--------------------
+**Auto Resetting**
 
 You can automatically reset a certain format, behind text like shown in the following example:
 ```regex
@@ -31,12 +31,31 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
 ```
 ⇾ To see these examples in action, you can put them into the `FormatCodes.print()` function.
 
----
-**All possible formatting codes:**
-- HEX colors:  `[#F08]` or `[#FF0088]` (with or without leading #)
-- RGB colors:  `[rgb(255, 0, 136)]` (with or without rgb-bracket)
-- background colors:  `[BG:#F08]`
-- <span id="formatcodes-thecustomformattingcodes-standardcmdcolors">standard cmd colors:</span>
+-----------------------------------
+**All possible formatting codes**
+
+- **RGB colors:**<br>
+  Change the text color directly with an RGB color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
+  Examples:
+  - `[rgb(115, 117, 255)]`
+  - `[(255, 0, 136)]`
+  - `[255, 0, 136]`
+- **HEX colors:**<br>
+  Change the text color directly with a HEX color inside the square brackets. (*If* `RGB`  *or* `RRGGBB` *format is used and if there's a leading* `#` *doesn't matter.*)<br>
+  Examples:
+  - `[#7788FF]`
+  - `[7788FF]`
+  - `[#78F]`
+  - `[78F]`
+- **background RGB / HEX colors:**<br>
+  Change the background color directly with an RGB or HEX color inside the square brackets, using the `background:` `BG:` prefix. (*Same RGB / HEX format rules as for text color.*)<br>
+  Examples:
+  - `[background:rgb(115, 117, 255)]`
+  - `[BG:(255, 0, 136)]`
+  - `[background:#7788FF]`
+  - `[BG:#78F]`
+- **<span id="formatcodes-thecustomformattingcodes-standardcmdcolors">standard CMD colors:</span>**<br>
+  Change the text color to one of the standard CMD colors by just writing the color name in the square brackets.
   - `[black]`
   - `[red]`
   - `[green]`
@@ -45,48 +64,57 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[magenta]`
   - `[cyan]`
   - `[white]`
-- bright cmd colors:<br>
-  Use the prefix `bright:` or `br:` to make a standard cmd color bright. For example:
-  - `[bright:black]` or `[br:black]`
-  - `[bright:red]` or `[br:red]`
+- **bright CMD colors:**<br>
+  Use the prefix `bright:` `BR:` to use the bright variant of the standard CMD color.<br>
+  Examples:
+  - `[bright:black]` `[BR:black]`
+  - `[bright:red]` `[BR:red]`
   - ...
-- background cmd colors:<br>
-  Use the prefix `background:` or `bg:` to set the background to a standard cmd color. For example:
-  - `[background:black]` or `[bg:black]`
-  - `[background:red]` or `[bg:red]`
-
-- bright background cmd colors: `[BG:bright:black]` or `[BG:br:black]`, `[BG:bright:red]` or `[BG:br:red]`, ...
-  ⇾ The order of `BG:` and `bright:` or `br:` does not matter.
-- text formats:
-  - `[bold]` or `[b]`
+- **Background CMD colors:**<br>
+  Use the prefix `background:` `BG:` to set the background to a standard CMD color. (*Not all consoles support bright standard colors.*)<br>
+  Examples:
+  - `[background:black]` `[BG:black]`
+  - `[background:red]` `[BG:red]`
+  - ...
+- **Bright background CMD colors:**<br>
+  Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright CMD color. (*The order of the prefixes doesn't matter.*)<br>
+  Examples:
+  - `[background:bright:black]` `[BG:BR:black]`
+  - `[background:bright:red]` `[BG:BR:red]`
+  - ...
+- **Text styles:**<br>
+  Use the built in text formatting to change the style of the text. There's long and short forms of each format. (*Not all consoles support all text styles.*)
+  - `[bold]` `[b]`
   - `[dim]`
-  - `[italic]` or `[i]`
-  - `[underline]` or `[u]`
-  - `[inverse]`, `[invert]` or `[in]`
-  - `[hidden]`, `[hide]` or `[h]`
-  - `[strikethrough]` or `[s]`
-  - `[double-underline]` or `[du]`
-- <span id="formatcodes-thecustomformattingcodes-specificreset">specific reset:</span>
-  - `[_bold]` or `[_b]`
+  - `[italic]` `[i]`
+  - `[underline]` `[u]`
+  - `[inverse]` `[invert]` `[in]`
+  - `[hidden]` `[hide]` `[h]`
+  - `[strikethrough]` `[s]`
+  - `[double-underline]` `[du]`
+- **<span id="formatcodes-thecustomformattingcodes-specificreset">Specific reset:</span>**<br>
+  Use these reset codes to remove a specific style, color or background. Again, there are long and short forms of each reset code.
+  - `[_bold]` `[_b]`
   - `[_dim]`
-  - `[_italic]` or `[_i]`
-  - `[_underline]` or `[_u]`
-  - `[_inverse]`, `[_invert]` or `[_in]`
-  - `[_hidden]`, `[_hide]` or `[_h]`
-  - `[_strikethrough]` or `[_s]`
-  - `[_double-underline]` or `[_du]`
-  - `[_color]` or `[_c]`
-  - `[_background]` or `[_bg]`
-- total reset:
+  - `[_italic]` `[_i]`
+  - `[_underline]` `[_u]`
+  - `[_inverse]` `[_invert]` `[_in]`
+  - `[_hidden]` `[_hide]` `[_h]`
+  - `[_strikethrough]` `[_s]`
+  - `[_double-underline]` `[_du]`
+  - `[_color]` `[_c]`
+  - `[_background]` `[_bg]`
+- **Total reset:**<br>
+  This will reset all previously applied formats.
   - `[_]`
 
----
-**Additional formats when a `default_color` is set:**
+------------------------------------------------------
+**Additional formatting codes when a `default_color` is set**
 
 1. **`[*]`** resets everything, just like `[_]`, but the text-color will remain in `default_color`
 2. **`[*color]`** will reset the text-color, just like `[_color]`, but then also make it `default_color`
 3. **`[default]`** will just color the text in `default_color`
-4. **`[BG:default]`** will color the background in `default_color`
+4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
 
 Unlike the [standard CMD colors](#formatcodes-thecustomformattingcodes-standardcmdcolors), the default color can be changed by using the following modifiers:
 
