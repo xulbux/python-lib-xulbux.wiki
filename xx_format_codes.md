@@ -11,7 +11,7 @@ This here is just unformatted text. [b|u|br:blue](Next we have text that is brig
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
 ```
 
-![pretty print example](img/pretty-print-example.png) <!-- width: 3894px; margin: 73px; corner-radius: 30px; -->
+[![pretty print example](img/pretty-print-example.png)](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_format_codes) <!-- width: 3894px; margin: 73px; corner-radius: 30px; -->
 
 How all of this exactly works is explained in the sections below. **🠫**
 
@@ -40,14 +40,14 @@ This is what will happen, if you use it where another formatting is already appl
 [cyan]This is cyan text [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
 ```
 
-![auto reset example](img/auto-reset-example.png)
+[![auto reset example](img/auto-reset-example.png)](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_format_codes)
 
 If you want to ignore the auto reset functionality of `()` brackets, you can put a `\\` or `/` between them and the formatting code:
 ```regex
 [cyan]This is cyan text [u]/(which is underlined now.) And now it is still underlined and cyan.
 ```
 
-![escaped auto reset example](img/esc-auto-reset-example.png)
+[![escaped auto reset example](img/esc-auto-reset-example.png)](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_format_codes)
 
 -----------------------------------
 **<span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>**
