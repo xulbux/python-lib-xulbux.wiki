@@ -3,28 +3,38 @@ This class includes methods to transform custom formatting codes to ANSI and use
 
 <br>
 
-## The Custom Formatting Codes
+## The Easy Formatting
 
-How to change the text style and color? This is what it could look like, using this module:
+First of all, this is a small example of what a highly styled print-string with formatting could look like, using this module:
 ```regex
-This is plain text, [b|u|BR:blue](this is text that is bright blue, bold and and is even underlined,)\n
-[#000|BG:#F67](this is text in black with a red background) and this is the ([i](boring)) plain text again.
+This here is just unformatted text. [b|u|br:blue](Next we have text that is bright blue + bold + underlined.)\n[#000|BG:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
 ```
-This above shown string with formatting would look like this, when output into the console, using the methods in this module:
+This is what will be printed when output into the console, using the methods in this module:
 
 ![pretty print example](img/pretty-print-example.png)
 
-⇾ Instead of writing the formats all separate `[x][y][z]` you can join them like this `[x|y|z]`
+How all of this exactly works is explained in the sections below.
 
---------------------
-**Auto Resetting**
+------------------------------
+**Formatting Codes and Keys**
 
-You can automatically reset a certain format, behind text like shown in the following example:
+In this module, you can apply styles and colors using simple formatting codes.
+These formatting codes consist of one or multiple different formatting keys in between square brackets.
+
+If a formatting code is placed in a print-string, the formatting of that code will be applied to everything behind it, until its formatting is reset.
+If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`), they can also be put in a single pair of brackets, separated by `|` (*e.g.* `[x|y|z]`).
+
+A list of all possible formatting keys can be found under [all possible formatting keys](#formatcodes-allpossibleformattingkeys).
+
+------------------------------------
+**Auto Resetting Formatting Codes**
+
+Certain formatting can automatically be reset, behind a certain amount of text, just like shown in the following example:
 ```regex
-This is normal text [b](which is bold now) but now it was automatically reset to normal.
+This is plain text, [b](which is bold now,) and now it was automatically reset to plain again.
 ```
-This will only reset formats, that have a [specific reset](#formatcodes-specificreset) listed below. Colors and BG-colors won't be reset.
-This is what will happen, if you use it with a color-format:
+This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below. Colors and BG-colors won't be reset.
+This is what will happen, if you use it with a color-formatting code:
 ```regex
 [cyan]This is cyan text [b](which is bold now.) Now it's not bold any more but still cyan.
 ```
@@ -35,23 +45,23 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
 ⇾ To see these examples in action, you can put them into the `FormatCodes.print()` function.
 
 -----------------------------------
-**All possible formatting codes**
+**<span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>**
 
 - **RGB colors:**<br>
-  Change the text color directly with an RGB color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
+  Change the text color directly with an **RGB** color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
   Examples:
   - `[rgb(115, 117, 255)]`
   - `[(255, 0, 136)]`
   - `[255, 0, 136]`
 - **HEX colors:**<br>
-  Change the text color directly with a HEX color inside the square brackets. (*If* `RGB`  *or* `RRGGBB` *format is used and if there's a leading* `#` *doesn't matter.*)<br>
+  Change the text color directly with a **HEX** color inside the square brackets. (*If* `RGB`  *or* `RRGGBB` *formatting code is used and if there's a leading* `#` *doesn't matter.*)<br>
   Examples:
   - `[#7788FF]`
   - `[7788FF]`
   - `[#78F]`
   - `[78F]`
 - **background RGB / HEX colors:**<br>
-  Change the background color directly with an RGB or HEX color inside the square brackets, using the `background:` `BG:` prefix. (*Same RGB / HEX format rules as for text color.*)<br>
+  Change the background color directly with an **RGB or HEX** color inside the square brackets, using the `background:` `BG:` prefix. (*Same RGB / HEX formatting code rules as for text color.*)<br>
   Examples:
   - `[background:rgb(115, 117, 255)]`
   - `[BG:(255, 0, 136)]`
@@ -86,7 +96,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[background:bright:red]` `[BG:BR:red]`
   - ...
 - **Text styles:**<br>
-  Use the built in text formatting to change the style of the text. There's long and short forms of each format. (*Not all consoles support all text styles.*)
+  Use the built in text formatting to change the style of the text. There's long and short forms of each formatting code. (*Not all consoles support all text styles.*)
   - `[bold]` `[b]`
   - `[dim]`
   - `[italic]` `[i]`
@@ -108,11 +118,11 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[_color]` `[_c]`
   - `[_background]` `[_bg]`
 - **Total reset:**<br>
-  This will reset all previously applied formats.
+  This will reset all previously applied formatting codes.
   - `[_]`
 
 ------------------------------------------------------
-**Additional formatting codes when a `default_color` is set**
+**Additional Formatting Codes when a `default_color` is set**
 
 1. **`[*]`** resets everything, just like `[_]`, but the text-color will remain in `default_color`
 2. **`[*color]`** will reset the text-color, just like `[_color]`, but then also make it `default_color`
