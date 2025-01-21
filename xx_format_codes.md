@@ -7,8 +7,7 @@ This class includes methods to transform custom formatting codes to ANSI and use
 
 How to change the text style and color? This is what it could look like, using this module:
 ```regex
-This is plain text, [b|i|BR:blue](this is bright blue, bold and italic text, )[#000|BG:#F67] this is
-text in black with a red background [_] and this is the [dim](()[i](boring)[dim]()) plain text again.
+This is plain text, [b|i|BR:blue](this is bright blue, bold and italic text, )[#000|BG:#F67] this is text in black with a red background [_] and this is the ([i](boring)) plain text again.
 ```
 ⇾ Instead of writing the formats all separate `[x][y][z]` you can join them like this `[x|y|z]`
 
