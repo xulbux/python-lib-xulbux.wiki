@@ -49,8 +49,6 @@ If you want to ignore the auto reset functionality of `()` brackets, you can put
 
 ![escaped auto reset example](img/esc-auto-reset-example.png)
 
-⇾ All of the example strings from above can be put into the `FormatCodes.print()` method to see them in action.
-
 -----------------------------------
 **<span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>**
 
