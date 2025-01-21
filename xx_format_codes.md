@@ -41,16 +41,12 @@ This is what will happen, if you use it where another formatting is already appl
 [cyan]This is cyan text [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
 ```
 
-This is what will be printed, when output into the console, using the methods in this module:
-
 ![auto reset example](img/auto-reset-example.png)
 
 If you want to ignore the auto reset functionality of `()` brackets, you can put a `\\` or `/` between them and the formatting code:
 ```regex
 [cyan]This is cyan text [u]/(which is underlined now.) And now it is still underlined and cyan.
 ```
-
-This is what will be printed, when output into the console, using the methods in this module:
 
 ![escaped auto reset example](img/esc-auto-reset-example.png)
 
