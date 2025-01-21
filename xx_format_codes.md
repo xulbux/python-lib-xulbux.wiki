@@ -54,7 +54,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[BG:(255, 0, 136)]`
   - `[background:#7788FF]`
   - `[BG:#78F]`
-- **<span id="formatcodes-thecustomformattingcodes-standardcmdcolors">standard CMD colors:</span>**<br>
+- <span id="formatcodes-thecustomformattingcodes-standardcmdcolors">**standard CMD colors:**</span><br>
   Change the text color to one of the standard CMD colors by just writing the color name in the square brackets.
   - `[black]`
   - `[red]`
@@ -92,7 +92,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[hidden]` `[hide]` `[h]`
   - `[strikethrough]` `[s]`
   - `[double-underline]` `[du]`
-- **<span id="formatcodes-thecustomformattingcodes-specificreset">Specific reset:</span>**<br>
+- <span id="formatcodes-thecustomformattingcodes-specificreset">**Specific reset:**</span><br>
   Use these reset codes to remove a specific style, color or background. Again, there are long and short forms of each reset code.
   - `[_bold]` `[_b]`
   - `[_dim]`
