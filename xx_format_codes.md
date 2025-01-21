@@ -11,7 +11,7 @@ This here is just unformatted text. [b|u|br:blue](Next we have text that is brig
 ```
 This is what will be printed when output into the console, using the methods in this module:
 
-![pretty print example](img/pretty-print-example.png)
+![pretty print example](img/pretty-print-example.pn)
 
 How all of this exactly works is explained in the sections below.
 
