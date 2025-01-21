@@ -23,7 +23,8 @@ In this module, you can apply styles and colors using simple formatting codes.
 These formatting codes consist of one or multiple different formatting keys in between square brackets.
 
 If a formatting code is placed in a print-string, the formatting of that code will be applied to everything behind it, until its formatting is reset.
-If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`), they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[x|y|z]`).
+If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`),
+they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[x|y|z]`).
 
 A list of all possible formatting keys can be found under [all possible formatting keys](#formatcodes-allpossibleformattingkeys).
 
@@ -34,7 +35,7 @@ Certain formatting can automatically be reset, behind a certain amount of text, 
 ```regex
 This is plain text, [b](which is bold now,) and now it was automatically reset to plain again.
 ```
-This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below. Colors and BG-colors won't be reset.
+This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below.
 This is what will happen, if you use it with a color-formatting code:
 ```regex
 [cyan]This is cyan text [b](which is bold now.) Now it's not bold any more but still cyan.
@@ -43,7 +44,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
 ```regex
 [cyan]This is cyan text [b]/(which is bold now.) And now it is still bold and cyan.
 ```
-⇾ To see these examples in action, you can put them into the `FormatCodes.print()` function.
+⇾ All of the example strings from above can be put into the `FormatCodes.print()` method to see them in action.
 
 -----------------------------------
 **<span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>**
@@ -55,7 +56,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[(255, 0, 136)]`
   - `[255, 0, 136]`
 - **HEX colors:**<br>
-  Change the text color directly with a **HEX** color inside the square brackets. (*If* `RGB`  *or* `RRGGBB` *formatting code is used and if there's a leading* `#` *doesn't matter.*)<br>
+  Change the text color directly with a **HEX** color inside the square brackets. (*If* `RGB`  *or* `RRGGBB` *formatting code is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
   Examples:
   - `[#7788FF]`
   - `[7788FF]`
