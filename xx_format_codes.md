@@ -116,7 +116,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
 3. **`[default]`** will just color the text in `default_color`
 4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
 
-Unlike the [standard CMD colors](#standardcmdcolors), the default color can be changed by using the following modifiers:
+Unlike the <a href="#standardcmdcolors">standard CMD colors</a>, the default color can be changed by using the following modifiers:
 
 - **`[l]`** will lighten the `default_color` text by `brightness_steps`%
 - **`[ll]`** will lighten the `default_color` text by `2 × brightness_steps`%
