@@ -14,7 +14,7 @@ This is what will be printed, when output into the console, using the methods in
 
 ![pretty print example](img/pretty-print-example.png)
 
-How all of this exactly works is explained in the sections below **🠫**
+How all of this exactly works is explained in the sections below. **🠫**
 
 ------------------------------
 **Formatting Codes and Keys**
