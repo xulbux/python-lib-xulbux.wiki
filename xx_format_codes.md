@@ -20,7 +20,7 @@ You can automatically reset a certain format, behind text like shown in the foll
 ```regex
 This is normal text [b](which is bold now) but now it was automatically reset to normal.
 ```
-This will only reset formats, that have a [specific reset](#specificreset) listed below. Colors and BG-colors won't be reset.
+This will only reset formats, that have a [specific reset](#formatcodes-specificreset) listed below. Colors and BG-colors won't be reset.
 This is what will happen, if you use it with a color-format:
 ```regex
 [cyan]This is cyan text [b](which is bold now.) Now it's not bold any more but still cyan.
@@ -54,8 +54,8 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[BG:(255, 0, 136)]`
   - `[background:#7788FF]`
   - `[BG:#78F]`
-- **standard CMD colors:**<br><span id="standardcmdcolors" />
-  Change the text color to one of the standard CMD colors by just writing the color name in the square brackets.
+- **<span id="formatcodes-standardconsolecolors">standard console colors:</span>**<br>
+  Change the text color to one of the standard console colors by just writing the color name in the square brackets.
   - `[black]`
   - `[red]`
   - `[green]`
@@ -64,20 +64,20 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[magenta]`
   - `[cyan]`
   - `[white]`
-- **bright CMD colors:**<br>
-  Use the prefix `bright:` `BR:` to use the bright variant of the standard CMD color.<br>
+- **bright console colors:**<br>
+  Use the prefix `bright:` `BR:` to use the bright variant of the standard console color.<br>
   Examples:
   - `[bright:black]` `[BR:black]`
   - `[bright:red]` `[BR:red]`
   - ...
-- **Background CMD colors:**<br>
-  Use the prefix `background:` `BG:` to set the background to a standard CMD color. (*Not all consoles support bright standard colors.*)<br>
+- **Background console colors:**<br>
+  Use the prefix `background:` `BG:` to set the background to a standard console color. (*Not all consoles support bright standard colors.*)<br>
   Examples:
   - `[background:black]` `[BG:black]`
   - `[background:red]` `[BG:red]`
   - ...
-- **Bright background CMD colors:**<br>
-  Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright CMD color. (*The order of the prefixes doesn't matter.*)<br>
+- **Bright background console colors:**<br>
+  Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright console color. (*The order of the prefixes doesn't matter.*)<br>
   Examples:
   - `[background:bright:black]` `[BG:BR:black]`
   - `[background:bright:red]` `[BG:BR:red]`
@@ -92,7 +92,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[hidden]` `[hide]` `[h]`
   - `[strikethrough]` `[s]`
   - `[double-underline]` `[du]`
-- **Specific reset:**<br><span id="specificreset" />
+- **<span id="formatcodes-specificreset">Specific reset:</span>**<br>
   Use these reset codes to remove a specific style, color or background. Again, there are long and short forms of each reset code.
   - `[_bold]` `[_b]`
   - `[_dim]`
@@ -116,7 +116,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
 3. **`[default]`** will just color the text in `default_color`
 4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
 
-Unlike the <a href="#standardcmdcolors">standard CMD colors</a>, the default color can be changed by using the following modifiers:
+Unlike the [standard console colors](#formatcodes-standardconsolecolors), the default color can be changed by using the following modifiers:
 
 - **`[l]`** will lighten the `default_color` text by `brightness_steps`%
 - **`[ll]`** will lighten the `default_color` text by `2 × brightness_steps`%

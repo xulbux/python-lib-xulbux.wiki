@@ -121,7 +121,7 @@ This method generates a unique ID based on the path to a specific value within a
 
 **Returns:** the generated path ID/s
 
-<span id="data-getpathid-valuepaths">**Value Paths:**<br></span>
+**<span id="data-getpathid-valuepaths">Value Paths:</span>**<br>
 To more easily explain `value_paths`, we'll take this data structure for an example:
 ```python
 {
@@ -161,7 +161,7 @@ This method updates a value (*or a list of values*), using the provided path ID 
 
 **Returns:** the updated data structure
 
-<span id="data-setvaluebypathid-updatevalues">**Update Values:**<br></span>
+**<span id="data-setvaluebypathid-updatevalues">Update Values:</span>**<br>
 The `update_values` parameter is a combination of the path ID and the new value to be inserted at the location, that ID points to.<br>
 For example, if our path ID was `1>012` and we want to update the value at that location to `"Hello, world!"`, our update value would be `1>012::Hello, world!`.<br>
 Sou you can update multiple values at once, you can also input a list of path IDs and new values, for example:
@@ -207,7 +207,7 @@ This method converts a nested data structure into a nicely formatted string.<br>
 
 **Returns:** the formatted data structure as a string
 
-<span id="data-tostr-compactness">**Compactness:**<br></span>
+**<span id="data-tostr-compactness">Compactness:</span>**<br>
 The `compactness` parameter can be set to three different levels:<br>
  `0` expands everything possible<br>
  `1` only expands if there's other data structures inside of the current item/value or if a line's characters amount is more than `max_width`<br>

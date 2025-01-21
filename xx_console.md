@@ -73,7 +73,7 @@ Will clear the console in addition to completely resetting the ANSI formats.<br>
 
 <br>
 
-### <span id="cmd-log">`log()`</span>
+### <span id="console-log">`log()`</span>
 
 Will print a nicely formatted log message.<br>
 **Params:**
@@ -91,7 +91,7 @@ The log message supports special formatting codes. For more detailed information
 
 ### `debug()`, `info()`, `done()`, `warn()`, `fail()`, `exit()`
 
-These methods are all presets for the [`Console.log()`](#cmd-log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
+These methods are all presets for the [`Console.log()`](#console-log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
 **Additional Params:**
 - <code>pause: *bool*</code> whether to pause the program at the message or not (*different default depending on the log preset*)
 - <code>exit: *bool*</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
@@ -103,7 +103,7 @@ These methods are all presets for the [`Console.log()`](#cmd-log) method, with t
 ### `confirm()`
 
 This method can be used to ask a yes/no question.<br>
-Like in the [`Console.log()`](#cmd-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
+Like in the [`Console.log()`](#console-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
 **Params:**
 - <code>prompt: *object*</code> the prompt to print before the question
 - <code>start: *str*</code> the string to print before the question
@@ -119,7 +119,7 @@ Like in the [`Console.log()`](#cmd-log) method, it is possible to use special fo
 
 <br>
 
-### <span id="cmd-restrictedinput">`restricted_input()`</span>
+### <span id="console-restrictedinput">`restricted_input()`</span>
 
 This method acts like a standard Python `input()` with the advantage, that you can specify:
 - what text characters the user is allowed to type and
@@ -127,8 +127,8 @@ This method acts like a standard Python `input()` with the advantage, that you c
 - optional mask character (hide user input, e.g. for passwords)
 - reset the ANSI formatting codes after the user continues
 
-Like in the [`Console.log()`](#cmd-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
-<span id="cmd-restrictedinput-params">**Params:**</span>
+Like in the [`Console.log()`](#console-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
+**<span id="console-restrictedinput-params">Params:</span>**
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>allowed_chars: *str*</code> the allowed text characters the user can type (*default is all characters*)
 - <code>min_length: *int*</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
@@ -142,5 +142,5 @@ Like in the [`Console.log()`](#cmd-log) method, it is possible to use special fo
 
 ### `pwd_input()`
 
-This method almost works like the [`Console.restricted_input()`](#cmd-restrictedinput) method, but it always hides the user's input.<br>
- ⇾ *no additional [parameters](#cmd-restrictedinput-params)*
+This method almost works like the [`Console.restricted_input()`](#console-restrictedinput) method, but it always hides the user's input.<br>
+ ⇾ *no additional [parameters](#console-restrictedinput-params)*
