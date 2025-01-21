@@ -23,7 +23,7 @@ In this module, you can apply styles and colors using simple formatting codes.
 These formatting codes consist of one or multiple different formatting keys in between square brackets.
 
 If a formatting code is placed in a print-string, the formatting of that code will be applied to everything behind it, until its formatting is reset.
-If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`), they can also be put in a single pair of brackets, separated by `|` (*e.g.* `[x|y|z]`).
+If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`), they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[x|y|z]`).
 
 A list of all possible formatting keys can be found under [all possible formatting keys](#formatcodes-allpossibleformattingkeys).
 
