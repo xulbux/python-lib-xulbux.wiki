@@ -10,7 +10,7 @@ First of all, this is a small example of what a highly styled print-string with 
 This here is just unformatted text. [b|u|br:blue](Next we have text that is bright blue + bold + underlined.)\n
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
 ```
-This is what will be printed when output into the console, using the methods in this module:
+This is what will be printed, when output into the console, using the methods in this module:
 
 ![pretty print example](img/pretty-print-example.png)
 
