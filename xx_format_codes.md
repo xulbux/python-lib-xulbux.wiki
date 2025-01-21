@@ -7,7 +7,8 @@ This class includes methods to transform custom formatting codes to ANSI and use
 
 How to change the text style and color? This is what it could look like, using this module:
 ```regex
-This is plain text, [b|u|BR:blue](this is text that is bright blue, bold and and is even underlined,)\n[#000|BG:#F67](this is text in black with a red background) and this is the ([i](boring)) plain text again.
+This is plain text, [b|u|BR:blue](this is text that is bright blue, bold and and is even underlined,)\n
+[#000|BG:#F67](this is text in black with a red background) and this is the ([i](boring)) plain text again.
 ```
 This above shown string with formatting would look like this, when output into the console, using the methods in this module:
 
