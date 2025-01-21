@@ -20,7 +20,7 @@ You can automatically reset a certain format, behind text like shown in the foll
 ```regex
 This is normal text [b](which is bold now) but now it was automatically reset to normal.
 ```
-This will only reset formats, that have a [specific reset](#formatcodes-thecustomformattingcodes-specificreset) listed below. Colors and BG-colors won't be reset.
+This will only reset formats, that have a [specific reset](#formatcodes-specificreset) listed below. Colors and BG-colors won't be reset.
 This is what will happen, if you use it with a color-format:
 ```regex
 [cyan]This is cyan text [b](which is bold now.) Now it's not bold any more but still cyan.
@@ -54,7 +54,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[BG:(255, 0, 136)]`
   - `[background:#7788FF]`
   - `[BG:#78F]`
-- <span id="formatcodes-thecustomformattingcodes-standardcmdcolors">**standard CMD colors:**</span><br>
+- <span id="formatcodes-standardcmdcolors">**standard CMD colors:**</span><br>
   Change the text color to one of the standard CMD colors by just writing the color name in the square brackets.
   - `[black]`
   - `[red]`
@@ -92,7 +92,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
   - `[hidden]` `[hide]` `[h]`
   - `[strikethrough]` `[s]`
   - `[double-underline]` `[du]`
-- <span id="formatcodes-thecustomformattingcodes-specificreset">**Specific reset:**</span><br>
+- <span id="formatcodes-specificreset">**Specific reset:**</span><br>
   Use these reset codes to remove a specific style, color or background. Again, there are long and short forms of each reset code.
   - `[_bold]` `[_b]`
   - `[_dim]`
@@ -116,7 +116,7 @@ If you want to ignore the `()` brackets you can put a `\\` or `/` between:
 3. **`[default]`** will just color the text in `default_color`
 4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
 
-Unlike the [standard CMD colors](#formatcodes-thecustomformattingcodes-standardcmdcolors), the default color can be changed by using the following modifiers:
+Unlike the [standard CMD colors](#formatcodes-standardcmdcolors), the default color can be changed by using the following modifiers:
 
 - **`[l]`** will lighten the `default_color` text by `brightness_steps`%
 - **`[ll]`** will lighten the `default_color` text by `2 × brightness_steps`%
