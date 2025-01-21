@@ -697,7 +697,7 @@ This method will convert the given RGBA color to a HEX integer.<br>
 
 **Returns:** the converted color as a HEX integer
 
-<span id="color-rgbatohexint-preserveoriginal">**Preserve Original (*RGBA to HEX int*):**</span><br>
+<span id="color-rgbatohexint-preserveoriginal">**Preserve Original (*RGBA to HEX int*):**<br></span>
 The problem with converting to an integer is that an integer will not preserve leading zeros.
 
 *Example:*<br>
@@ -720,7 +720,7 @@ This method will convert the given HEX integer to RGBA color channels.
 
 **Returns:** the converted RGBA color channels
 
-<span id="color-hexinttorgba-preserveoriginal">**Preserve Original (*HEX int to RGBA*):**</span><br>
+<span id="color-hexinttorgba-preserveoriginal">**Preserve Original (*HEX int to RGBA*):**<br></span>
 As [explained for the method `rgba_to_hex_int()`](#color-rgbatohexint-preserveoriginal), if `preserve_original` is true while converting an RGBA color to a HEX integer, if there's leading zeros, the first leading zero will be changed to `1`.
 
 To handle this when converting back to an RGBA color, if `preserve_original` is true and the red channel is only `1`, it will be set to `0`, since it assumes that this comes from the `rgba_to_hex_int()` conversion.
