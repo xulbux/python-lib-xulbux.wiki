@@ -130,7 +130,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
   - `[_]`
 
 ------------------------------------------------------
-**Additional Formatting Codes when a `default_color` is set**
+#### Additional Formatting Codes when a `default_color` is set
 
 1. **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`
 2. **`[*color]`** will reset the text color, just like `[_color]`, but then also make it `default_color`
