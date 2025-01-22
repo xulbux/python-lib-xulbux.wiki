@@ -194,5 +194,5 @@ This method converts the formatting codes in a string to ANSI codes.<br>
 ### `escape_ansi()`
 
 This method escapes all ANSI codes in a string, so they are visible when output to the console.<br>
-  **Param:** <code>ansi_string: *str*</code> the string that contains the ANSI codes to escape<br>
-  **Returns:** the string with the ANSI codes escaped
+**Param:** <code>ansi_string: *str*</code> the string that contains the ANSI codes to escape<br>
+**Returns:** the string with the ANSI codes escaped
