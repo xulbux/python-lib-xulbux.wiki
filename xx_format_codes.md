@@ -16,7 +16,7 @@ This here is just unformatted text. [b|u|br:blue](Next we have text that is brig
 How all of this exactly works is explained in the sections below. **🠫**
 
 ------------------------------
-**Formatting Codes and Keys**
+#### Formatting Codes and Keys
 
 In this module, you can apply styles and colors using simple formatting codes.
 These formatting codes consist of one or multiple different formatting keys in between square brackets.
@@ -28,7 +28,7 @@ they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[
 A list of all possible formatting keys can be found under [all possible formatting keys](#formatcodes-allpossibleformattingkeys).
 
 ------------------------------------
-**Auto Resetting Formatting Codes**
+#### Auto Resetting Formatting Codes
 
 Certain formatting can automatically be reset, behind a certain amount of text, just like shown in the following example:
 ```regex
@@ -53,7 +53,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
 ![escaped auto reset](img/escaped-auto-reset.png)
 
 -----------------------------------
-**<span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>**
+#### <span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>
 
 - **RGB colors:**<br>
   Change the text color directly with an **RGB** color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
