@@ -5,7 +5,7 @@ This class includes methods to transform custom formatting codes to ANSI and use
 
 ## The Easy Formatting
 
-First, let's take a look at a small example of what a highly styled print string with formatting could look like, using this module:
+First, let's take a look at a small example of what a highly styled print string with formatting could look like using this module:
 ```regex
 This here is just unformatted text. [b|u|br:blue](Next we have text that is bright blue + bold + underlined.)\n
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
