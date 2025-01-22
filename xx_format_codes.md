@@ -25,7 +25,7 @@ If a formatting code is placed in a print-string, the formatting of that code wi
 If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`),
 they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[x|y|z]`).
 
-A list of all possible formatting keys can be found under [all possible formatting keys](#formatcodes-allpossibleformattingkeys).
+A list of all possible formatting keys can be found under [all possible formatting keys](#all-possible-formatting-keys).
 
 ------------------------------------
 #### Auto Resetting Formatting Codes
