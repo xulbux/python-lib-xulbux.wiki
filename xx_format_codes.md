@@ -11,7 +11,7 @@ This here is just unformatted text. [b|u|br:blue](Next we have text that is brig
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
 ```
 
-![pretty print example](img/p.png) <!-- width: 3894px; margin: 73px; corner-radius: 28px; -->
+![pretty print example](img/pretty-print-example.png) <!-- width: 3894px; margin: 73px; corner-radius: 28px; -->
 
 How all of this exactly works is explained in the sections below. **🠫**
 
