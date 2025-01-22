@@ -5,7 +5,7 @@ This class includes methods to transform custom formatting codes to ANSI and use
 
 ## The Easy Formatting
 
-First of all, this is a small example of what a highly styled print-string with formatting could look like, using this module:
+First, let's take a look at a small example of what a highly styled print string with formatting could look like, using this module:
 ```regex
 This here is just unformatted text. [b|u|br:blue](Next we have text that is bright blue + bold + underlined.)\n
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
@@ -21,7 +21,7 @@ How all of this exactly works is explained in the sections below. **🠫**
 In this module, you can apply styles and colors using simple formatting codes.
 These formatting codes consist of one or multiple different formatting keys in between square brackets.
 
-If a formatting code is placed in a print-string, the formatting of that code will be applied to everything behind it, until its formatting is reset.
+If a formatting code is placed in a print-string, the formatting of that code will be applied to everything behind it until its formatting is reset.
 If applying multiple styles and colors in the same place, instead of writing the formatting keys all into separate brackets (*e.g.* `[x][y][z]`),
 they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[x|y|z]`).
 
@@ -38,14 +38,14 @@ This is plain text, [br:blue](which is bright blue now.) Now it was automaticall
 ![auto color reset](img/auto-color-reset.png)
 
 This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below.
-This is what will happen, if you use it where another formatting is already applied:
+That means if you use it where another formatting is already applied, that formatting is still there after the automatic reset:
 ```regex
 [cyan]This is cyan text, [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
 ```
 
 ![auto style reset](img/auto-style-reset.png)
 
-If you want to ignore the auto reset functionality of `()` brackets, you can put a `\\` or `/` between them and the formatting code:
+If you want to ignore the auto-reset functionality of `()` brackets, you can put a `\\` or `/` between them and the formatting code:
 ```regex
 [cyan]This is cyan text, [u]/(which is underlined now.) And now it is still underlined and cyan.
 ```
@@ -62,7 +62,7 @@ If you want to ignore the auto reset functionality of `()` brackets, you can put
   - `[(255, 0, 136)]`
   - `[255, 0, 136]`
 - **HEX colors:**<br>
-  Change the text color directly with a **HEX** color inside the square brackets. (*If* `RGB`  *or* `RRGGBB` *formatting code is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
+  Change the text color directly with a **HEX** color inside the square brackets. (*If* `RGB` *or* `RRGGBB` *formatting code is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
   Examples:
   - `[#7788FF]`
   - `[7788FF]`
@@ -104,7 +104,7 @@ If you want to ignore the auto reset functionality of `()` brackets, you can put
   - `[background:bright:red]` `[BG:BR:red]`
   - ...
 - **Text styles:**<br>
-  Use the built in text formatting to change the style of the text. There's long and short forms of each formatting code. (*Not all consoles support all text styles.*)
+  Use the built-in text formatting to change the style of the text. There are long and short forms for each formatting code. (*Not all consoles support all text styles.*)
   - `[bold]` `[b]`
   - `[dim]`
   - `[italic]` `[i]`
@@ -114,7 +114,7 @@ If you want to ignore the auto reset functionality of `()` brackets, you can put
   - `[strikethrough]` `[s]`
   - `[double-underline]` `[du]`
 - **<span id="formatcodes-specificreset">Specific reset:</span>**<br>
-  Use these reset codes to remove a specific style, color or background. Again, there are long and short forms of each reset code.
+  Use these reset codes to remove a specific style, color or background. Again, there are long and short forms for each reset code.
   - `[_bold]` `[_b]`
   - `[_dim]`
   - `[_italic]` `[_i]`
@@ -132,8 +132,8 @@ If you want to ignore the auto reset functionality of `()` brackets, you can put
 ------------------------------------------------------
 **Additional Formatting Codes when a `default_color` is set**
 
-1. **`[*]`** resets everything, just like `[_]`, but the text-color will remain in `default_color`
-2. **`[*color]`** will reset the text-color, just like `[_color]`, but then also make it `default_color`
+1. **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`
+2. **`[*color]`** will reset the text color, just like `[_color]`, but then also make it `default_color`
 3. **`[default]`** will just color the text in `default_color`
 4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
 
