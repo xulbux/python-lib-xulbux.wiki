@@ -32,22 +32,25 @@ A list of all possible formatting keys can be found under [all possible formatti
 
 Certain formatting can automatically be reset, behind a certain amount of text, just like shown in the following example:
 ```regex
-This is plain text, [b](which is bold now,) and now it was automatically reset to plain again.
+This is plain text, [br:blue](which is bright blue now.) Now it was automatically reset to plain again.
 ```
+
+![auto color reset](img/auto-color-reset.png)
+
 This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below.
 This is what will happen, if you use it where another formatting is already applied:
 ```regex
-[cyan]This is cyan text [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
+[cyan]This is cyan text, [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
 ```
 
-![auto reset example](img/auto-reset-example.png)
+![auto style reset](img/auto-style-reset.png)
 
 If you want to ignore the auto reset functionality of `()` brackets, you can put a `\\` or `/` between them and the formatting code:
 ```regex
-[cyan]This is cyan text [u]/(which is underlined now.) And now it is still underlined and cyan.
+[cyan]This is cyan text, [u]/(which is underlined now.) And now it is still underlined and cyan.
 ```
 
-![escaped auto reset example](img/esc-auto-reset-example.png)
+![escaped auto reset](img/escaped-auto-reset.png)
 
 -----------------------------------
 **<span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>**
