@@ -136,7 +136,7 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 - <code>mask_char: *str*</code> the mask character to hide the user's input
 - <code>reset_ansi: *bool*</code> whether to reset the ANSI formatting codes after the user continues
 
-**Returns:** the user's entry as a string
+**Returns:** the users entry as a string
 
 <br>
 

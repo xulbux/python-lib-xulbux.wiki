@@ -1,5 +1,5 @@
 # `FormatCodes`
-This class includes methods to transform custom formatting codes to ANSI and use them for pretty console output.<br>
+This class includes methods to transform formatting codes to ANSI and use them for pretty console output.<br>
 
 <br>
 
@@ -153,10 +153,48 @@ Per default, you can also use `+` and `-` to get lighter and darker `default_col
 
 ### `print()`
 
-This method will rename the extension of the given file.<br>
+This is a print function, whose print values can be formatted using formatting codes.<br>
 **Params:**
-- <code>file: *str*</code> the path to the file
-- <code>new_extension: *str*</code> the new extension of the file
-- <code>camel_case_filename: *bool* = False</code> whether to additionally make the filename CamelCase
+- <code>*values: *object*</code> the values to format and print
+- <code>default_color: *rgba* | *hexa* = None</code> the default text color to use if no other text color was applied
+- <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
+- <code>sep: *str* = " "</code> the separator to join the `*values` with
+- <code>end: *str* = "\n"</code> the string to print after the `*values`
+- <code>flush: *bool* = True</code> whether to flush the output
 
 **Returns:** *no return value*
+
+<br>
+
+### `input()`
+
+This is an input function, whose input prompt can be formatted using formatting codes.<br>
+**Params:**
+- <code>prompt: *object* = ""</code> the prompt to display
+- <code>default_color: *rgba* | *hexa* = None</code> the default text color to use if no other text color was applied
+- <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
+- <code>reset_ansi: *bool* = False</code> whether the ANSI formatting should be reset after the user confirms the input and the program continues to run
+
+**Returns:** the user's entry as a string
+
+<br>
+
+### `to_ansi()`
+
+This method converts the formatting codes in a string to ANSI codes.<br>
+**Params:**
+- <code>string: *str*</code> the string that contains the formatting codes to convert
+- <code>default_color: *rgba* | *hexa* = None</code> the default text color to use if no other text color was applied
+- <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
+
+**Returns:** the string with the valid formatting codes converted to ANSI codes
+
+<br>
+
+### `escape_ansi()`
+
+This method escapes all ANSI codes in a string, so they are visible when output to the console.<br>
+**Params:**
+- <code>ansi_string: *str*</code> the string that contains the ANSI codes to escape
+
+**Returns:** the string with the ANSI codes escaped
