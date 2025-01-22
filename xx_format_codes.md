@@ -11,7 +11,7 @@ This here is just unformatted text. [b|u|br:blue](Next we have text that is brig
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
 ```
 
-![pretty print example](img/pretty-print-example.png) <!-- width: 3894px; margin: 73px; corner-radius: 30px; -->
+![pretty print example](img/pretty-print-example.png) <!-- width: 3894px; margin: 73px; corner-radius: 28px; -->
 
 How all of this exactly works is explained in the sections below. **🠫**
 
@@ -35,7 +35,7 @@ Certain formatting can automatically be reset, behind a certain amount of text, 
 This is plain text, [br:blue](which is bright blue now.) Now it was automatically reset to plain again.
 ```
 
-![auto color reset](img/a.png)
+![auto color reset](img/auto-color-reset.png)
 
 This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below.
 This is what will happen, if you use it where another formatting is already applied:
