@@ -35,7 +35,7 @@ Certain formatting can automatically be reset, behind a certain amount of text, 
 This is plain text, [br:blue](which is bright blue now.) Now it was automatically reset to plain again.
 ```
 
-![auto color reset](img/auto-style-reset.png)
+![auto color reset](img/auto-color-reset.png)
 
 This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below.
 This is what will happen, if you use it where another formatting is already applied:
