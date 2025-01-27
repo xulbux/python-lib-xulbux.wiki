@@ -83,7 +83,7 @@ Will print a nicely formatted log message.<br>
 - <code>end: *str*</code> the string to print after the log message (*default* `\n`)
 - <code>title_bg_color: *hexa*|*rgba*</code> the background color of the title
 - <code>default_color: *hexa*|*rgba*</code> the default color of the log message
-The log message supports special formatting codes. For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX-dev/PythonLibraryXulbuX/wiki/xx_format_codes).
+The log message supports special formatting codes. For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).
 
 **Returns:** *no return value*
 
