@@ -196,3 +196,19 @@ This method converts the formatting codes in a string to ANSI codes.<br>
 This method escapes all ANSI codes in a string, so they are visible when output to the console.<br>
 **Param:** <code>ansi_string: *str*</code> the string that contains the ANSI codes to escape<br>
 **Returns:** the string with the ANSI codes escaped
+
+<br>
+
+### `remove_ansi()`
+
+This method removes all ANSI codes from a string.<br>
+**Param:** <code>ansi_string: *str*</code> the string that contains the ANSI codes to remove<br>
+**Returns:** the string with all the ANSI codes removed
+
+<br>
+
+### `remove_formatting()`
+
+This method removes all formatting codes from a string.<br>
+**Param:** <code>string: *str*</code> the string that contains the formatting codes to remove<br>
+**Returns:** the string with all the formatting codes removed

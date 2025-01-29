@@ -113,7 +113,7 @@ This method will rotate the hue of the current color.<br>
 ### `.invert()`
 
 This method will get the inverse color of the current color.<br>
-**Params:** *no parameters*<br>
+**Param:** <code>invert_alpha: *bool* = False</code> whether to invert the alpha channel as well or not<br>
 **Returns:** the inverse `rgba()` color object
 
 <br>
@@ -131,7 +131,7 @@ This method will convert the current color to grayscale (*using the luminance fo
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
 - <code>other: *rgba*</code> the color to blend with
-- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)
+- <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `rgba()` color
@@ -245,7 +245,7 @@ This method will get the color components as separate values `H`, `S`, `L` and o
 
 ### `.to_rgba()`
 
-This method will convert the current color to a RGBA color.<br>
+This method will convert the current color to an RGBA color.<br>
 **Params:** *no parameters*<br>
 **Returns:** the converted color as a `rgba()` color object
 
@@ -310,7 +310,7 @@ This method will rotate the hue of the current color.<br>
 ### `.invert()`
 
 This method will get the inverse color of the current color.<br>
-**Params:** *no parameters*<br>
+**Param:** <code>invert_alpha: *bool* = False</code> whether to invert the alpha channel as well or not<br>
 **Returns:** the inverse `hsla()` color object
 
 <br>
@@ -328,7 +328,7 @@ This method will convert the current color to grayscale (*using the luminance fo
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
 - <code>other: *rgba*</code> the color to blend with
-- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)
+- <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `hsla()` color
@@ -443,8 +443,8 @@ This method will get the color components as separate values `R`, `G`, `B` and o
 
 ### `.to_rgba()`
 
-This method will convert the current color to a RGBA color.<br>
-**Params:** *no parameters*<br>
+This method will convert the current color to an RGBA color.<br>
+**Params:** <code>round_alpha: *bool*</code> whether to round the alpha channel to 2 decimals, after conversion, or not<br>
 **Returns:** the converted color as a `rgba()` color object
 
 <br>
@@ -452,7 +452,7 @@ This method will convert the current color to a RGBA color.<br>
 ### `.to_hsla()`
 
 This method will convert the current color to a HSLA color.<br>
-**Params:** *no parameters*<br>
+**Params:** <code>round_alpha: *bool*</code> whether to round the alpha channel to 2 decimals, after conversion, or not<br>
 **Returns:** the converted color as a `hsla()` color object
 
 <br>
@@ -508,7 +508,7 @@ This method will rotate the hue of the current color.<br>
 ### `.invert()`
 
 This method will get the inverse color of the current color.<br>
-**Params:** *no parameters*<br>
+**Param:** <code>invert_alpha: *bool* = False</code> whether to invert the alpha channel as well or not<br>
 **Returns:** the inverse `hexa()` color object
 
 <br>
@@ -526,7 +526,7 @@ This method will convert the current color to grayscale (*using the luminance fo
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
 - <code>other: *rgba*</code> the color to blend with
-- <code>ratio: *float*</code> the weight of each color when blending (`0.0`-`1.0`)
+- <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `hexa()` color
@@ -677,7 +677,7 @@ This method will convert the given color to a `hexa()` color object.<br>
 This method will try to find RGBA colors in the given string and convert them into a `rgba()` color object.<br>
 **Params:**
 - <code>string: *str*</code> the string to search in
-- <code>only_first: *bool* = True</code> whether to return all found colors as a list or just one
+- <code>only_first: *bool* = False</code> whether to return all found colors as a list or just one
 
 **Returns:**<br>
 If `only_first` is true: the first found color as a `rgba()` color object<br>

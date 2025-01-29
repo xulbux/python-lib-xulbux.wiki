@@ -23,7 +23,7 @@ This method will replace all special space characters with normal spaces.<br>
 
 ### `escape()`
 
-This method will escape all the special characters (*e.g.* `\n`*,* `\t`*, ...*) and quotes.<br>
+This method will escape all of Python's special characters (*e.g.* `\n`*,* `\t`*, ...*) and quotes inside a string.<br>
 **Params:**
 - <code>string: *str*</code> the string to escape
 - <code>str_quotes: *str* = '"'</code> the quotes, the string will later be inside of
@@ -126,6 +126,6 @@ This method will remove consecutive empty lines from the given string, up to `ma
 This method will split the given string every `count` characters.<br>
 **Params:**
 - <code>string: *str*</code> the string to split
-- <code>count: *int* = 1</code> the number of characters by which the string is split
+- <code>count: *int*</code> the number of characters by which the string is split
 
 **Returns:** a list with the split string parts
