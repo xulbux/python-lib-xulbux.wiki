@@ -121,7 +121,7 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 - <code>prompt: *object*</code> the prompt to print before the question
 - <code>start: *str* = ""</code> the string to print before the question
 - <code>end: *str* = "\n"</code> the string to print after the question
-- <code>default_color: *hexa*|*rgba* = DEFAULT.color["cyan"]</code> the default color of the question
+- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the question
 - <code>default_is_yes: *bool* = True</code> whether the default answer is yes or no (*if the user continues without entering anything or an unrecognized answer*)
 
 **Returns:**
@@ -145,7 +145,7 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: *hexa*|*rgba* = DEFAULT.color["cyan"]</code> the default color of the input
+- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the input
 - <code>allowed_chars: *str* = CHARS.all</code> the allowed text characters the user can type (*default is all characters*)
 - <code>min_length: *int* = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
 - <code>max_length: *int* = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
