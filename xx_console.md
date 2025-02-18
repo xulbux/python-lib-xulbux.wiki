@@ -7,7 +7,7 @@ This class includes methods for logging and other actions within the console.
 
 `w` the current console columns (*in text characters*)<br>
 `h` the current console lines<br>
-`wh` a tuple with the console size as `(*columns*, *lines*)`<br>
+`wh` a tuple with the console size as <code>(*columns*, *lines*)</code><br>
 `usr` the current username
 
 <br>
