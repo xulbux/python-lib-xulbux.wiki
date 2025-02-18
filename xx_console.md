@@ -89,6 +89,7 @@ Will print a nicely formatted log message.<br>
 **Params:**
 - <code>title: *str*</code> the title of the log message
 - <code>prompt: *object* = ""</code> the prompt to print before the log message
+- <code>format_linebreaks: *bool* = True</code> whether to format (*indent after*) the line breaks or not
 - <code>start: *str* = ""</code> the string to print before the log message
 - <code>end: *str* = "\n"</code> the string to print after the log message (*default* `\n`)
 - <code>title_bg_color: *hexa*|*rgba* = None</code> the background color of the title
@@ -103,6 +104,7 @@ The log message supports special formatting codes. For more detailed information
 
 These methods are all presets for the [`Console.log()`](#log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
 **Additional Params:**
+- <code>active: *bool*</code> whether to print the message or not (*to easily enable/disable debug logs*)
 - <code>pause: *bool*</code> whether to pause the program at the message or not (*different default depending on the log preset*)
 - <code>exit: *bool*</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
 
