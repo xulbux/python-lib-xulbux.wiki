@@ -5,6 +5,8 @@ This class includes methods for logging and other actions within the console.
 
 ### Class Properties
 
+A class property can be accessed with <code>Console.<*property name*></code>.
+
 `w` the current console columns (*in text characters*)<br>
 `h` the current console lines<br>
 `wh` a tuple with the console size as <code>(*columns*, *lines*)</code><br>
