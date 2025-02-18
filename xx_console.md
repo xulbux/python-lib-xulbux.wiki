@@ -32,8 +32,8 @@ If we want to be able to pass a filepath and add the options for help and activa
 ```python
 ARGS = Console.get_args({
     "filepath": ["-f", "--file", "-p", "--path"],
-    "help":     ["-h", "--help"],
-    "debug":    ["-d", "--debug"],
+    "help": ["-h", "--help"],
+    "debug": ["-d", "--debug"],
 })
 ```
 The script containing this function could then be executed via the command line like this:
@@ -46,9 +46,9 @@ And like this, the method would return:
     # found one of the specified args with a following value
     "filepath": { "exists": True, "value": "/path/to/file" },
     # didn't find any of the specified args
-    "help":     { "exists": False, "value": None },
+    "help": { "exists": False, "value": None },
     # found one of the specified args but no following value
-    "debug":    { "exists": True, "value": None },
+    "debug": { "exists": True, "value": None },
 }
 ```
 
