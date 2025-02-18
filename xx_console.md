@@ -42,12 +42,12 @@ python script.py -f /path/to/file --debug
 ```
 And like this, the method would return:
 ```python
-{
-    # found one of the specified args with a following value
+ARGS: {
+    # FOUND ONE OF THE SPECIFIED ARGS WITH A FOLLOWING VALUE
     "filepath": { "exists": True, "value": "/path/to/file" },
-    # didn't find any of the specified args
+    # DIDN'T FIND ANY OF THE SPECIFIED ARGS
     "help": { "exists": False, "value": None },
-    # found one of the specified args but no following value
+    # FOUND ONE OF THE SPECIFIED ARGS BUT NO FOLLOWING VALUE
     "debug": { "exists": True, "value": None },
 }
 ```
