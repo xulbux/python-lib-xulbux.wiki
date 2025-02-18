@@ -215,7 +215,7 @@ This method prints a nested data structure in a nicely formatted way, including 
 
 **Returns:** *no return value*
 
-**Syntax Highlighting:**<br>
+#### **Syntax Highlighting:**<br>
 The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
 The key's values are the styles (*formatting codes*) to apply to that part of the data structure:<br>
  `str` the color of strings in the data structure (*default is* `COLOR.blue`)<br>
