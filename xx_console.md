@@ -37,7 +37,7 @@ ARGS = Console.get_args({
 })
 ```
 The script containing this function could then be executed via the command line like this:
-```bash
+```ps
 python script.py -f /path/to/file --debug
 ```
 And like this, the method would return:
