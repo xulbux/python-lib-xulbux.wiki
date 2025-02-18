@@ -37,7 +37,7 @@ This is plain text, [br:blue](which is bright blue now.) Now it was automaticall
 
 ![auto color reset](img/auto-color-reset.png)
 
-This will only reset formatting codes, that have a [specific reset](#formatcodes-specificreset) listed below.
+This will only reset formatting codes, that have a specific reset (*listed below, under [all possible formatting keys](#all-possible-formatting-keys)*).
 That means if you use it where another formatting is already applied, that formatting is still there after the automatic reset:
 ```regex
 [cyan]This is cyan text, [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
@@ -137,7 +137,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
 3. **`[default]`** will just color the text in `default_color`
 4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
 
-Unlike the [standard console colors](#formatcodes-standardconsolecolors), the default color can be changed by using the following modifiers:
+Unlike the standard console colors (*under [all possible formatting keys](#all-possible-formatting-keys)*), the default color can be changed by using the following modifiers:
 
 - **`[l]`** will lighten the `default_color` text by `brightness_steps`%
 - **`[ll]`** will lighten the `default_color` text by `2 × brightness_steps`%

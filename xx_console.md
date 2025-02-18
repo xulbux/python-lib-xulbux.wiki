@@ -91,7 +91,7 @@ The log message supports special formatting codes. For more detailed information
 
 ### `debug()`, `info()`, `done()`, `warn()`, `fail()`, `exit()`
 
-These methods are all presets for the [`Console.log()`](#console-log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
+These methods are all presets for the [`Console.log()`](#log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
 **Additional Params:**
 - <code>pause: *bool*</code> whether to pause the program at the message or not (*different default depending on the log preset*)
 - <code>exit: *bool*</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
@@ -103,7 +103,7 @@ These methods are all presets for the [`Console.log()`](#console-log) method, wi
 ### `log_box()`
 
 Will print a box, containing a formatted log message.<br>
-Like in the [`Console.log()`](#console-log) method, it is possible to use special formatting codes inside the `*values`.
+Like in the [`Console.log()`](#log) method, it is possible to use special formatting codes inside the `*values`.
 **Params:**
 - <code>*values: *object*</code> the box content (each value is on a new line)
 - <code>start: *str* = ""</code> the string to print before the log box is printed
@@ -118,7 +118,7 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 ### `confirm()`
 
 This method can be used to ask a yes/no question.<br>
-Like in the [`Console.log()`](#console-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
+Like in the [`Console.log()`](#log) method, it is possible to use special formatting codes inside the `prompt`.<br>
 **Params:**
 - <code>prompt: *object*</code> the prompt to print before the question
 - <code>start: *str* = ""</code> the string to print before the question
@@ -158,7 +158,7 @@ This method acts like a standard Python `input()` with the advantage, that you c
 - optional mask character (hide user input, e.g. for passwords)
 - reset the ANSI formatting codes after the user continues
 
-Like in the [`Console.log()`](#console-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
+Like in the [`Console.log()`](#log) method, it is possible to use special formatting codes inside the `prompt`.<br>
 **Params:**
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
@@ -176,5 +176,15 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 
 ### `pwd_input()`
 
-This method almost works like the [`Console.restricted_input()`](#console-restrictedinput) method, but it always hides the user's input.<br>
- ⇾ *no additional [parameters](#console-restrictedinput-params)*
+This method almost works like the [`Console.restricted_input()`](#restricted_input) method, but it always hides the user's input.<br>
+**Params:**
+- <code>prompt: *object*</code> the prompt to print before the input
+- <code>start: *str* = ""</code> the string to print before the input
+- <code>end: *str* = "\n"</code> the string to print after the input
+- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the input
+- <code>allowed_chars: *str* = CHARS.all</code> the allowed text characters the user can type (*default is all characters*)
+- <code>min_length: *int* = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
+- <code>max_length: *int* = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
+- <code>reset_ansi: *bool* = True</code> whether to reset the ANSI formatting codes after the user continues
+
+**Returns:** the user's entry as a string
