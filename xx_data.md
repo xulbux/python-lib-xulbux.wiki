@@ -49,7 +49,8 @@ This method will remove custom defined comments from the data's keys, items and 
 
 **Returns:** the data with the comments removed
 
-**Example:**
+#### Example:
+
 ```python
 data = {
     "key1": [
@@ -84,7 +85,7 @@ For this example, `processed_data` would be:
     "key3": None
 }
 ```
-**This is because:**<br>
+*This is because:*<br>
 For `key1`, all the comments will just be removed, except at `value3` and `value4`:<br>
  `value3` The comment is removed, and the parts left and right are joined through `comment_sep`.<br>
  `value4` The whole value is removed, since the whole value was a comment.<br>
@@ -121,7 +122,8 @@ This method generates a unique ID based on the path to a specific value within a
 
 **Returns:** the generated path ID/s
 
-**<span id="data-getpathid-valuepaths">Value Paths:</span>**<br>
+#### <span id="data-getpathid-valuepaths">Value Paths:</span>
+
 To more easily explain `value_paths`, we'll take this data structure for an example:
 ```python
 {
@@ -134,7 +136,8 @@ To more easily explain `value_paths`, we'll take this data structure for an exam
 ... if we would want to change the value of `"apples"` to `"strawberries"`, our value path would be `healthy->fruit->apples`. This is because the value `"apples"` is in the `"fruit"` with the parent dictionary `"healthy"`.<br>
 If we don't know that the value is `"apples"` we can also use the index of that value, so `healthy->fruit->0`, since the index of `"apples"` in the list under `healthy->fruit` is `0`.
 
-**Path Separator:**<br>
+#### Path Separator:
+
 The `path_sep` parameter is the separator between the keys/indexes in the value path. In the [example above](#data-getpathid-valuepaths), `->` is used as the separator (*which is also the default separator*).<br>
 
 <br>
@@ -161,7 +164,8 @@ This method updates a value (*or a list of values*), using the provided path ID 
 
 **Returns:** the updated data structure
 
-**<span id="data-setvaluebypathid-updatevalues">Update Values:</span>**<br>
+#### <span id="data-setvaluebypathid-updatevalues">Update Values:</span>
+
 The `update_values` parameter is a combination of the path ID and the new value to be inserted at the location, that ID points to.<br>
 For example, if our path ID was `1>012`, and we want to update the value at that location to `"Hello, world!"`, our update value would be `1>012::Hello, world!`.<br>
 So you can update multiple values at once, you can also input a list of path IDs and new values, for example:
@@ -174,7 +178,8 @@ So you can update multiple values at once, you can also input a list of path IDs
 ]
 ```
 
-**Separator:**<br>
+#### Separator:
+
 The `sep` parameter is the separator between the path ID and the new value. In the [example above](#data-setvaluebypathid-updatevalues), `::` is used as the separator (*which is also the default separator*).
 
 <br>
@@ -192,7 +197,8 @@ This method converts a nested data structure into a nicely formatted string.<br>
 
 **Returns:** the formatted data structure as a string
 
-**<span id="data-tostr-compactness">Compactness:</span>**<br>
+#### <span id="data-tostr-compactness">Compactness:</span>
+
 The `compactness` parameter can be set to three different levels:<br>
  `0` expands everything possible<br>
  `1` only expands if there are other data structures inside the current item/value or if a line's characters amount is more than `max_width`<br>
@@ -215,7 +221,8 @@ This method prints a nested data structure in a nicely formatted way, including 
 
 **Returns:** *no return value*
 
-#### **Syntax Highlighting:**<br>
+#### Syntax Highlighting:
+
 The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
 The key's values are the styles (*formatting codes*) to apply to that part of the data structure:<br>
  `str` the color of strings in the data structure (*default is* `COLOR.blue`)<br>
