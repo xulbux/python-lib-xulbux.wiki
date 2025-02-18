@@ -30,7 +30,8 @@ This method will escape all of Python's special characters (*e.g.* `\n`*,* `\t`*
 
 **Returns:** The string with special characters and quotes escaped
 
-**String Quotes Escaping:**<br>
+#### String Quotes Escaping:
+
 If the string is later placed in double-quotes like `"some string"` then `str_quotes` should be `"`.<br>
 The same thing goes for a string like `'another string'`, in which case `str_quotes` should be `'`.
 

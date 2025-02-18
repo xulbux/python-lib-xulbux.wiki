@@ -73,7 +73,7 @@ Will clear the console in addition to completely resetting the ANSI formats.<br>
 
 <br>
 
-### <span id="console-log">`log()`</span>
+### `log()`
 
 Will print a nicely formatted log message.<br>
 **Params:**
@@ -150,7 +150,7 @@ This method allows for user input including linebreaks.<br>
 
 <br>
 
-### <span id="console-restrictedinput">`restricted_input()`</span>
+### `restricted_input()`
 
 This method acts like a standard Python `input()` with the advantage, that you can specify:
 - what text characters the user is allowed to type and
@@ -159,7 +159,7 @@ This method acts like a standard Python `input()` with the advantage, that you c
 - reset the ANSI formatting codes after the user continues
 
 Like in the [`Console.log()`](#console-log) method, it is possible to use special formatting codes inside the `prompt`.<br>
-**<span id="console-restrictedinput-params">Params:</span>**
+**Params:**
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input

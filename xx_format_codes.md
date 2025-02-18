@@ -53,7 +53,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
 ![escaped auto reset](img/escaped-auto-reset.png)
 
 -----------------------------------
-#### <span id="formatcodes-allpossibleformattingkeys">All possible Formatting Keys</span>
+#### All possible Formatting Keys
 
 - **RGB colors:**<br>
   Change the text color directly with an **RGB** color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
@@ -75,7 +75,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
   - `[BG:(255, 0, 136)]`
   - `[background:#7788FF]`
   - `[BG:#78F]`
-- **<span id="formatcodes-standardconsolecolors">standard console colors:</span>**<br>
+- **standard console colors:**<br>
   Change the text color to one of the standard console colors by just writing the color name in the square brackets.
   - `[black]`
   - `[red]`
@@ -91,13 +91,13 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
   - `[bright:black]` `[BR:black]`
   - `[bright:red]` `[BR:red]`
   - ...
-- **Background console colors:**<br>
+- **background console colors:**<br>
   Use the prefix `background:` `BG:` to set the background to a standard console color. (*Not all consoles support bright standard colors.*)<br>
   Examples:
   - `[background:black]` `[BG:black]`
   - `[background:red]` `[BG:red]`
   - ...
-- **Bright background console colors:**<br>
+- **bright background console colors:**<br>
   Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright console color. (*The order of the prefixes doesn't matter.*)<br>
   Examples:
   - `[background:bright:black]` `[BG:BR:black]`
@@ -113,7 +113,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
   - `[hidden]` `[hide]` `[h]`
   - `[strikethrough]` `[s]`
   - `[double-underline]` `[du]`
-- **<span id="formatcodes-specificreset">Specific reset:</span>**<br>
+- **Specific reset:**<br>
   Use these reset codes to remove a specific style, color or background. Again, there are long and short forms for each reset code.
   - `[_bold]` `[_b]`
   - `[_dim]`

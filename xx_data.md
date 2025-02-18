@@ -38,7 +38,7 @@ This method will remove duplicate items from data.<br>
 
 <br>
 
-### <span id="data-removecomments">`remove_comments()`</span>
+### `remove_comments()`
 
 This method will remove custom defined comments from the data's keys, items and values.<br>
 **Params:**
@@ -100,29 +100,29 @@ This method will check if two data structures are equal (*comments not ignored*)
 **Params:**
 - <code>data1: *DataStructure*</code> the first data structure to compare
 - <code>data2: *DataStructure*</code> the second data structure to compare
-- <code>ignore_paths: *str* | list[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#data-getpathid-valuepaths))
-- <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#data-getpathid-valuepaths))
-- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
-- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
+- <code>ignore_paths: *str* | list[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#value-paths))
+- <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#value-paths))
+- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#remove_comments))
+- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#remove_comments))
 
 **Returns:** `True` if the data structures are equal, `False` otherwise
 
 <br>
 
-### <span id="data-getpathid">`get_path_id()`</span>
+### `get_path_id()`
 
 This method generates a unique ID based on the path to a specific value within a nested data structure.<br>
 **Params:**
 - <code>data: *DataStructure*</code> the data structure to get the path ID from
 - <code>value_paths: *str* | list[*str*]</code> the path/s to the value/s to be updated
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path
-- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
-- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-removecomments))
+- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#remove_comments))
+- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#remove_comments))
 - <code>ignore_not_found: *bool* = False</code> if `True`, will not raise an exception if a path from `value_paths` is not found and instead return `None`
 
 **Returns:** the generated path ID/s
 
-#### <span id="data-getpathid-valuepaths">Value Paths:</span>
+#### Value Paths:
 
 To more easily explain `value_paths`, we'll take this data structure for an example:
 ```python
@@ -138,7 +138,7 @@ If we don't know that the value is `"apples"` we can also use the index of that 
 
 #### Path Separator:
 
-The `path_sep` parameter is the separator between the keys/indexes in the value path. In the [example above](#data-getpathid-valuepaths), `->` is used as the separator (*which is also the default separator*).<br>
+The `path_sep` parameter is the separator between the keys/indexes in the value path. In the [example above](#value-paths), `->` is used as the separator (*which is also the default separator*).<br>
 
 <br>
 
@@ -164,7 +164,7 @@ This method updates a value (*or a list of values*), using the provided path ID 
 
 **Returns:** the updated data structure
 
-#### <span id="data-setvaluebypathid-updatevalues">Update Values:</span>
+#### Update Values:
 
 The `update_values` parameter is a combination of the path ID and the new value to be inserted at the location, that ID points to.<br>
 For example, if our path ID was `1>012`, and we want to update the value at that location to `"Hello, world!"`, our update value would be `1>012::Hello, world!`.<br>
@@ -180,7 +180,7 @@ So you can update multiple values at once, you can also input a list of path IDs
 
 #### Separator:
 
-The `sep` parameter is the separator between the path ID and the new value. In the [example above](#data-setvaluebypathid-updatevalues), `::` is used as the separator (*which is also the default separator*).
+The `sep` parameter is the separator between the path ID and the new value. In the [example above](#update-values), `::` is used as the separator (*which is also the default separator*).
 
 <br>
 
@@ -197,7 +197,7 @@ This method converts a nested data structure into a nicely formatted string.<br>
 
 **Returns:** the formatted data structure as a string
 
-#### <span id="data-tostr-compactness">Compactness:</span>
+#### Compactness:
 
 The `compactness` parameter can be set to three different levels:<br>
  `0` expands everything possible<br>
@@ -212,7 +212,7 @@ This method prints a nested data structure in a nicely formatted way, including 
 **Params:**
 - <code>data: *DataStructure*</code> the data structure to print
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
-- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.to_str()`](#data-tostr-compactness))
+- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.to_str()`](#compactness))
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
 - <code>end: *str* = "\n"</code> the string to use at the end of the formatted data structure

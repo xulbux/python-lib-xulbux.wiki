@@ -136,7 +136,8 @@ This method will blend (*additive*) the current color with another color.<br>
 
 **Returns:** the blended `rgba()` color
 
-**Ratio Example:**<br>
+#### Ratio Example:
+
 If `ratio` is `0.0` it means 100% of the current color and 0% of the `other` color (2:0 *mixture*)<br>
 If `ratio` is `0.5` it means 50% of both colors (1:1 mixture)<br>
 If `ratio` is `1.0` it means 0% of the current color and 100% of the `other` color (0:2 *mixture*)
@@ -205,7 +206,6 @@ hsla(
 )
 ```
 A `hsla()` color object can be initialized with the three or four values mentioned above:
-`
 
 The `hsla()` color object can be treated like a list/tuple with the items:<br>
 `0` = hue channel value<br>
@@ -333,7 +333,8 @@ This method will blend (*additive*) the current color with another color.<br>
 
 **Returns:** the blended `hsla()` color
 
-**Ratio Example:**<br>
+#### Ratio Example:
+
 If `ratio` is `0.0` it means 100% of the current color and 0% of the `other` color (2:0 *mixture*)<br>
 If `ratio` is `0.5` it means 50% of both colors (1:1 mixture)<br>
 If `ratio` is `1.0` it means 0% of the current color and 100% of the `other` color (0:2 *mixture*)
@@ -531,7 +532,8 @@ This method will blend (*additive*) the current color with another color.<br>
 
 **Returns:** the blended `hexa()` color
 
-**Ratio Example:**<br>
+#### Ratio Example:
+
 If `ratio` is `0.0` it means 100% of the current color and 0% of the `other` color (2:0 *mixture*)<br>
 If `ratio` is `0.5` it means 50% of both colors (1:1 mixture)<br>
 If `ratio` is `1.0` it means 0% of the current color and 100% of the `other` color (0:2 *mixture*)
@@ -697,7 +699,8 @@ This method will convert the given RGBA color to a HEX integer.<br>
 
 **Returns:** the converted color as a HEX integer
 
-**<span id="color-rgbatohexint-preserveoriginal">Preserve Original (*RGBA to HEX int*):</span>**<br>
+#### Preserve Original (*RGBA to HEX int*):
+
 The problem with converting to an integer is that an integer will not preserve leading zeros.
 
 *Example:*<br>
@@ -720,7 +723,8 @@ This method will convert the given HEX integer to RGBA color channels.
 
 **Returns:** the converted RGBA color channels
 
-**<span id="color-hexinttorgba-preserveoriginal">Preserve Original (*HEX int to RGBA*):</span>**<br>
+#### Preserve Original (*HEX int to RGBA*):
+
 As [explained for the method `rgba_to_hex_int()`](#color-rgbatohexint-preserveoriginal), if `preserve_original` is true while converting an RGBA color to a HEX integer, if there's leading zeros, the first leading zero will be changed to `1`.
 
 To handle this when converting back to an RGBA color, if `preserve_original` is true and the red channel is only `1`, it will be set to `0`, since it assumes that this comes from the `rgba_to_hex_int()` conversion.
