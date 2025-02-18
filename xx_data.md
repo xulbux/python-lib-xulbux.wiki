@@ -179,22 +179,6 @@ The `sep` parameter is the separator between the path ID and the new value. In t
 
 <br>
 
-### `print()`
-
-This method prints a nested data structure in a nicely formatted way.<br>
-**Params:**
-- <code>data: *DataStructure*</code> the data structure to print
-- <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
-- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.to_str()`](#data-tostr-compactness))
-- <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
-- <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
-- <code>end: *str* = "\n"</code> the string to use at the end of the formatted data structure
-- <code>as_json: *bool* = False</code> whether to print the data structure in JSON format
-
-**Returns:** *no return value*
-
-<br>
-
 ### `to_str()`
 
 This method converts a nested data structure into a nicely formatted string.<br>
@@ -213,3 +197,44 @@ The `compactness` parameter can be set to three different levels:<br>
  `0` expands everything possible<br>
  `1` only expands if there are other data structures inside the current item/value or if a line's characters amount is more than `max_width`<br>
  `2` keeps everything collapsed (all on one line)
+
+<br>
+
+### `print()`
+
+This method prints a nested data structure in a nicely formatted way, including optional syntax highlighting.<br>
+**Params:**
+- <code>data: *DataStructure*</code> the data structure to print
+- <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
+- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.to_str()`](#data-tostr-compactness))
+- <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
+- <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
+- <code>end: *str* = "\n"</code> the string to use at the end of the formatted data structure
+- <code>as_json: *bool* = False</code> whether to print the data structure in JSON format
+- <code>syntax_highlighting: *dict[str, str]* | *bool* = {}</code> the syntax highlighting colors to apply to the data structure
+
+**Returns:** *no return value*
+
+**Syntax Highlighting:**<br>
+The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
+The key's values are the styles (*formatting codes*) to apply to that part of the data structure:<br>
+ `str` the color of strings in the data structure (*default is* `COLOR.blue`)<br>
+ `number` the color of numbers in the data structure (*default is* `COLOR.magenta`)<br>
+ `literal` the color of literals in the data structure (*default is* `COLOR.cyan`)<br>
+ `type` the color of displayed types (*e.g.* `bytes(...)`) in the data structure (*default is* `"i|" + COLOR.lightblue`)<br>
+ `punctuation` the color of punctuation in the data structure (*default is* `COLOR.darkgray`)
+
+The keys put in the dictionary from the `syntax_highlighting` parameter will overwrite the default styles.
+
+*Example:*<br>
+To only change the color of strings from the default `COLOR.blue` to for example `u|#00FF00` (*underlined & green*), we just add that one dictionary key with the style we want to the param `syntax_highlighting`:<br>
+```python
+Data.print(
+    data,
+    syntax_highlighting={
+        "str": "u|#00FF00"
+    },
+)
+```
+
+The syntax highlighting can be completely disabled by setting the `syntax_highlighting` parameter to `False`.

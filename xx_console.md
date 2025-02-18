@@ -110,6 +110,8 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 - <code>end: *str* = "\n"</code> the string to print after the log box is printed
 - <code>box_bg_color: *str*|*hexa*|*rgba* = "green"</code> the background color of the box
 - <code>default_color: *hexa*|*rgba* = "#000"</code> the default color of the `*values`
+- <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
+- <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
 
 **Returns:** *no return value*
 
@@ -129,6 +131,22 @@ Like in the [`Console.log()`](#console-log) method, it is possible to use specia
 - If the user entered nothing:
   - `True` if `default_is_yes` is true
   - `False` if `default_is_yes` is false
+
+<br>
+
+### `multiline_input()`
+
+This method allows for user input including linebreaks.<br>
+**Params:**
+- <code>prompt: *object*</code> the prompt to print before the input
+- <code>start: *str* = ""</code> the string to print before the input
+- <code>end: *str* = "\n"</code> the string to print after the input
+- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the input
+- <code>show_keybindings: *bool* = True</code> whether to display the special keybindings before the input or not
+- <code>input_prefix: *str* = " ⤷ "</code> the prefix of the first input line
+- <code>reset_ansi: *bool* = True</code> whether to reset the ANSI codes after the input or not
+
+**Returns:** the user's entry as a string, with linebreaks as `\n`
 
 <br>
 
