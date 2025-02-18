@@ -3,44 +3,52 @@ This class includes methods for logging and other actions within the console.
 
 <br>
 
-### `get_args()`
+### Class Properties
 
-This method is used to get the command arguments, for if the current file is run via the console as a command.<br>
-**Params:**<br>
-- <code>find_args: *dict*</code> a dictionary that specifies, which arguments you are looking for and under which alias they should be returned, if found. This dictionary could look something like this:
-  ```python
-  {
-      "filepath": ["-f", "--file", "-p", "--path", "-fp", "--filepath", "--file-path"],
-      "help":     ["-h", "--help"],
-      "debug":    ["-d", "--debug"]
-  }
-  ```
-  For this example, the command line could look like this:
-  ```bash
-  python main.py -f /path/to/file -d
-  ```
-  To get one value, you can allow multiple arguments, just like for the file path in the above example.
-
-**Returns:**<br>
-The method will return a dictionary, with the specified aliases and two values per alias:
-1. `"exists"` is `True` if one of the listed arguments is found and `False` otherwise
-2. `"value"` is the value of the argument (`None` *if the argument has no value*)
-
-So for the example command line from above, the method would return a dictionary:
-```python
-{
-    "filepath": { "exists": True, "value": "/path/to/file" },
-    "help":     { "exists": False, "value": None },
-    "debug":    { "exists": True, "value": None }
-}
-```
+`w` the current console columns (*in text characters*)<br>
+`h` the current console lines<br>
+`wh` a tuple with the console size as `(*columns*, *lines*)`<br>
+`usr` the current username
 
 <br>
 
-### `user()`
+### `get_args()`
 
-**Params:** *no parameters*<br>
-**Returns:** the username of the user of the current console session
+This method is used to get the command arguments, for if the current file is run via the console as a command.<br>
+**Param:** <code>find_args: *dict*</code> a dictionary that specifies, which arguments you are looking for and under which alias they should be returned<br>
+**Returns:** a dictionary, with the specified aliases and two values per alias:
+1. `"exists"` is `True` if one of the listed arguments is found and `False` otherwise
+2. `"value"` is the value of the argument (`None` *if the argument has no value*)
+
+#### Find arguments:
+
+The `find_args` parameter is a dictionary, where the keys specify under which alias the argument will be returned.
+The value of a key is a list with the possible command args to search for.
+
+*Example:*
+If we want to be able to pass a filepath and add the options for help and activate debugging mode, the `find_args` could look like this:
+```python
+ARGS = Console.get_args({
+    "filepath": ["-f", "--file", "-p", "--path"],
+    "help":     ["-h", "--help"],
+    "debug":    ["-d", "--debug"],
+})
+```
+The script containing this function could then be executed via the command line like this:
+```bash
+python script.py -f /path/to/file --debug
+```
+And like this, the method would return:
+```python
+{
+    # found one of the specified args with a following value
+    "filepath": { "exists": True, "value": "/path/to/file" },
+    # didn't find any of the specified args
+    "help":     { "exists": False, "value": None },
+    # found one of the specified args but no following value
+    "debug":    { "exists": True, "value": None },
+}
+```
 
 <br>
 

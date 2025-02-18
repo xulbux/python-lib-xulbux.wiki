@@ -4,7 +4,7 @@
 
 ### `to_type()`
 
-This method will try to convert to a fitting Python type (*a string* `"2.50"` *becomes a float* `2.5`).<br>
+This method will try to convert a string to a fitting Python type or structure (*a string* `"{'key': ['val1', 'val2']}"` *becomes a dictionary* `{"key": ["val1", "val2"]}`).<br>
 **Param:** <code>string: *str*</code> the string to be converted to its type<br>
 **Returns:** the string as a type
 

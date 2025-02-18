@@ -3,6 +3,29 @@ This class includes methods, used to work with lists, tuples, sets, frozensets a
 
 <br>
 
+### `serialize_bytes()`
+
+This method will convert a `bytearray()` or `bytes()` object to a JSON-compatible format (*dictionary*) with explicit keys.<br>
+**Param:** <code>data: *bytes* | *bytearray*</code> the data to serialize<br>
+**Returns:** the serialized data as a dictionary:<br>
+```python
+# bytes("Hello world!", "utf-8")
+{"bytes": "Hello world!", "encoding": "utf-8"}
+
+# bytearray("Bye world!", "utf-8")
+{"bytearray": "Bye world!", "encoding": "utf-8"}
+```
+
+<br>
+
+### `deserialize_bytes()`
+
+This method will convert a JSON-compatible format (*dictionary*) with explicit keys back to a `bytearray()` or `bytes()` object.<br>
+**Param:** <code>obj: *dict[str, str]*</code> the data to deserialize<br>
+**Returns:** the deserialized data
+
+<br>
+
 ### `chars_count()`
 
 This method will return the sum of the amount of all the characters (*including the keys if it's a dictionary*) in data.<br>
@@ -224,7 +247,7 @@ This method prints a nested data structure in a nicely formatted way, including 
 #### Syntax Highlighting:
 
 The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
-The key's values are the styles (*formatting codes*) to apply to that part of the data structure:<br>
+The key's values are the colors and styles (*see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes)*) to apply to that part of the data structure:<br>
  `str` the color of strings in the data structure (*default is* `COLOR.blue`)<br>
  `number` the color of numbers in the data structure (*default is* `COLOR.magenta`)<br>
  `literal` the color of literals in the data structure (*default is* `COLOR.cyan`)<br>
