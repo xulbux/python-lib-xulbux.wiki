@@ -95,6 +95,7 @@ The log message supports special formatting codes. For more detailed information
 - <code>end: *str* = "\n"</code> the string to print after the log message (*default* `\n`)
 - <code>title_bg_color: *hexa*|*rgba* = None</code> the background color of the title
 - <code>default_color: *hexa*|*rgba* = None</code> the default color of the log message
+- <code>_console_tabsize: *int* = 8</code> the tab size of the console (*should not have to be changed, since per default the console uses 8 spaces for tabs*)
 
 **Returns:** *no return value*
 
