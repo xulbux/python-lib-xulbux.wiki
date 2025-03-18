@@ -54,7 +54,7 @@ If you want to ignore the auto-reset functionality of `()` brackets, you can put
 
 You can also escape formatting codes themselves by putting a `/` or `\\` at the beginning, inside the square brackets:
 ```regex
-This is a formatting code: [br:green]([/b|#000|bg:br:green])\n
+This is a formatting code: [br:green]([\\b|#000|bg:br:green])\n
 And here's what it looks like: [b|#000|bg:br:green]Sample text.
 ```
 
