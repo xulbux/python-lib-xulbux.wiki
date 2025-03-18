@@ -45,12 +45,20 @@ That means if you use it where another formatting is already applied, that forma
 
 ![auto style reset](img/auto-style-reset.png)
 
-If you want to ignore the auto-reset functionality of `()` brackets, you can put a `\\` or `/` between them and the formatting code:
+If you want to ignore the auto-reset functionality of `()` brackets, you can put a `/` or `\\` between them and the formatting code:
 ```regex
 [cyan]This is cyan text, [u]/(which is underlined now.) And now it is still underlined and cyan.
 ```
 
 ![escaped auto reset](img/escaped-auto-reset.png)
+
+You can also escape formatting codes themselves by putting a `/` or `\\` at the beginning, inside the square brackets:
+```regex
+This is a formatting code: [br:green]([/b|#000|bg:br:green])\n
+And here's what it looks like: [b|#000|bg:br:green]Sample text.
+```
+
+![escaped formatting code](img/escaped-formatting-code.png)
 
 -----------------------------------
 #### All possible Formatting Keys
@@ -202,13 +210,60 @@ This method escapes all ANSI codes in a string, so they are visible when output 
 ### `remove_ansi()`
 
 This method removes all ANSI codes from a string.<br>
-**Param:** <code>ansi_string: *str*</code> the string that contains the ANSI codes to remove<br>
-**Returns:** the string with all the ANSI codes removed
+**Params:**
+- <code>ansi_string: *str*</code> the string that contains the ANSI codes to remove
+- <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
+
+**Returns:** the cleaned string or a tuple with the cleaned string and the removals
+
+#### Removals:
+
+If `get_removals` is true, the ANSI removals will be returned as a tuple.<br>
+Inside the tuple is another tuple for each removed ANSI code. This tuple contains the removal position and the removed ANSI code.
+
+*Example:*
+
+If we use the method on the string `"\x1b[1mHello \x1b[0mWorld!"`, the returned tuple from the method would look like this:
+```python
+(
+    # CLEANED STRING
+    "Hello World!",
+    # REMOVED CODES
+    (
+        (0, "\x1b[1m"),
+        (6, "\x1b[0m"),
+    ),
+)
+```
 
 <br>
 
 ### `remove_formatting()`
 
 This method removes all formatting codes from a string.<br>
-**Param:** <code>string: *str*</code> the string that contains the formatting codes to remove<br>
-**Returns:** the string with all the formatting codes removed
+**Params:**
+- <code>string: *str*</code> the string that contains the formatting codes to remove
+- <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
+
+**Returns:** the cleaned string or a tuple with the cleaned string and the removals
+
+#### Removals:
+
+If `get_removals` is true, the formatting code removals (*already translated to ANSI codes*) will be returned as a tuple.<br>
+Inside the tuple is another tuple for each removed formatting code. This tuple contains the removal position and the removed ANSI code.
+
+*Example:*
+
+If we use the method on the string `"[br:red](Hello) [b]World!"`, the returned tuple from the method would look like this:
+```python
+(
+    # CLEANED STRING
+    "Hello World!",
+    # REMOVED CODES
+    (
+        (0, "\x1b[91m"),
+        (5, "\x1b[39m"),  # AUTO RESET CODE
+        (6, "\x1b[1m"),
+    ),
+)
+```
