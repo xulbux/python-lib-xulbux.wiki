@@ -47,7 +47,7 @@ That means if you use it where another formatting is already applied, that forma
 
 If you want to ignore the auto-reset functionality of `()` brackets, you can put a `/` or `\\` between them and the formatting code:
 ```regex
-[cyan]This is cyan text, [u]/(which is underlined now.) And now it is still underlined and cyan.
+[cyan]This is cyan text, [u]\\(which is underlined now.) And now it is still underlined and cyan.
 ```
 
 ![escaped auto reset](img/escaped-auto-reset.png)
