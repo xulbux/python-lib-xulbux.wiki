@@ -67,6 +67,5 @@ For this JSON data:
 ```
 
 In this example, if you want to change the value of `"apples"`, you can use `healthy->fruit->apples` as the value-path.<br>
-If you don't know that the first list item is `"apples"`, you can use the items list index inside the value-path, so `healthy->fruit->0`.
-
-If the given value-path doesn't exist, it will be created.
+If you don't know that the first list item is `"apples"`, you can use the items list index inside the value-path, so `healthy->fruit->0`.<br>
+⇾ **If the given value-path doesn't exist, it will be created.**
