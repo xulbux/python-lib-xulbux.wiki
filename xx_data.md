@@ -18,7 +18,7 @@ This method will convert a `bytearray()` or `bytes()` object to a JSON-compatibl
 
 <br>
 
-### `deserialize_bytes()`
+### `deserialize_bytes()`
 
 This method will convert a JSON-compatible format (*dictionary*) with explicit keys back to a `bytearray()` or `bytes()` object.<br>
 **Param:** <code>obj: *dict[str, str]*</code> the data to deserialize<br>
@@ -72,8 +72,9 @@ This method will remove custom defined comments from the data's keys, items and 
 
 **Returns:** the data with the comments removed
 
-#### Example:
+#### Data Comments:
 
+Comments can be placed in the values, but also keys of the data. With comments, you can leave a quick note, but you can also easily comment big parts of the data:
 ```python
 data = {
     "key1": [
@@ -125,8 +126,8 @@ This method will check if two data structures are equal (*comments not ignored*)
 - <code>data2: *DataStructure*</code> the second data structure to compare
 - <code>ignore_paths: *str* | list[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#value-paths))
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#value-paths))
-- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#remove_comments))
-- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#remove_comments))
+- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-comments))
+- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-comments))
 
 **Returns:** `True` if the data structures are equal, `False` otherwise
 
@@ -139,8 +140,8 @@ This method generates a unique ID based on the path to a specific value within a
 - <code>data: *DataStructure*</code> the data structure to get the path ID from
 - <code>value_paths: *str* | list[*str*]</code> the path/s to the value/s to be updated
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path
-- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#remove_comments))
-- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#remove_comments))
+- <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-comments))
+- <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-comments))
 - <code>ignore_not_found: *bool* = False</code> if `True`, will not raise an exception if a path from `value_paths` is not found and instead return `None`
 
 **Returns:** the generated path ID/s
@@ -156,12 +157,12 @@ To more easily explain `value_paths`, we'll take this data structure for an exam
     }
 }
 ```
-... if we would want to change the value of `"apples"` to `"strawberries"`, our value path would be `healthy->fruit->apples`. This is because the value `"apples"` is in the `"fruit"` with the parent dictionary `"healthy"`.<br>
-If we don't know that the value is `"apples"` we can also use the index of that value, so `healthy->fruit->0`, since the index of `"apples"` in the list under `healthy->fruit` is `0`.
+... if we would want to target the list item `"apples"`, our value-path would be `healthy->fruit->apples`. This is because the item `"apples"` is under the key `"fruit"` with the parent dictionary `"healthy"`.<br>
+If we don't know that the list item is `"apples"` we can also use the list index of that item, so `healthy->fruit->0`, since the index of `"apples"` in the list under `healthy->fruit` is `0`.
 
 #### Path Separator:
 
-The `path_sep` parameter is the separator between the keys/indexes in the value path. In the [example above](#value-paths), `->` is used as the separator (*which is also the default separator*).<br>
+The `path_sep` parameter is the separator between the keys/indexes in the value-path. In the [example above](#value-paths), `->` is used as the separator (*which is also the default separator*).
 
 <br>
 

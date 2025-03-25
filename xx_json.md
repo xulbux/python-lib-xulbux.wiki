@@ -7,8 +7,8 @@
 This method will replace all special space characters with normal spaces.<br>
 **Params:**
 - <code>json_file: *str*</code> the path to the json file
-- <code>comment_start: *str* = ">>"</code> the start of a [custom json comment](#xxx)
-- <code>comment_end: *str* = "<<"</code> the end of a [custom json comment](#xxx)
+- <code>comment_start: *str* = ">>"</code> the start of a [custom json comment](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#data-comments)
+- <code>comment_end: *str* = "<<"</code> the end of a [custom json comment](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#data-comments)
 - <code>return_original: *bool* = False</code> whether to also return the original data, including comments
 
 **Returns:** the JSON data as a dictionary or a tuple with the processed data and the original data
@@ -34,9 +34,39 @@ This method will create a nicely formatted JSON file from a dictionary.<br>
 Update single/multiple values inside JSON files, without needing to know the rest of the data.<br>
 **Params:**
 - <code>json_file: *str*</code> the path to the json file
-- <code>update_values: *str* | list[*str*]</code> the path ID/s along with the new value/s to be inserted
-- <code>comment_start: *str* = ">>"</code> the start of a [custom json comment](#xxx)
-- <code>comment_end: *str* = "<<"</code> the end of a [custom json comment](#xxx)
-- <code>sep: *tuple[str, str]* = ("->", "::")</code> the separators between the path ID/s and the new value/s
+- <code>update_values: dict[*str*, *Any*]</code> the value-path/s along with the new value/s to be inserted
+- <code>comment_start: *str* = ">>"</code> the start of a [custom json comment](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#data-comments)
+- <code>comment_end: *str* = "<<"</code> the end of a [custom json comment](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#data-comments)
+- <code>path_sep: *str* = "->"</code> the separator of the value-path parts
 
 **Returns:** *no return value*
+
+#### Update values:
+
+The `update_values` parameter is a dictionary, where the keys are the paths to the data to update, and the values are the new values to set.
+
+*Example:*
+
+For this JSON data:
+```json
+{
+  "healthy": {
+    "fruit": ["apples", "bananas", "oranges"],
+    "vegetables": ["carrots", "broccoli", "celery"]
+  }
+}
+```
+... the `update_values` dictionary could look like this:
+```python
+{
+    # CHANGE VALUE "apples" TO "strawberries"
+    "healthy->fruit->0": "strawberries",
+    # CHANGE VALUE UNDER KEY "vegetables" TO [1, 2, 3]
+    "healthy->vegetables": [1, 2, 3]
+}
+```
+
+In this example, if you want to change the value of `"apples"`, you can use `healthy->fruit->apples` as the value-path.<br>
+If you don't know that the first list item is `"apples"`, you can use the items list index inside the value-path, so `healthy->fruit->0`.
+
+If the given value-path doesn't exist, it will be created.
