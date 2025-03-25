@@ -125,7 +125,7 @@ This method will check if two data structures are equal (*comments not ignored*)
 - <code>data1: *DataStructure*</code> the first data structure to compare
 - <code>data2: *DataStructure*</code> the second data structure to compare
 - <code>ignore_paths: *str* | list[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#value-paths))
-- <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#value-paths))
+- <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#path-separator))
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-comments))
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment (*see* [`Data.remove_comments()`](#data-comments))
 
