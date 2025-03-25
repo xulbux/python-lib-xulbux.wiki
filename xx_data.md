@@ -1,5 +1,5 @@
 # `Data`
-This class includes methods, used to work with lists, tuples, sets, frozensets and dictionaries.<br>
+This class includes methods, used to work with lists, tuples, sets, frozensets and dictionaries.
 
 <br>
 

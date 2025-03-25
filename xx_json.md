@@ -1,4 +1,5 @@
 # Json
+This class includes methods for advanced working with JSON files and data.
 
 <br>
 

@@ -591,7 +591,7 @@ This method will get the complementary color of the current color (*180 degrees 
 
 # `Color`
 
-This class includes all sorts of methods for working with colors in general (*RGBA, HSLA and HEXA*).<br>
+This class includes all sorts of methods for working with colors in general (*RGBA, HSLA and HEXA*).
 
 <br>
 
