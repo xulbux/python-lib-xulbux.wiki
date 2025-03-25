@@ -5,77 +5,67 @@ This class includes methods that are really helpful when working with strings.
 
 ### Class Properties
 
-A class property can be accessed with <code>Console.<*property name*></code>.
+A class property can be accessed with <code>Path.<*property name*></code>.
 
-`w` the current console columns (*in text characters*)<br>
-`h` the current console lines<br>
-`wh` a tuple with the console size as <code>(*columns*, *lines*)</code><br>
-`usr` the current username
+`cwd` the path to the current working directory<br>
+`script_dir` the path to the directory of the current script
 
 <br>
 
-### `get_args()`
+### `extend()`
 
-This method is used to get the command arguments, for if the current file is run via the console as a command.<br>
+This method tries to locate and extend a relative path to an absolute path.<br>
 **Params:**
-- <code>find_args: *dict*</code> a dictionary that specifies, which arguments you are looking for and under which alias they should be returned
-- <code>allow_spaces: *bool* = False</code> whether to take spaces as separator of arg values or as part of an arg value
+- <code>rel_path: *str*</code> the path to be extended
+- <code>search_in: *str* | list[*str*] = None</code> one or multiple directories to search the relative path in
+- <code>raise_error: *bool* = False</code> whether to raise an error if the `rel_path` couldn't be extended
+- <code>use_closest_match: *bool* = False</code> whether to correct typos in the `search_in` path/s
 
-**Returns:** an `Args` object, with the specified aliases and two values per alias:
-1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
-2. `value` is the value of the argument (`None` *if the argument has no value*)
+**Returns:**
+- the given `rel_path` as absolute path if it was located in any of the [search directories](#search-in)
+- `None` if the `rel_path` couldn't be located in any of the [search directories](#search-in)
 
-#### Find arguments:
+#### Search in:
 
-The `find_args` parameter is a dictionary, where the keys specify under which alias the argument will be returned.
-The value of a key is a list with the possible command args to search for.
+When the method tries to locate and extend a relative path, it first searches through the following directories:
+1. the drive root or the root directory
+2. the current working directory
+3. the script directory, where the script is running from
+4. the user's home directory
+5. the system temporary directory
+
+If the `rel_path` wasn't found in any of those directories, the method will search in the `search_in` directory/s, which is a single or multiple absolute directory path/s.
 
 *Example:*
 
-If we want to be able to pass a filepath, activate debugging mode and have the option for help, the `find_args` could look like this:
 ```python
-ARGS = Console.get_args({
-    "filepath": ["-f", "--file", "-p", "--path"],
-    "debug": ["-d", "--debug"],
-    "help": ["-h", "--help"],
-})
+search_in = [
+    "C:\\Users\\User\\Documents",
+    "C:\\Users\\User\\Desktop",
+    "D:\\other\\Path\\to\\Custom\\SearchDirectory"
+]
 ```
-
-The script containing this function could then be executed via the command line like this:
-```console
-python script.py -f /path/to/file --debug
-```
-And therefore the method would return:
-```python
-Args(
-    # FOUND ONE OF THE SPECIFIED ARGS WITH A FOLLOWING VALUE
-    filepath=ArgResult(exists=True, value="/path/to/file"),
-    # FOUND ONE OF THE SPECIFIED ARGS BUT NO FOLLOWING VALUE
-    debug=ArgResult(exists=True, value=None),
-    # DIDN'T FIND ANY OF THE SPECIFIED ARGS
-    help=ArgResult(exists=False, value=None),
-)
-```
-So if we here would want to check the `filepath` args value, we can access it like this:
-```python
-ARGS.filepath.value
-```
-
-#### Returned `Args` object:
-
-This is the object that stores found command arguments under their aliases with their results.
-The `Args` object also has some helpful methods:
-- `len(ARGS)` returns the number of args stored in the object
-- `ARGS.dict()` returns the stored args as a dictionary
-- `ARGS.keys()` returns the aliases of the stored args as `dict_keys([...])`
-- `ARGS.values()` returns the results of the stored args as `dict_values([...])`
-- `ARGS.items()` returns the aliases and results of the stored args as `dict_items([...])`
 
 <br>
 
-### `is_admin()`
+### `extend_or_make()`
 
-**Params:** *no parameters*<br>
-**Returns:** `True` if the current console session is run as administrator and `False` otherwise
+This method tries to locate and extend a relative path to an absolute path, and if the relative path couldn't be located, it generates a path, as if it was located.<br>
+**Params:**
+- <code>rel_path: *str*</code> the path to be extended
+- <code>search_in: *str* | list[*str*] = None</code> one or multiple directories to search the relative path in
+- <code>prefer_script_dir: *bool* = True</code> whether to make a path that points to `rel_path` in the script directory or not (*then it points to `rel_path` in the CWD*)
+- <code>use_closest_match: *bool* = False</code> whether to correct typos in the `search_in` path/s
+
+**Returns:** the extended path if `rel_path` was located and the generated path if it wasn't
 
 <br>
+
+### `remove()`
+
+This method the directory or the directory's content at the specified path.<br>
+**Params:**
+- <code>path: *str*</code> the path to the directory to be removed/emptied
+- <code>only_content: *bool* = False</code> whether to remove only the directory's content
+
+**Returns:** *no return value*
