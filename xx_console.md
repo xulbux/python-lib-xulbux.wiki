@@ -73,13 +73,6 @@ The `Args` object also has some helpful methods:
 
 <br>
 
-### `is_admin()`
-
-**Params:** *no parameters*<br>
-**Returns:** `True` if the current console session is run as administrator and `False` otherwise
-
-<br>
-
 ### `pause_exit()`
 
 Will print a prompt and then pause and/or exit the program.<br>
