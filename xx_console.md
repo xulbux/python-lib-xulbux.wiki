@@ -28,14 +28,22 @@ This method is used to get the command arguments, for if the current file is run
 #### Find arguments:
 
 The `find_args` parameter is a dictionary, where the keys specify under which alias the argument will be returned.
-The value of a key is a list with the possible command args to search for.
+The value of a key is one of the following two options:
+- a list of strings, which are the arg flags to look for (*e.g.* `["-f", "--file"]`)
+- a dictionary with the following keys:
+  - `flags` (<code>list[*str*]</code>) the arg flags to look for (*e.g.* `["-f", "--file"]`)
+  - `default` (<code>*Any*</code>) the default value of the argument if it is not found
 
 *Example:*
 
-If we want to be able to pass a filepath, activate debugging mode and have the option for help, the `find_args` could look like this:
+If we want to be able to pass a filepath, a list of numbers, activate debugging mode and get help, the `find_args` could look like this:
 ```python
 ARGS = Console.get_args({
     "filepath": ["-f", "--file", "-p", "--path"],
+    "numbers": {
+        "flags": ["-n", "--numbers"],
+        "default": 0,
+    },
     "debug": ["-d", "--debug"],
     "help": ["-h", "--help"],
 })
@@ -48,11 +56,13 @@ python script.py -f /path/to/file --debug
 And therefore the method would return:
 ```python
 Args(
-    # FOUND ONE OF THE SPECIFIED ARGS WITH A FOLLOWING VALUE
+    # FOUND ONE OF THE SPECIFIED FLAGS WITH A FOLLOWING VALUE
     filepath=ArgResult(exists=True, value="/path/to/file"),
-    # FOUND ONE OF THE SPECIFIED ARGS BUT NO FOLLOWING VALUE
+    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND USES DEFAULT VALUE
+    numbers=ArgResult(exists=False, value=0),
+    # FOUND ONE OF THE SPECIFIED FLAGS BUT NO FOLLOWING VALUE
     debug=ArgResult(exists=True, value=None),
-    # DIDN'T FIND ANY OF THE SPECIFIED ARGS
+    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND HAS NO DEFAULT VALUE
     help=ArgResult(exists=False, value=None),
 )
 ```

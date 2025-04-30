@@ -182,29 +182,21 @@ This method tries to retrieve a value, using the provided path ID (*generated wi
 
 This method updates a value (*or a list of values*), using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data structure to update
-- <code>update_values: *str* | list[*str*]</code> the path ID/s along with the new value/s to be inserted
-- <code>sep: *str* = "::"</code> the separator to separate the path ID/s and the new value/s
+- <code>data: *DataStructure*</code> the data structure to update values in
+- <code>update_values: dict[*str*, *Any*]</code> the path ID/s along with the new value/s to be inserted
 
 **Returns:** the updated data structure
 
 #### Update Values:
 
-The `update_values` parameter is a combination of the path ID and the new value to be inserted at the location, that ID points to.<br>
-For example, if our path ID was `1>012`, and we want to update the value at that location to `"Hello, world!"`, our update value would be `1>012::Hello, world!`.<br>
-So you can update multiple values at once, you can also input a list of path IDs and new values, for example:
+The `update_values` parameter is a dictionary with the path IDs as keys and the new value/s to be inserted at the location specified by that ID:
 ```python
-[
-    "1>012::new value 1",
-    "1>203::new value 2",
-    "1>124::new value 3",
+{
+    "1>012": "new value 1",  # REPLACE OLD VALUE WITH A NEW STRING VALUE
+    "1>203": [123, "abc"],   # REPLACE OLD VALUE WITH A LIST
     ...
-]
+}
 ```
-
-#### Separator:
-
-The `sep` parameter is the separator between the path ID and the new value. In the [example above](#update-values), `::` is used as the separator (*which is also the default separator*).
 
 <br>
 

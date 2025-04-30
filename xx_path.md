@@ -19,7 +19,7 @@ This method tries to locate and extend a relative path to an absolute path.<br>
 - <code>rel_path: *str*</code> the path to be extended
 - <code>search_in: *str* | list[*str*] = None</code> one or multiple directories to search the relative path in
 - <code>raise_error: *bool* = False</code> whether to raise an error if the `rel_path` couldn't be extended
-- <code>use_closest_match: *bool* = False</code> whether to correct typos in the `search_in` path/s
+- <code>use_closest_match: *bool* = False</code> whether to try to correct typos in the `search_in` path/s
 
 **Returns:**
 - the given `rel_path` as absolute path if it was located in any of the [search directories](#search-in)
@@ -55,7 +55,7 @@ This method tries to locate and extend a relative path to an absolute path, and 
 - <code>rel_path: *str*</code> the path to be extended
 - <code>search_in: *str* | list[*str*] = None</code> one or multiple directories to search the relative path in
 - <code>prefer_script_dir: *bool* = True</code> whether to make a path that points to `rel_path` in the script directory or not (*then it points to `rel_path` in the CWD*)
-- <code>use_closest_match: *bool* = False</code> whether to correct typos in the `search_in` path/s
+- <code>use_closest_match: *bool* = False</code> whether to try to correct typos in the `search_in` path/s
 
 **Returns:** the extended path if `rel_path` was located and the generated path if it wasn't
 
@@ -63,7 +63,7 @@ This method tries to locate and extend a relative path to an absolute path, and 
 
 ### `remove()`
 
-This method the directory or the directory's content at the specified path.<br>
+This method removes the directory or the directory's content at the specified path.<br>
 **Params:**
 - <code>path: *str*</code> the path to the directory to be removed/emptied
 - <code>only_content: *bool* = False</code> whether to remove only the directory's content

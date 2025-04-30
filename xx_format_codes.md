@@ -213,6 +213,7 @@ This method removes all ANSI codes from a string.<br>
 **Params:**
 - <code>ansi_string: *str*</code> the string that contains the ANSI codes to remove
 - <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
+- <code>_ignore_linebreaks: *bool* = False</code> whether to ignore line breaks for the removal positions
 
 **Returns:** the cleaned string or a tuple with the cleaned string and the removals
 
@@ -244,6 +245,7 @@ This method removes all formatting codes from a string.<br>
 **Params:**
 - <code>string: *str*</code> the string that contains the formatting codes to remove
 - <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
+- <code>_ignore_linebreaks: *bool* = False</code> whether to ignore line breaks for the removal positions
 
 **Returns:** the cleaned string or a tuple with the cleaned string and the removals
 

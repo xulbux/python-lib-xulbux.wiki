@@ -121,7 +121,7 @@ This method will get the inverse color of the current color.<br>
 ### `.grayscale()`
 
 This method will convert the current color to grayscale (*using the luminance formula*).<br>
-**Params:** *no parameters*<br>
+**Param:** <code>method: *str* = "wcag2"</code> the luminance calculation method to use (*see [Luminance Method](#method)*)<br>
 **Returns:** the grayscale `rgba()` color object
 
 <br>
@@ -318,7 +318,7 @@ This method will get the inverse color of the current color.<br>
 ### `.grayscale()`
 
 This method will convert the current color to grayscale (*using the luminance formula*).<br>
-**Params:** *no parameters*<br>
+**Param:** <code>method: *str* = "wcag2"</code> the luminance calculation method to use (*see [Luminance Method](#method)*)<br>
 **Returns:** the grayscale `hsla()` color object
 
 <br>
@@ -517,7 +517,7 @@ This method will get the inverse color of the current color.<br>
 ### `.grayscale()`
 
 This method will convert the current color to grayscale (*using the luminance formula*).<br>
-**Params:** *no parameters*<br>
+**Param:** <code>method: *str* = "wcag2"</code> the luminance calculation method to use (*see [Luminance Method](#method)*)<br>
 **Returns:** the grayscale `hexa()` color object
 
 <br>
@@ -739,12 +739,20 @@ This method will calculate the luminance of the given `R`, `G` and `B` values.<b
 - <code>g: *int*</code> the green channel
 - <code>b: *int*</code> the blue channel
 - <code>output_type: *type* = None</code> the type/range of the returned luminance value
+- <code>method: *str* = "wcag2"</code> the luminance calculation method to use
 
 **Returns:**<br>
 the luminance value of the given `RGB` values as:<br>
  integer in `[0, 100]` if `output_type` is `int`<br>
  float in `[0.0, 1.0]` if `output_type` is `float`<br>
  integer in `[0, 255]` if `output_type` is `None`
+
+#### Method:
+The `method` param can be set to any of the following luminance calculation methods:
+- `"wcag2"` WCAG 2.0 standard (*default and most accurate for perception*)
+- `"wcag3"` Draft WCAG 3.0 standard with improved coefficients
+- `"simple"` Simple arithmetic mean (*less accurate*)
+- `"bt601"` ITU-R BT.601 standard (*older TV standard*)
 
 <br>
 

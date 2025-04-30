@@ -9,6 +9,7 @@ This method will rename the extension of the given file.<br>
 **Params:**
 - <code>file: *str*</code> the path to the file
 - <code>new_extension: *str*</code> the new extension of the file
+- <code>full_extension: *bool* = False</code> whether to rename the full extension (*e.g.* `.tar.gz`) or just the last part (*e.g.* `.gz`)
 - <code>camel_case_filename: *bool* = False</code> whether to additionally make the filename CamelCase
 
 **Returns:** *no return value*
