@@ -1,4 +1,4 @@
-<h2>$\color{#FF8080}\textsf{★}$ <em>Python Library by <a href="https://github.com/XulbuX"><b>XulbuX</b></a></em> $\color{#FF8080}\textsf{★}$</h2>
+<h2>★ <em>Python Library by <a href="https://github.com/XulbuX"><b>XulbuX</b></a></em> ★</h2>
 
 
 <h3>Project Links</h3>
