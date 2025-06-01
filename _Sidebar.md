@@ -1,4 +1,4 @@
-<h2>★ <em>Python Library by <a href="https://github.com/XulbuX"><b>XulbuX</b></a></em> ★</h2>
+<h2>★ <em>Python Library by <a href="https://github.com/XulbuX"><b>XulbuX</b></a></em> ★</h2>
 
 
 <h3>Project Links</h3>
