@@ -9,7 +9,7 @@ Generates a regex pattern, that matches pairs of quotes.<br>
 **Params:** *no params*<br>
 **Returns:** the generated regex pattern (***Attention:** Requires non-standard library `regex`, not standard library `re`!*)
 
-##### Usage:
+#### Usage:
 
 The `quotes()` pattern includes two named groups `quote` and `string`, which can be used to extract the type of quote and the content inside the quotes, respectively.
 
