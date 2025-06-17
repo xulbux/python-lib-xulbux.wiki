@@ -7,9 +7,9 @@ This class includes methods for logging and other actions within the console.
 
 A class property can be accessed with <code>Console.<*property name*></code>.
 
-`w` the current console columns (*in text characters*)<br>
-`h` the current console lines<br>
-`wh` a tuple with the console size as <code>(*columns*, *lines*)</code><br>
+`w` the current console width in text characters (*if there's no console it returns the default console width* `80`)<br>
+`h` the current console height in lines (*if there's no console it returns the default console height* `24`)<br>
+`wh` a tuple with the console size as <code>(*columns*, *lines*)</code> (*if there's no console it returns the default console size* `(80, 24)`)<br>
 `usr` the current username
 
 <br>
@@ -32,7 +32,7 @@ The value of a key is one of the following two options:
 - a list of strings, which are the arg flags to look for (*e.g.* `["-f", "--file"]`)
 - a dictionary with the following keys:
   - `flags` (<code>list[*str*]</code>) the arg flags to look for (*e.g.* `["-f", "--file"]`)
-  - `default` (<code>*Any*</code>) the default value of the argument if it is not found
+  - `default` (`Any`) the default value of the argument if it is not found
 
 *Example:*
 
@@ -115,8 +115,8 @@ The log message supports special formatting codes. For more detailed information
 - <code>format_linebreaks: *bool* = True</code> whether to format (*indent after*) the line breaks or not
 - <code>start: *str* = ""</code> the string to print before the log message
 - <code>end: *str* = "\n"</code> the string to print after the log message (*default* `\n`)
-- <code>title_bg_color: *hexa*|*rgba* = None</code> the background color of the title
-- <code>default_color: *hexa*|*rgba* = None</code> the default color of the log message
+- <code>title_bg_color: Optional[Hexa | Rgba] = None</code> the background color of the title
+- <code>default_color: Optional[Hexa | Rgba] = None</code> the default color of the log message
 - <code>_console_tabsize: *int* = 8</code> the tab size of the console (*should not have to be changed, since per default the console uses 8 spaces for tabs*)
 
 **Returns:** *no return value*
@@ -127,29 +127,101 @@ The log message supports special formatting codes. For more detailed information
 
 These methods are all presets for the [`Console.log()`](#log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
 **Additional Params:**
-- <code>active: *bool*</code> whether to print the message or not (*to easily enable/disable debug logs*)
+- <code>active: *bool*</code> whether to print the message or not, to easily enable/disable debug logs (*not all presets have this parameter*)
 - <code>pause: *bool*</code> whether to pause the program at the message or not (*different default depending on the log preset*)
 - <code>exit: *bool*</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
+- <code>reset_ansi: *bool*</code> whether to reset the ANSI codes after the message was printed (*not all presets have this parameter* | *different default depending on the log preset*)
 
 **Returns:** *no return value*
 
 <br>
 
-### `log_box()`
+### `log_box_filled()`
 
-Will print a box, containing a formatted log message.<br>
+Will print a box with a colored background, containing a formatted log message.<br>
 The `*values` can be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
 **Params:**
-- <code>*values: *object*</code> the box content (each value is on a new line)
+- <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before the log box is printed
 - <code>end: *str* = "\n"</code> the string to print after the log box is printed
-- <code>box_bg_color: *str*|*hexa*|*rgba* = "green"</code> the background color of the box
-- <code>default_color: *hexa*|*rgba* = "#000"</code> the default color of the `*values`
+- <code>box_bg_color: *str* | Rgba | Hexa = "green"</code> the background color of the box
+- <code>default_color: Optional[Rgba | Hexa] = "#000"</code> the default color of the `*values`
 - <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
 - <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
 
 **Returns:** *no return value*
+
+### `log_box_bordered()`
+
+Will print a bordered box, containing a formatted log message.<br>
+The `*values` can be formatted with special formatting codes.
+For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+**Params:**
+- <code>*values: *object*</code> the box content (*each value is on a new line*)
+- <code>start: *str* = ""</code> the string to print before
+- <code>end: *str* = "\n"</code> the string to print after
+- <code>border_type: Literal["standard", "rounded", "strong", "double"] = "rounded"</code> one of the predefined border character sets
+- <code>border_style: *str* | Rgba | Hexa = f"dim|{COLOR.gray}"</code> the style of the border (*special formatting codes*)
+- <code>default_color: Optional[Rgba | Hexa] = "#000"</code> the default color of the `*values`
+- <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
+- <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
+- <code>_border_chars: Optional[tuple[*str*,*str*,*str*,*str*,*str*,*str*,*str*,*str*]] = None</code> define your own border characters set (*overwrites* `border_type`)
+
+**Returns:** *no return value*
+
+#### Border types:
+The `border_type` can be one of the following predefined border character sets:
+- `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│')` which looks like this:
+  ```console
+  ┌──────────────┐
+  │ Content      │
+  │ More content │
+  └──────────────┘
+  ```
+- `rounded` uses the character set `('╭', '─', '╮', '│', '╯', '─', '╰', '│')` which looks like this:
+  ```console
+  ╭──────────────╮
+  │ Content      │
+  │ More content │
+  ╰──────────────╯
+  ```
+- `strong` uses the character set `('┏', '━', '┓', '┃', '┛', '━', '┗', '┃')` which looks like this:
+  ```console
+  ┏━━━━━━━━━━━━━━┓
+  ┃ Content      ┃
+  ┃ More content ┃
+  ┗━━━━━━━━━━━━━━┛
+  ```
+- `double` uses the character set `('╔', '═', '╗', '║', '╝', '═', '╚', '║')` which looks like this:
+  ```console
+  ╔══════════════╗
+  ║ Content      ║
+  ║ More content ║
+  ╚══════════════╝
+  ```
+
+#### Border chars:
+You can also define your own border characters set by passing a tuple of 8 strings to the `_border_chars` parameter.
+The characters in the tuple correspond to the following border positions:
+1. top-left corner
+2. top border
+3. top-right corner
+4. right border
+5. bottom-right corner
+6. bottom border
+7. bottom-left corner
+8. left border
+
+*Example:*
+
+For an even better visual understanding, this is what gets output with the character set `('A', 'b', 'C', 'd', 'E', 'f', 'G', 'h')`:
+```console
+AbbbbbbbbbbbbbbC
+h Content      d
+h More content d
+GffffffffffffffE
+```
 
 ### `confirm()`
 
@@ -160,7 +232,7 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 - <code>prompt: *object*</code> the prompt to print before the question
 - <code>start: *str* = ""</code> the string to print before the question
 - <code>end: *str* = "\n"</code> the string to print after the question
-- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the question
+- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the question
 - <code>default_is_yes: *bool* = True</code> whether the default answer is yes or no (*if the user continues without entering anything or an unrecognized answer*)
 
 **Returns:**
@@ -180,9 +252,9 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the input
+- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the input
 - <code>show_keybindings: *bool* = True</code> whether to display the special keybindings before the input or not
-- <code>input_prefix: *str* = " ⤷ "</code> the prefix of the first input line
+- <code>input_prefix: *str* = " ⮡ "</code> the prefix of the first input line
 - <code>reset_ansi: *bool* = True</code> whether to reset the ANSI codes after the input or not
 
 **Returns:** the user's entry as a string, with linebreaks as `\n`
@@ -203,11 +275,11 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the input
+- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the input
 - <code>allowed_chars: *str* = CHARS.all</code> the allowed text characters the user can type (*default is all characters*)
-- <code>min_length: *int* = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
-- <code>max_length: *int* = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
-- <code>mask_char: *str* = None</code> the mask character to hide the user's input
+- <code>min_length: Optional[*int*] = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
+- <code>max_length: Optional[*int*] = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
+- <code>mask_char: Optional[*str*] = None</code> the mask character to hide the user's input
 - <code>reset_ansi: *bool* = True</code> whether to reset the ANSI formatting codes after the user continues
 
 **Returns:** the user's entry as a string
@@ -221,10 +293,10 @@ This method works the same as [`Console.restricted_input()`](#restricted_input),
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: *hexa*|*rgba* = COLOR.cyan</code> the default color of the input
+- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the input
 - <code>allowed_chars: *str* = CHARS.all</code> the allowed text characters the user can type (*default is all characters*)
-- <code>min_length: *int* = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
-- <code>max_length: *int* = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
+- <code>min_length: Optional[*int*] = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
+- <code>max_length: Optional[*int*] = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
 - <code>reset_ansi: *bool* = True</code> whether to reset the ANSI formatting codes after the user continues
 
 **Returns:** the user's entry as a string

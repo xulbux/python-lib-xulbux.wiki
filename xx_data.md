@@ -21,7 +21,7 @@ This method will convert a `bytearray()` or `bytes()` object to a JSON-compatibl
 ### `deserialize_bytes()`
 
 This method will convert a JSON-compatible format (*dictionary*) with explicit keys back to a `bytearray()` or `bytes()` object.<br>
-**Param:** <code>obj: *dict[str, str]*</code> the data to deserialize<br>
+**Param:** <code>obj: dict[*str*, *str*]</code> the data to deserialize<br>
 **Returns:** the deserialized data
 
 <br>
@@ -29,7 +29,7 @@ This method will convert a JSON-compatible format (*dictionary*) with explicit k
 ### `chars_count()`
 
 This method will return the sum of the amount of all the characters (*including the keys if it's a dictionary*) in data.<br>
-**Param:** <code>data: *DataStructure*</code> the data to count the characters in<br>
+**Param:** <code>data: DataStructure</code> the data to count the characters in<br>
 **Returns:** the sum of the amount of all the characters
 
 <br>
@@ -37,7 +37,7 @@ This method will return the sum of the amount of all the characters (*including 
 ### `strip()`
 
 This method will remove all leading and trailing whitespaces from data items.<br>
-**Param:** <code>data: *DataStructure*</code> the data to strip<br>
+**Param:** <code>data: DataStructure</code> the data to strip<br>
 **Returns:** the stripped data
 
 <br>
@@ -46,7 +46,7 @@ This method will remove all leading and trailing whitespaces from data items.<br
 
 This method will remove empty items from data.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data to remove empty items from
+- <code>data: DataStructure</code> the data to remove empty items from
 - <code>spaces_are_empty: *bool* = False</code> whether to count items with only spaces as empty
 
 **Returns:** the data with the empty items removed
@@ -56,7 +56,7 @@ This method will remove empty items from data.<br>
 ### `remove_duplicates()`
 
 This method will remove duplicate items from data.<br>
-**Param:** <code>data: *DataStructure*</code> the data to remove duplicates from<br>
+**Param:** <code>data: DataStructure</code> the data to remove duplicates from<br>
 **Returns:** the data with the duplicates removed
 
 <br>
@@ -65,7 +65,7 @@ This method will remove duplicate items from data.<br>
 
 This method will remove custom defined comments from the data's keys, items and values.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data to remove comments from
+- <code>data: DataStructure</code> the data to remove comments from
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment
 - <code>comment_end: *str* = "<<"</code> the string that marks the end of a comment
 - <code>comment_sep: *str* = ""</code> a string with which a comment will be replaced, if it is in the middle of a string
@@ -122,8 +122,8 @@ For `key3`, since all its values are just comments, the key will still exist, bu
 
 This method will check if two data structures are equal (*comments not ignored*).<br>
 **Params:**
-- <code>data1: *DataStructure*</code> the first data structure to compare
-- <code>data2: *DataStructure*</code> the second data structure to compare
+- <code>data1: DataStructure</code> the first data structure to compare
+- <code>data2: DataStructure</code> the second data structure to compare
 - <code>ignore_paths: *str* | list[*str*] = ""</code> parts of the structure to ignore while comparing (*see* [`Data.get_path_id()`](#value-paths))
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path (*see* [`Data.get_path_id()`](#path-separator))
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-comments))
@@ -137,7 +137,7 @@ This method will check if two data structures are equal (*comments not ignored*)
 
 This method generates a unique ID based on the path to a specific value within a nested data structure.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data structure to get the path ID from
+- <code>data: DataStructure</code> the data structure to get the path ID from
 - <code>value_paths: *str* | list[*str*]</code> the path/s to the value/s to be updated
 - <code>path_sep: *str* = "->"</code> the separator to separate the parts of the path
 - <code>comment_start: *str* = ">>"</code> the string that marks the start of a comment (*see* [`Data.remove_comments()`](#data-comments))
@@ -170,7 +170,7 @@ The `path_sep` parameter is the separator between the keys/indexes in the value-
 
 This method tries to retrieve a value, using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data structure to get the value from
+- <code>data: DataStructure</code> the data structure to get the value from
 - <code>path_id: *str*</code> the path ID to get the value from
 - <code>get_key: *bool* = False</code> whether to return the value's key instead of the value itself
 
@@ -182,8 +182,8 @@ This method tries to retrieve a value, using the provided path ID (*generated wi
 
 This method updates a value (*or a list of values*), using the provided path ID (*generated with* [`Data.get_path_id()`](#data-getpathid)), within a nested data structure.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data structure to update values in
-- <code>update_values: dict[*str*, *Any*]</code> the path ID/s along with the new value/s to be inserted
+- <code>data: DataStructure</code> the data structure to update values in
+- <code>update_values: dict[*str*, Any]</code> the path ID/s along with the new value/s to be inserted
 
 **Returns:** the updated data structure
 
@@ -204,7 +204,7 @@ The `update_values` parameter is a dictionary with the path IDs as keys and the 
 
 This method converts a nested data structure into a nicely formatted string.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data structure to convert
+- <code>data: DataStructure</code> the data structure to convert
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
 - <code>compactness: *int* = 1</code> the level of compactness of the data structure
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
@@ -226,14 +226,14 @@ The `compactness` parameter can be set to three different levels:<br>
 
 This method prints a nested data structure in a nicely formatted way, including optional syntax highlighting.<br>
 **Params:**
-- <code>data: *DataStructure*</code> the data structure to print
+- <code>data: DataStructure</code> the data structure to print
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
 - <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.to_str()`](#compactness))
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
 - <code>end: *str* = "\n"</code> the string to use at the end of the formatted data structure
 - <code>as_json: *bool* = False</code> whether to print the data structure in JSON format
-- <code>syntax_highlighting: *dict[str, str]* | *bool* = {}</code> the syntax highlighting colors to apply to the data structure
+- <code>syntax_highlighting: dict[*str*, *str*] | *bool* = {}</code> the syntax highlighting colors to apply to the data structure
 
 **Returns:** *no return value*
 

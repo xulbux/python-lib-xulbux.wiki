@@ -141,9 +141,14 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 #### Additional Formatting Codes when a `default_color` is set
 
 1. **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`
+  (*if no* `default_color` *is set, it resets everything, exactly like* `[_]`)
 2. **`[*color]`** will reset the text color, just like `[_color]`, but then also make it `default_color`
+  (*if no* `default_color` *is set, both are treated as invalid formatting codes*)
 3. **`[default]`** will just color the text in `default_color`
+  (*if no* `default_color` *is set, it's treated as an invalid formatting code*)
 4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
+  (*if no* `default_color` *is set, both are treated as invalid formatting codes*)
+
 
 Unlike the standard console colors (*under [all possible formatting keys](#all-possible-formatting-keys)*), the default color can be changed by using the following modifiers:
 
@@ -156,6 +161,7 @@ Unlike the standard console colors (*under [all possible formatting keys](#all-p
 - **`[ddd]`** will darken the `default_color` text by `3 × brightness_steps`%
 - ... etc.
 Per default, you can also use `+` and `-` to get lighter and darker `default_color` versions.
+All of these lighten/darken formatting codes are treated as invalid if no `default_color` is set.
 
 <br>
 
@@ -164,7 +170,7 @@ Per default, you can also use `+` and `-` to get lighter and darker `default_col
 This is a print function, whose print values can be formatted using formatting codes.<br>
 **Params:**
 - <code>*values: *object*</code> the values to format and print
-- <code>default_color: *rgba* | *hexa* = None</code> the default text color to use if no other text color was applied
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
 - <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
 - <code>sep: *str* = " "</code> the separator to join the `*values` with
 - <code>end: *str* = "\n"</code> the string to print after the `*values`
@@ -179,7 +185,7 @@ This is a print function, whose print values can be formatted using formatting c
 This is an input function, whose input prompt can be formatted using formatting codes.<br>
 **Params:**
 - <code>prompt: *object* = ""</code> the prompt to display
-- <code>default_color: *rgba* | *hexa* = None</code> the default text color to use if no other text color was applied
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
 - <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
 - <code>reset_ansi: *bool* = False</code> whether the ANSI formatting should be reset after the user confirms the input and the program continues to run
 
@@ -192,7 +198,7 @@ This is an input function, whose input prompt can be formatted using formatting 
 This method converts the formatting codes in a string to ANSI codes.<br>
 **Params:**
 - <code>string: *str*</code> the string that contains the formatting codes to convert
-- <code>default_color: *rgba* | *hexa* = None</code> the default text color to use if no other text color was applied
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
 - <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
 
 **Returns:** the string with the valid formatting codes converted to ANSI codes

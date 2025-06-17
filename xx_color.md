@@ -7,7 +7,7 @@ rgba(
     r: int,
     g: int,
     b: int,
-    a: float = None
+    a: Optional[float] = None
 )
 ```
 The `rgba()` color object can be treated like a list/tuple with the items:<br>
@@ -130,7 +130,7 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *rgba*</code> the color to blend with
+- <code>other: Rgba</code> the color to blend with
 - <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
@@ -202,7 +202,7 @@ hsla(
     h: int,
     s: int,
     l: int,
-    a: float = None
+    a: Optional[float] = None
 )
 ```
 A `hsla()` color object can be initialized with the three or four values mentioned above:
@@ -327,7 +327,7 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *rgba*</code> the color to blend with
+- <code>other: Rgba</code> the color to blend with
 - <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
@@ -526,7 +526,7 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *rgba*</code> the color to blend with
+- <code>other: Rgba</code> the color to blend with
 - <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
 - <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
@@ -599,7 +599,7 @@ This class includes all sorts of methods for working with colors in general (*RG
 
 This method will confirm if the given color is a valid RGBA color.<br>
 **Params:**
-- <code>color: *str* | *list* | *tuple* | *dict*</code> the color to check
+- <code>color: AnyRgba</code> the color to check
 - <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 
 **Returns:** `True` if the color is valid, `False` otherwise
@@ -610,7 +610,7 @@ This method will confirm if the given color is a valid RGBA color.<br>
 
 This method will confirm if the given color is a valid HSLA color.<br>
 **Params:**
-- <code>color: *str* | *list* | *tuple* | *dict*</code> the color to check
+- <code>color: AnyHsla</code> the color to check
 - <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 
 **Returns:** `True` if the color is valid, `False` otherwise
@@ -621,7 +621,7 @@ This method will confirm if the given color is a valid HSLA color.<br>
 
 This method will confirm if the given color is a valid HEXA color.<br>
 **Params:**
-- <code>color: *str* | *int*</code> the color to check
+- <code>color: AnyHexa</code> the color to check
 - <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 - <code>get_prefix: *bool* = False</code> whether to additionally return the HEX prefix if the color is valid
 
@@ -635,7 +635,7 @@ if `get_prefix` is true: `(True, <prefix>)` if the color is valid, `(False, No
 
 This method will confirm if the color is a valid RGBA, HSLA or HEXA color.<br>
 **Params:**
-- <code>color: *str* | *list* | *tuple* | *dict*</code> the color to check
+- <code>color: AnyRgba | AnyHsla | AnyHexa</code> the color to check
 - <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 
 **Returns:** `True` if the color is valid, `False` otherwise
@@ -645,7 +645,7 @@ This method will confirm if the color is a valid RGBA, HSLA or HEXA color.<br>
 ### `has_alpha()`
 
 This method will confirm if the given color has an alpha channel.<br>
-**Param:** <code>color: *rgba* | *hsla* | *hexa*</code> the color to check<br>
+**Param:** <code>color: Rgba | Hsla | Hexa</code> the color to check<br>
 **Returns:** `True` if the color has an alpha channel, `False` otherwise
 
 <br>
@@ -653,7 +653,7 @@ This method will confirm if the given color has an alpha channel.<br>
 ### `to_rgba()`
 
 This method will convert the given color to a `rgba()` color object.<br>
-**Param:** <code>color: *hsla* | *hexa*</code> the color to convert<br>
+**Param:** <code>color: Hsla | Hexa</code> the color to convert<br>
 **Returns:** the converted color as a `rgba()` color object
 
 <br>
@@ -661,7 +661,7 @@ This method will convert the given color to a `rgba()` color object.<br>
 ### `to_hsla()`
 
 This method will convert the given color to a `hsla()` color object.<br>
-**Param:** <code>color: *rgba* | *hexa*</code> the color to convert<br>
+**Param:** <code>color: Rgba | Hexa</code> the color to convert<br>
 **Returns:** the converted color as a `hsla()` color object
 
 <br>
@@ -669,7 +669,7 @@ This method will convert the given color to a `hsla()` color object.<br>
 ### `to_hexa()`
 
 This method will convert the given color to a `hexa()` color object.<br>
-**Param:** <code>color: *rgba* | *hsla*</code> the color to convert<br>
+**Param:** <code>color: Rgba | Hsla</code> the color to convert<br>
 **Returns:** the converted color as a `hexa()` color object
 
 <br>
@@ -694,7 +694,7 @@ This method will convert the given RGBA color to a HEX integer.<br>
 - <code>r: *int*</code> the red channel
 - <code>g: *int*</code> the green channel
 - <code>b: *int*</code> the blue channel
-- <code>a: *float* = None</code> an optional alpha channel
+- <code>a: Optional[*float*] = None</code> an optional alpha channel
 - <code>preserve_original: *bool* = False</code> whether to preserve the exact original color ([*not recommended setting this to true*](#preserve-original-rgba-to-hex-int))
 
 **Returns:** the converted color as a HEX integer
@@ -738,8 +738,8 @@ This method will calculate the luminance of the given `R`, `G` and `B` values.<b
 - <code>r: *int*</code> the red channel
 - <code>g: *int*</code> the green channel
 - <code>b: *int*</code> the blue channel
-- <code>output_type: *type* = None</code> the type/range of the returned luminance value
-- <code>method: *str* = "wcag2"</code> the luminance calculation method to use
+- <code>output_type: Optional[*type*] = None</code> the type/range of the returned luminance value
+- <code>method: Literal["wcag2", "wcag3", "simple", "bt601"] = "wcag2"</code> the luminance calculation method to use
 
 **Returns:**<br>
 the luminance value of the given `RGB` values as:<br>
@@ -759,7 +759,7 @@ The `method` param can be set to any of the following luminance calculation meth
 ### `text_color_for_on_bg()`
 
 This method will calculate if text should be black or white, depending on contrast to the given background color.<br>
-**Param:** <code>text_bg_color: *rgba* | *hexa*</code> the background color to check against<br>
+**Param:** <code>text_bg_color: Rgba | Hexa</code> the background color to check against<br>
 **Returns:**<br>
 the color black or white in the format of the given background color:<br>
  `rgba()` color object if `text_bg_color` is an RGBA color<br>
@@ -772,7 +772,7 @@ the color black or white in the format of the given background color:<br>
 
 This method will adjust the lightness of the given color.<br>
 **Params:**
-- <code>color: *rgba* | *hexa*</code> the color to adjust
+- <code>color: Rgba | Hexa</code> the color to adjust
 - <code>lightness_change: *float*</code> the amount to adjust the lightness by, between `-1.0` (*darken by 100%*) and `1.0` (*lighten by 100%*)
 
 **Returns:**<br>
@@ -785,7 +785,7 @@ the adjusted color as a `hexa()` color object, if the given color is a HEXA colo
 
 This method will adjust the saturation of the given color.<br>
 **Params:**
-- <code>color: *rgba* | *hexa*</code> the color to adjust
+- <code>color: Rgba | Hexa</code> the color to adjust
 - <code>saturation_change: *float*</code> the amount to adjust the saturation by, between `-1.0` (*desaturate by 100%*) and `1.0` (*saturate by 100%)
 
 **Returns:**<br>

@@ -35,7 +35,7 @@ This method will create a nicely formatted JSON file from a dictionary.<br>
 Update single/multiple values inside JSON files, without needing to know the rest of the data.<br>
 **Params:**
 - <code>json_file: *str*</code> the path to the json file
-- <code>update_values: dict[*str*, *Any*]</code> the value-path/s along with the new value/s to be inserted
+- <code>update_values: dict[*str*, Any]</code> the value-path/s along with the new value/s to be inserted
 - <code>comment_start: *str* = ">>"</code> the start of a [custom json comment](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#data-comments)
 - <code>comment_end: *str* = "<<"</code> the end of a [custom json comment](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#data-comments)
 - <code>path_sep: *str* = "->"</code> the separator of the value-path parts (*see* [`Data.get_path_id()`](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_data#path-separator))

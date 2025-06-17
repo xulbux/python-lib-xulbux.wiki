@@ -48,5 +48,5 @@ This method will try to get all the function/method calls (*JavaScript, Python, 
 This method will check if the code is likely to be JavaScript.<br>
 **Params:**
 - <code>code: *str*</code> the string to check<br>
-- <code>funcs: *list* = ["__", "$t", "$lang"]</code> the list of specific function names which can be in the string, that's likely JavaScript
+- <code>funcs: list[*str*] = ["__", "$t", "$lang"]</code> the list of specific function names which can be in the string, that's likely JavaScript
 **Returns:** `True` if the code is likely to be JavaScript and `False` otherwise

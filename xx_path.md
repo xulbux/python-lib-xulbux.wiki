@@ -53,7 +53,7 @@ search_in = [
 This method tries to locate and extend a relative path to an absolute path, and if the relative path couldn't be located, it generates a path, as if it was located.<br>
 **Params:**
 - <code>rel_path: *str*</code> the path to be extended
-- <code>search_in: *str* | list[*str*] = None</code> one or multiple directories to search the relative path in
+- <code>search_in: Optional[*str* | list[*str*]] = None</code> one or multiple directories to search the relative path in
 - <code>prefer_script_dir: *bool* = True</code> whether to make a path that points to `rel_path` in the script directory or not (*then it points to `rel_path` in the CWD*)
 - <code>use_closest_match: *bool* = False</code> whether to try to correct typos in the `search_in` path/s
 
