@@ -70,10 +70,12 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[(255, 0, 136)]`
   - `[255, 0, 136]`
 - **HEX colors:**<br>
-  Change the text color directly with a **HEX** color inside the square brackets. (*If* `RGB` *or* `RRGGBB` *formatting code is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
+  Change the text color directly with a **HEX** color inside the square brackets. (*Whether the* `RGB` *or* `RRGGBB` *HEX format is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
   Examples:
+  - `[0x7788FF]`
   - `[#7788FF]`
   - `[7788FF]`
+  - `[0x78F]`
   - `[#78F]`
   - `[78F]`
 - **background RGB / HEX colors:**<br>
