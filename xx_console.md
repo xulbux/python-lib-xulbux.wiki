@@ -152,6 +152,8 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 
 **Returns:** *no return value*
 
+<br>
+
 ### `log_box_bordered()`
 
 Will print a bordered box, containing a formatted log message.<br>
@@ -171,7 +173,8 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 **Returns:** *no return value*
 
 #### Border types:
-The `border_type` can be one of the following predefined border character sets:
+The `border_type` can be one of the following predefined border character sets:<br>
+(*In an actual console the horizontal **and** vertical lines should be connected.*)
 - `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│')` which looks like this:
   ```console
   ┌──────────────┐
@@ -222,6 +225,8 @@ h Content      d
 h More content d
 GffffffffffffffE
 ```
+
+<br>
 
 ### `confirm()`
 
