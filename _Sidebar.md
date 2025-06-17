@@ -43,10 +43,10 @@
   </li>
   <li><b>Supported Python Versions:</b>
     <ul>
-      <li>Python 3.10</li>
-      <li>Python 3.11</li>
-      <li>Python 3.12</li>
       <li>Python 3.13</li>
+      <li>Python 3.12</li>
+      <li>Python 3.11</li>
+      <li>Python 3.10</li>
     </ul>
   </li>
   <li><b>Topics:</b>
