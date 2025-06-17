@@ -4,21 +4,21 @@
 <h3>Project Links</h3>
 
 <ul>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/issues">Bug Reports</a></li>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/blob/main/CHANGELOG.md">Changelog</a></li>
   <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX">Homepage</a></li>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/blob/main/LICENSE">License</a></li>
   <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/tree/main/src">Source Code</a></li>
+  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/blob/main/CHANGELOG.md">Changelog</a></li>
+  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/issues">Bug Reports</a></li>
+  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/blob/main/LICENSE">License</a></li>
 </ul>
 
 
 <h3>Testing and Formatting</h3>
 
 <ul>
-  <li><a href="https://pypi.org/project/pytest/">pytest</a></li>
   <li><a href="https://pypi.org/project/black/">black</a></li>
   <li><a href="https://pypi.org/project/flake8/">flake8</a></li>
   <li><a href="https://pypi.org/project/isort/">isort</a></li>
+  <li><a href="https://pypi.org/project/pytest/">pytest</a></li>
 </ul>
 
 
@@ -51,9 +51,9 @@
   </li>
   <li><b>Topics:</b>
     <ul>
-      <li>Software Development</li>
       <li>Libraries</li>
       <li>Python Modules</li>
+      <li>Software Development</li>
     </ul>
   </li>
 </ul>
