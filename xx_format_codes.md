@@ -65,13 +65,13 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 
 - **RGB colors:**<br>
   Change the text color directly with an **RGB** color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
-  Examples:
+  *Examples:*
   - `[rgb(115, 117, 255)]`
   - `[(255, 0, 136)]`
   - `[255, 0, 136]`
 - **HEX colors:**<br>
   Change the text color directly with a **HEX** color inside the square brackets. (*Whether the* `RGB` *or* `RRGGBB` *HEX format is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
-  Examples:
+  *Examples:*
   - `[0x7788FF]`
   - `[#7788FF]`
   - `[7788FF]`
@@ -80,7 +80,7 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[78F]`
 - **background RGB / HEX colors:**<br>
   Change the background color directly with an **RGB or HEX** color inside the square brackets, using the `background:` `BG:` prefix. (*Same RGB / HEX formatting code rules as for text color.*)<br>
-  Examples:
+  *Examples:*
   - `[background:rgb(115, 117, 255)]`
   - `[BG:(255, 0, 136)]`
   - `[background:#7788FF]`
@@ -97,19 +97,19 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[white]`
 - **bright console colors:**<br>
   Use the prefix `bright:` `BR:` to use the bright variant of the standard console color.<br>
-  Examples:
+  *Examples:*
   - `[bright:black]` `[BR:black]`
   - `[bright:red]` `[BR:red]`
   - ...
 - **background console colors:**<br>
   Use the prefix `background:` `BG:` to set the background to a standard console color. (*Not all consoles support bright standard colors.*)<br>
-  Examples:
+  *Examples:*
   - `[background:black]` `[BG:black]`
   - `[background:red]` `[BG:red]`
   - ...
 - **bright background console colors:**<br>
   Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright console color. (*The order of the prefixes doesn't matter.*)<br>
-  Examples:
+  *Examples:*
   - `[background:bright:black]` `[BG:BR:black]`
   - `[background:bright:red]` `[BG:BR:red]`
   - ...
