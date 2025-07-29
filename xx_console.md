@@ -174,7 +174,7 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 
 #### Border types:
 The `border_type` can be one of the following predefined border character sets:<br>
-(*In an actual console the horizontal **and** vertical lines should be connected.*)
+(*In an actual console the border-line would be connected with **no gaps**.*)
 - `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│')` which looks like this:
   ```console
   ┌──────────────┐
