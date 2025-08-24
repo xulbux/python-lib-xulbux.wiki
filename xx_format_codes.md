@@ -63,13 +63,13 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 -----------------------------------
 #### All possible Formatting Keys
 
-- **RGB colors:**<br>
+- **RGB Colors:**<br>
   Change the text color directly with an **RGB** color inside the square brackets. (*With or without* `rgb()` *brackets doesn't matter.*)<br>
   *Examples:*
   - `[rgb(115, 117, 255)]`
   - `[(255, 0, 136)]`
   - `[255, 0, 136]`
-- **HEX colors:**<br>
+- **HEX Colors:**<br>
   Change the text color directly with a **HEX** color inside the square brackets. (*Whether the* `RGB` *or* `RRGGBB` *HEX format is used, and if there's a* `#` *or* `0x` *prefix, doesn't matter.*)<br>
   *Examples:*
   - `[0x7788FF]`
@@ -78,14 +78,14 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[0x78F]`
   - `[#78F]`
   - `[78F]`
-- **background RGB / HEX colors:**<br>
+- **Background RGB / HEX Colors:**<br>
   Change the background color directly with an **RGB or HEX** color inside the square brackets, using the `background:` `BG:` prefix. (*Same RGB / HEX formatting code rules as for text color.*)<br>
   *Examples:*
   - `[background:rgb(115, 117, 255)]`
   - `[BG:(255, 0, 136)]`
   - `[background:#7788FF]`
   - `[BG:#78F]`
-- **standard console colors:**<br>
+- **Standard Console Colors:**<br>
   Change the text color to one of the standard console colors by just writing the color name in the square brackets.
   - `[black]`
   - `[red]`
@@ -95,25 +95,25 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[magenta]`
   - `[cyan]`
   - `[white]`
-- **bright console colors:**<br>
+- **Bright Console Colors:**<br>
   Use the prefix `bright:` `BR:` to use the bright variant of the standard console color.<br>
   *Examples:*
   - `[bright:black]` `[BR:black]`
   - `[bright:red]` `[BR:red]`
   - ...
-- **background console colors:**<br>
+- **Background Console Colors:**<br>
   Use the prefix `background:` `BG:` to set the background to a standard console color. (*Not all consoles support bright standard colors.*)<br>
   *Examples:*
   - `[background:black]` `[BG:black]`
   - `[background:red]` `[BG:red]`
   - ...
-- **bright background console colors:**<br>
+- **Bright Background Console Colors:**<br>
   Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright console color. (*The order of the prefixes doesn't matter.*)<br>
   *Examples:*
   - `[background:bright:black]` `[BG:BR:black]`
   - `[background:bright:red]` `[BG:BR:red]`
   - ...
-- **Text styles:**<br>
+- **Text Styles:**<br>
   Use the built-in text formatting to change the style of the text. There are long and short forms for each formatting code. (*Not all consoles support all text styles.*)
   - `[bold]` `[b]`
   - `[dim]`
@@ -123,7 +123,7 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[hidden]` `[hide]` `[h]`
   - `[strikethrough]` `[s]`
   - `[double-underline]` `[du]`
-- **Specific reset:**<br>
+- **Specific Reset:**<br>
   Use these reset codes to remove a specific style, color or background. Again, there are long and short forms for each reset code.
   - `[_bold]` `[_b]`
   - `[_dim]`
@@ -135,7 +135,7 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   - `[_double-underline]` `[_du]`
   - `[_color]` `[_c]`
   - `[_background]` `[_bg]`
-- **Total reset:**<br>
+- **Total Reset:**<br>
   This will reset all previously applied formatting codes.
   - `[_]`
 
