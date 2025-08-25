@@ -1,4 +1,4 @@
-# **consts**
+# `consts`
 
 ## `COLOR`
 
