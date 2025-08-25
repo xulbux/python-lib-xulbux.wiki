@@ -240,7 +240,7 @@ This method prints a nested data structure in a nicely formatted way, including 
 #### Syntax Highlighting:
 
 The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
-The key's values are the colors and styles (*see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes)*) to apply to that part of the data structure:<br>
+The key's values are the colors and styles (*see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes)*) to apply to that part of the data structure:<br>
  `str` the color of strings in the data structure (*default is* `COLOR.blue`)<br>
  `number` the color of numbers in the data structure (*default is* `COLOR.magenta`)<br>
  `literal` the color of literals in the data structure (*default is* `COLOR.cyan`)<br>

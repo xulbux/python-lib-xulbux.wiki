@@ -108,7 +108,7 @@ Will clear the console in addition to completely resetting the ANSI formats.<br>
 ### `log()`
 
 Will print a nicely formatted log message.<br>
-The log message supports special formatting codes. For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+The log message supports special formatting codes. For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>title: *str*</code> the title of the log message
 - <code>prompt: *object* = ""</code> the prompt to print before the log message
@@ -140,7 +140,7 @@ These methods are all presets for the [`Console.log()`](#log) method, with the o
 
 Will print a box with a colored background, containing a formatted log message.<br>
 The `*values` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before the log box is printed
@@ -158,7 +158,7 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 
 Will print a bordered box, containing a formatted log message.<br>
 The `*values` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before
@@ -232,7 +232,7 @@ GffffffffffffffE
 
 This method can be used to ask a yes/no question.<br>
 The `prompt` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>prompt: *object*</code> the prompt to print before the question
 - <code>start: *str* = ""</code> the string to print before the question
@@ -252,7 +252,7 @@ For more detailed information about formatting codes, see the [`xx_format_codes`
 
 This method allows for user input including linebreaks.<br>
 The `prompt` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
@@ -275,7 +275,7 @@ This method acts like a standard Python `input()` with the advantage, that you c
 - reset the ANSI formatting codes after the user continues
 
 The `prompt` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`xx_format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/xx_format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>prompt: *object*</code> the prompt to print before the input
 - <code>start: *str* = ""</code> the string to print before the input
