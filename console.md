@@ -18,17 +18,19 @@ A class property can be accessed with <code>Console.<*property name*></code>.
 
 This method is used to get the command arguments, for if the current file is run via the console as a command.<br>
 **Params:**
-- <code>find_args: *dict*</code> a dictionary that specifies, which arguments you are looking for and under which alias they should be returned
+- <code>find_args: *dict*</code> a dictionary that specifies where you are looking for which arguments and under which alias they should be returned
 - <code>allow_spaces: *bool* = False</code> whether to take spaces as separator of arg values or as part of an arg value
 
 **Returns:** an `Args` object, with the specified aliases and two values per alias:
 1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
-2. `value` is the value of the argument (`None` *if the argument has no value*)
+2. `value` is the value of the argument or a list of values for the `"before"` and `"after"` options (`None` *if the argument has no value and* `[]` *if no* `"before"` *or* `"after"` *arguments were found*)
 
 #### Find arguments:
 
 The `find_args` parameter is a dictionary, where the keys specify under which alias the argument will be returned.
-The value of a key is one of the following two options:
+The value of a key is one of the following options:
+- the literal `"before"` which looks for all non-flagged arguments before the first flagged argument (*can only be used once*)
+- the literal `"after"` which looks for all non-flagged arguments after the value of the last flagged argument (*can only be used once*)
 - a list of strings, which are the arg flags to look for (*e.g.* `["-f", "--file"]`)
 - a dictionary with the following keys:
   - `flags` (<code>list[*str*]</code>) the arg flags to look for (*e.g.* `["-f", "--file"]`)
@@ -36,11 +38,19 @@ The value of a key is one of the following two options:
 
 *Example:*
 
-If we want to be able to pass a filepath, a list of numbers, activate debugging mode and get help, the `find_args` could look like this:
+If we want to be able to:
+- pass multiple filepaths without a flag
+- specify a config file
+- specify a number
+- activate debugging mode
+- show program help
+
+...the `find_args` could look like this:
 ```python
 ARGS = Console.get_args({
-    "filepath": ["-f", "--file", "-p", "--path"],
-    "numbers": {
+    "files": "before",
+    "config": ["-c", "--config"],
+    "number": {
         "flags": ["-n", "--numbers"],
         "default": 0,
     },
@@ -50,32 +60,34 @@ ARGS = Console.get_args({
 ```
 
 The script containing this function could then be executed via the command line like this:
-```console
-python script.py -f /path/to/file --debug
+```bash
+python script.py "/path/to/file1" "/path/to/file2" -c "config.json" --debug
 ```
-And therefore the method would return:
+...and therefore the method would return:
 ```python
 Args(
+    # FOUND TWO ARGUMENTS BEFORE THE FIRST FLAG
+    files=ArgResult(exists=True, value=["/path/to/file1", "/path/to/file2"]),
     # FOUND ONE OF THE SPECIFIED FLAGS WITH A FOLLOWING VALUE
-    filepath=ArgResult(exists=True, value="/path/to/file"),
+    config=ArgResult(exists=True, value="config.json"),
     # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND USES DEFAULT VALUE
-    numbers=ArgResult(exists=False, value=0),
+    number=ArgResult(exists=False, value=0),
     # FOUND ONE OF THE SPECIFIED FLAGS BUT NO FOLLOWING VALUE
     debug=ArgResult(exists=True, value=None),
     # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND HAS NO DEFAULT VALUE
     help=ArgResult(exists=False, value=None),
 )
 ```
-So if we here would want to check the `filepath` args value, we can access it like this:
+So if we here would want to check the `config` arg's value, we can access it like this:
 ```python
-ARGS.filepath.value
+ARGS.config.value
 ```
 
 #### Returned `Args` object:
 
 This is the object that stores found command arguments under their aliases with their results.
 The `Args` object also has some helpful methods:
-- `len(ARGS)` returns the number of args stored in the object
+- `len(ARGS)` returns the number of args (*aliases*) stored in the object
 - `ARGS.dict()` returns the stored args as a dictionary
 - `ARGS.keys()` returns the aliases of the stored args as `dict_keys([...])`
 - `ARGS.values()` returns the results of the stored args as `dict_values([...])`
@@ -234,10 +246,10 @@ This method can be used to ask a yes/no question.<br>
 The `prompt` can be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
-- <code>prompt: *object*</code> the prompt to print before the question
-- <code>start: *str* = ""</code> the string to print before the question
-- <code>end: *str* = "\n"</code> the string to print after the question
-- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the question
+- <code>prompt: *object*</code> the input prompt (*question*)
+- <code>start: *str* = ""</code> the string to print before the question-input
+- <code>end: *str* = ""</code> the string to print after the question-input
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default color of the question
 - <code>default_is_yes: *bool* = True</code> whether the default answer is yes or no (*if the user continues without entering anything or an unrecognized answer*)
 
 **Returns:**
@@ -254,10 +266,10 @@ This method allows for user input including linebreaks.<br>
 The `prompt` can be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
-- <code>prompt: *object*</code> the prompt to print before the input
+- <code>prompt: *object*</code> the input prompt
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the input
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default color of the input
 - <code>show_keybindings: *bool* = True</code> whether to display the special keybindings before the input or not
 - <code>input_prefix: *str* = " ⮡ "</code> the prefix of the first input line
 - <code>reset_ansi: *bool* = True</code> whether to reset the ANSI codes after the input or not
@@ -266,7 +278,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 
 <br>
 
-### `restricted_input()`
+### `input()`
 
 This method acts like a standard Python `input()` with the advantage, that you can specify:
 - what text characters the user is allowed to type and
@@ -277,31 +289,46 @@ This method acts like a standard Python `input()` with the advantage, that you c
 The `prompt` can be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
-- <code>prompt: *object*</code> the prompt to print before the input
+placeholder: Optional[str] = None,
+mask_char: Optional[str] = None,
+min_len: Optional[int] = None,
+max_len: Optional[int] = None,
+allowed_chars: str = CHARS.all,  #type: ignore[assignment]
+allow_paste: bool = True,
+validator: Optional[Callable[[str], Optional[str]]] = None,
+- <code>prompt: *object*</code> the input prompt
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the input
-- <code>allowed_chars: *str* = CHARS.all</code> the allowed text characters the user can type (*default is all characters*)
-- <code>min_length: Optional[*int*] = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
-- <code>max_length: Optional[*int*] = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
-- <code>mask_char: Optional[*str*] = None</code> the mask character to hide the user's input
-- <code>reset_ansi: *bool* = True</code> whether to reset the ANSI formatting codes after the user continues
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default color of the input
+- <code>placeholder: Optional[*str*] = None</code> a placeholder text that is shown when the input is empty
+- <code>mask_char: Optional[*str*] = None</code> if set, the input will be masked with this character
+- <code>min_len: Optional[*int*] = None</code> the minimum length of the input (*required to submit*)
+- <code>max_len: Optional[*int*] = None</code> the maximum length of the input (*can't write further if reached*)
+- <code>allowed_chars: *str* = CHARS.all</code> a string of characters that are allowed to be inputted (*default allows all characters*)
+- <code>allow_paste: *bool* = True</code> whether to allow pasting text into the input or not
+- <code>validator: Optional[Callable[[*str*], Optional[*str*]]] = None</code> an optional function that takes the current input as a string and returns a string error message if the input is invalid or nothing (`None`) if the input is valid
 
 **Returns:** the user's entry as a string
 
-<br>
+#### Validator Function:
+The validator function is structured the following way:
+```python
+def my_validator(user_input: str) -> Optional[str]:
+    ...
+```
 
-### `pwd_input()`
+*Example:*
 
-This method works the same as [`Console.restricted_input()`](#restricted_input), but it always hides the user's input.<br>
-**Params:**
-- <code>prompt: *object*</code> the prompt to print before the input
-- <code>start: *str* = ""</code> the string to print before the input
-- <code>end: *str* = "\n"</code> the string to print after the input
-- <code>default_color: Optional[Rgba | Hexa] = COLOR.cyan</code> the default color of the input
-- <code>allowed_chars: *str* = CHARS.all</code> the allowed text characters the user can type (*default is all characters*)
-- <code>min_length: Optional[*int*] = None</code> the minimum length of the user's input (*user can not confirm the input before this length is reached*)
-- <code>max_length: Optional[*int*] = None</code> the maximum length of the user's input (*user cannot keep on writing if this length is reached*)
-- <code>reset_ansi: *bool* = True</code> whether to reset the ANSI formatting codes after the user continues
+An E-Mail input with a simple validator function could therefore look like this:
+```python
+def email_validator(user_input: str) -> Optional[str]:
+    if not re.match(r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}", user_input):
+        return "Enter a valid E-Mail address (example@domain.com)"
 
-**Returns:** the user's entry as a string
+user_input = Console.input(
+    prompt="E-Mail: ",
+    placeholder="example@domain.com",
+    validator=email_validator,
+)
+```
+
