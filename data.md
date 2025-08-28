@@ -241,16 +241,16 @@ This method prints a nested data structure in a nicely formatted way, including 
 
 The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
 The key's values are the colors and styles (*see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes)*) to apply to that part of the data structure:<br>
- `str` the color of strings in the data structure (*default is* `COLOR.blue`)<br>
- `number` the color of numbers in the data structure (*default is* `COLOR.magenta`)<br>
- `literal` the color of literals in the data structure (*default is* `COLOR.cyan`)<br>
- `type` the color of displayed types (*e.g.* `bytes(...)`) in the data structure (*default is* `"i|" + COLOR.lightblue`)<br>
- `punctuation` the color of punctuation in the data structure (*default is* `COLOR.darkgray`)
+ `str` the color of strings in the data structure (*default is* `COLOR.BLUE`)<br>
+ `number` the color of numbers in the data structure (*default is* `COLOR.MAGENTA`)<br>
+ `literal` the color of literals in the data structure (*default is* `COLOR.CYAN`)<br>
+ `type` the color of displayed types (*e.g.* `bytes(...)`) in the data structure (*default is* `"i|" + COLOR.LIGHT_BLUE`)<br>
+ `punctuation` the color of punctuation in the data structure (*default is* `COLOR.DARK_GRAY`)
 
 The keys put in the dictionary from the `syntax_highlighting` parameter will overwrite the default styles.
 
 *Example:*<br>
-To only change the color of strings from the default `COLOR.blue` to for example `u|#00FF00` (*underlined & green*), we just add that one dictionary key with the style we want to the param `syntax_highlighting`:<br>
+To only change the color of strings from the default `COLOR.BLUE` to for example `u|#00FF00` (*underlined & green*), we just add that one dictionary key with the style we want to the param `syntax_highlighting`:<br>
 ```python
 Data.print(
     data,

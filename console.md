@@ -176,7 +176,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 - <code>start: *str* = ""</code> the string to print before
 - <code>end: *str* = "\n"</code> the string to print after
 - <code>border_type: Literal["standard", "rounded", "strong", "double"] = "rounded"</code> one of the predefined border character sets
-- <code>border_style: *str* | Rgba | Hexa = f"dim|{COLOR.gray}"</code> the style of the border (*special formatting codes*)
+- <code>border_style: *str* | Rgba | Hexa = f"dim|{COLOR.GRAY}"</code> the style of the border (*special formatting codes*)
 - <code>default_color: Optional[Rgba | Hexa] = "#000"</code> the default color of the `*values`
 - <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
 - <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
@@ -293,7 +293,7 @@ placeholder: Optional[str] = None,
 mask_char: Optional[str] = None,
 min_len: Optional[int] = None,
 max_len: Optional[int] = None,
-allowed_chars: str = CHARS.all,  #type: ignore[assignment]
+allowed_chars: str = CHARS.ALL,  #type: ignore[assignment]
 allow_paste: bool = True,
 validator: Optional[Callable[[str], Optional[str]]] = None,
 - <code>prompt: *object*</code> the input prompt
@@ -304,7 +304,7 @@ validator: Optional[Callable[[str], Optional[str]]] = None,
 - <code>mask_char: Optional[*str*] = None</code> if set, the input will be masked with this character
 - <code>min_len: Optional[*int*] = None</code> the minimum length of the input (*required to submit*)
 - <code>max_len: Optional[*int*] = None</code> the maximum length of the input (*can't write further if reached*)
-- <code>allowed_chars: *str* = CHARS.all</code> a string of characters that are allowed to be inputted (*default allows all characters*)
+- <code>allowed_chars: *str* = CHARS.ALL</code> a string of characters that are allowed to be inputted (*default allows all characters*)
 - <code>allow_paste: *bool* = True</code> whether to allow pasting text into the input or not
 - <code>validator: Optional[Callable[[*str*], Optional[*str*]]] = None</code> an optional function that takes the current input as a string and returns a string error message if the input is invalid or nothing (`None`) if the input is valid
 
@@ -331,4 +331,3 @@ user_input = Console.input(
     validator=email_validator,
 )
 ```
-
