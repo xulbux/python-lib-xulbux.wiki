@@ -35,9 +35,9 @@ pip install --upgrade xulbux
 ## CLI Commands
 
 When the library is installed, the following commands are available in the console:
-| Command          | Description                                      |
-| :--------------- | :----------------------------------------------- |
-| `xulbux-help`    | shows some information about the library         |
+| Command       | Description                              |
+| :------------ | :--------------------------------------- |
+| `xulbux-help` | shows some information about the library |
 
 <br>
 
@@ -92,7 +92,8 @@ def main() -> None:
 
     # LET THE USER ENTER A HEXA COLOR IN ANY HEXA FORMAT
     input_clr = Console.input(
-        "\n[b](Enter a HEXA color in any format) > ",
+        "[b](Enter a HEXA color in any format) > ",
+        start="\n",
         placeholder="#7075FF",
         max_len=7,
         allowed_chars=CHARS.HEX_DIGITS,
