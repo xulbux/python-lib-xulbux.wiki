@@ -289,13 +289,6 @@ This method acts like a standard Python `input()` with the advantage, that you c
 The `prompt` can be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
-placeholder: Optional[str] = None,
-mask_char: Optional[str] = None,
-min_len: Optional[int] = None,
-max_len: Optional[int] = None,
-allowed_chars: str = CHARS.ALL,  #type: ignore[assignment]
-allow_paste: bool = True,
-validator: Optional[Callable[[str], Optional[str]]] = None,
 - <code>prompt: *object*</code> the input prompt
 - <code>start: *str* = ""</code> the string to print before the input
 - <code>end: *str* = "\n"</code> the string to print after the input
