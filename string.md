@@ -1,4 +1,5 @@
-# String
+# `String`
+
 This class includes methods for working with strings.
 
 <br>

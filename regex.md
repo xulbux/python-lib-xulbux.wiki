@@ -1,4 +1,5 @@
 # `Regex`
+
 This class includes methods that dynamically generate templates for long, complex regex patterns.
 
 <br>

@@ -1,4 +1,5 @@
 # `FormatCodes`
+
 This class includes methods to easily transform formatting codes to ANSI and use them for pretty console output.
 
 <br>

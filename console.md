@@ -1,4 +1,5 @@
 # `Console`
+
 This class includes methods for logging and other actions within the console.
 
 <br>
@@ -300,8 +301,10 @@ For more detailed information about formatting codes, see the [`format_codes` do
 - <code>allowed_chars: *str* = CHARS.ALL</code> a string of characters that are allowed to be inputted (*default allows all characters*)
 - <code>allow_paste: *bool* = True</code> whether to allow pasting text into the input or not
 - <code>validator: Optional[Callable[[*str*], Optional[*str*]]] = None</code> an optional function that takes the current input as a string and returns a string error message if the input is invalid or nothing (`None`) if the input is valid
+- <code>default_val: Optional[T] = None</code> the default value to return if the input is empty
+- <code>output_type: type[T] = *str*</code> the type (*class*) to convert the input to before returning it (*will raise an error if conversion fails!*)
 
-**Returns:** the user's entry as a string
+**Returns:** the user's entry or the `default_val` converted to the specified `output_type`
 
 #### Validator Function:
 The validator function is structured the following way:
@@ -323,4 +326,112 @@ user_input = Console.input(
     placeholder="example@domain.com",
     validator=email_validator,
 )
+```
+
+<br>
+<br>
+
+# `ProgressBar`
+
+This class can be used to easily display a nice progress bar in the console.
+```python
+ProgressBar(
+    min_width: int = 10,
+    max_width: int = 50,
+    bar_format: str = "{l} |{b}| [b]({c})/{t} [dim](([i]({p}%)))",
+    limited_bar_format: str = "|{b}|",
+    chars: tuple[str, ...] = ("█", "▉", "▊", "▋", "▌", "▍", "▎", "▏", " ")
+)
+```
+The methods of the `ProgressBar` instance can be used to show, update and hide a progress bar in the console.
+
+There's also an option to use the `ProgressBar` instance as a context manager, which has a few advantages, such as auto hiding the progress bar when exiting the context.
+
+<br>
+
+### `.set_width()`
+
+This method can be used to update the `min_width` and/or the `max_width`.<br>
+**Params:**
+- <code>min_width: Optional[*int*] = None</code> the new minimum width (*greater or equal to* `1`) of the progress bar (*or* `None` *to not change it*)
+- <code>max_width: Optional[*int*] = None</code> the new maximum width (*greater or equal to* `min_width`) of the progress bar (*or* `None` *to not change it*)
+
+**Returns:** *no return value*
+
+<br>
+
+### `.set_bar_format()`
+
+This method can be used to update the `bar_format` and/or the `limited_bar_format`.<br>
+**Params:**
+- <code>bar_format: Optional[*str*] = None</code> the new format of the progress bar (*or* `None` *to not change it*)
+- <code>limited_bar_format: Optional[*str*] = None</code> the new format of the progress bar, used when the console width is too small for the normal `bar_format` (*or* `None` *to not change it*)
+
+**Returns:** *no return value*
+
+<br>
+
+### `.set_chars()`
+
+This method can be used to update the `chars` used to display the progress bar.<br>
+**Param:** <code>chars: tuple[*str*, ...]</code> a tuple of characters ordered from full to empty progress
+**Returns:** *no return value*
+
+#### Chars:
+The `chars` tuple must contain at least two characters:
+- the first character represents completely filled sections
+- intermediate characters create smooth transitions
+- the last character represents empty sections
+
+*Example:*
+```python
+ProgressBar.set_chars(("█", "▓", "▒", "░", " "))
+```
+
+<br>
+
+### `show_progress()`
+
+This method can be used to show or update the progress bar.<br>
+**Params:**
+- <code>current: *int*</code> the current progress value (*below* `0` *or greater than* `total` *hides the bar*)
+- <code>total: *int*</code> the total progress value (*must be greater than* `0`)
+- <code>label: Optional[*str*] = None</code> an optional label which is inserted at the `{label}` or `{l}` placeholder
+
+**Returns:** *no return value*
+
+<br>
+
+### `hide_progress()`
+
+This method can be used to hide the progress bar.<br>
+**Params:** *no parameters*<br>
+**Returns:** *no return value*
+
+<br>
+
+### `progress_context()`
+
+This method can be used to use the `ProgressBar` instance as a context manager.<br>
+**Params:**
+- <code>total: *int*</code> the total progress value (*must be greater than* `0`)
+- <code>label: Optional[*str*] = None</code> an optional label which is inserted at the `{label}` or `{l}` placeholder
+
+**Returns:** a context manager which yields a method to update the progress
+
+#### Usage as Context Manager:
+
+The `ProgressBar` instance can be used as a context manager which yields a method to update the progress within the context.<br>
+It will also automatically hide the progress bar when exiting the context, even if an error occurs within the context.
+
+*Example:*
+```python
+pb = ProgressBar()
+
+with pb.progress_context(total=500, label="Loading") as update_progress:
+    for i in range(500):
+
+        # Do some work...
+
+        update_progress(i)  # Update progress
 ```

@@ -1,4 +1,5 @@
 # `File`
+
 This class includes methods to work with files and file paths.
 
 <br>
