@@ -363,11 +363,21 @@ This method can be used to update the `min_width` and/or the `max_width`.<br>
 ### `.set_bar_format()`
 
 This method can be used to update the `bar_format` and/or the `limited_bar_format`.<br>
+The `bar_format` and `limited_bar_format` can additionally be formatted with special formatting codes.
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
 - <code>bar_format: Optional[*str*] = None</code> the new format of the progress bar (*or* `None` *to not change it*)
 - <code>limited_bar_format: Optional[*str*] = None</code> the new format of the progress bar, used when the console width is too small for the normal `bar_format` (*or* `None` *to not change it*)
 
 **Returns:** *no return value*
+
+#### Bar Format Placeholders:
+The `bar_format` and `limited_bar_format` strings can contain the following placeholders:
+- `{bar}` `{b}` the progress bar itself
+- `{current}` `{c}` the current progress value
+- `{total}` `{t}` the total progress value
+- `{percent}` `{p}` the current progress in percent
+- `{label}` `{l}` the optional label
 
 <br>
 
