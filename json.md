@@ -43,7 +43,7 @@ Update single/multiple values inside JSON files, without needing to know the res
 
 **Returns:** *no return value*
 
-#### Update values:
+#### Update Values:
 
 The `update_values` parameter is a dictionary, where the keys are the paths to the data to update, and the values are the new values to set.
 

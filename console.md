@@ -26,7 +26,7 @@ This method is used to get the command arguments, for if the current file is run
 1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
 2. `value` is the value of the argument or a list of values for the `"before"` and `"after"` options (`None` *if the argument has no value and* `[]` *if no* `"before"` *or* `"after"` *arguments were found*)
 
-#### Find arguments:
+#### Find Arguments:
 
 The `find_args` parameter is a dictionary, where the keys specify under which alias the argument will be returned.
 The value of a key is one of the following options:
@@ -84,7 +84,7 @@ So if we here would want to check the `config` arg's value, we can access it lik
 ARGS.config.value
 ```
 
-#### Returned `Args` object:
+#### Returned `Args` Object:
 
 This is the object that stores found command arguments under their aliases with their results.
 The `Args` object also has some helpful methods:
@@ -185,7 +185,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 
 **Returns:** *no return value*
 
-#### Border types:
+#### Border Types:
 The `border_type` can be one of the following predefined border character sets:<br>
 (*In an actual console the border-line would be connected with **no gaps**.*)
 - `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│')` which looks like this:
@@ -217,7 +217,7 @@ The `border_type` can be one of the following predefined border character sets:<
   ╚══════════════╝
   ```
 
-#### Border chars:
+#### Border Chars:
 You can also define your own border characters set by passing a tuple of 8 strings to the `_border_chars` parameter.
 The characters in the tuple correspond to the following border positions:
 1. top-left corner
