@@ -23,7 +23,8 @@ This method will convert a `bytearray()` or `bytes()` object to a JSON-compatibl
 
 This method will convert a JSON-compatible format (*dictionary*) with explicit keys back to a `bytearray()` or `bytes()` object.<br>
 **Param:** <code>obj: dict[*str*, *str*]</code> the data to deserialize<br>
-**Returns:** the deserialized data
+**Returns:** the deserialized data<br>
+**Raises:** `ValueError` if the data couldn't be deserialized
 
 <br>
 

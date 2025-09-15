@@ -15,7 +15,7 @@ A class property can be accessed with <code>Path.<*property name*></code>.
 
 ### `extend()`
 
-This method tries to locate and extend a relative path to an absolute path.<br>
+This method tries to resolve and extend a relative path to an absolute path.<br>
 **Params:**
 - <code>rel_path: *str*</code> the path to be extended
 - <code>search_in: *str* | list[*str*] = None</code> one or multiple directories to search the relative path in
@@ -25,6 +25,8 @@ This method tries to locate and extend a relative path to an absolute path.<br>
 **Returns:**
 - the given `rel_path` as absolute path if it was located in any of the [search directories](#search-in)
 - `None` if the `rel_path` couldn't be located in any of the [search directories](#search-in)
+
+**Raises:** `PathNotFoundError` if the given `rel_path` is empty or couldn't be resolved (*and* `raise_error` *is true*)
 
 #### Search in:
 

@@ -304,7 +304,8 @@ For more detailed information about formatting codes, see the [`format_codes` do
 - <code>default_val: Optional[T] = None</code> the default value to return if the input is empty
 - <code>output_type: type[T] = *str*</code> the type (*class*) to convert the input to before returning it (*will raise an error if conversion fails!*)
 
-**Returns:** the user's entry or the `default_val` converted to the specified `output_type`
+**Returns:** the user's entry or the `default_val` converted to the specified `output_type`<br>
+**Raises:** `ValueError` `TypeError` if the input couldn't be converted to the specified `output_type`
 
 #### Validator Function:
 The validator function is structured the following way:
