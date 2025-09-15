@@ -34,6 +34,7 @@ This method checks if all libraries in a given list are installed and optionally
 **Params:**
 - <code>lib_names: list[*str*]</code> a list of library names to check
 - <code>install_missing: *bool* = False</code> whether to directly missing libraries will be installed automatically using pip
+- <code>missing_libs_msgs: tuple[*str*, *str*] = ("The following required libraries are missing:", "Do you want to install them now?")</code> two messages: the first one is displayed when missing libraries are found, the second one is the confirmation message before installing missing libraries
 - <code>confirm_install: *bool* = True</code> whether the user will be asked for confirmation before installing missing libraries
 
 **Returns:** a list of missing libraries or `None` if all libraries are installed (*or were installed successfully*)
