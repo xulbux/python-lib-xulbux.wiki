@@ -1,4 +1,4 @@
-<h2>★⠀<em>Python Library by <a href="https://github.com/XulbuX"><b>XulbuX</b></a></em>⠀★</h2>
+<h2>★⠀<em>Python Library by <a href="https://github.com/XulbuX"><strong>XulbuX</strong></a></em>⠀★</h2>
 
 
 <h3>Project Links</h3>
@@ -25,23 +25,23 @@
 <h3>Classifiers</h3>
 
 <ul>
-  <li><b>Intended Audience:</b>
+  <li><strong>Intended Audience:</strong>
     <ul>
       <li>Developers</li>
     </ul>
   </li>
-  <li><b>License:</b>
+  <li><strong>License:</strong>
     <ul>
       <li>OSI Approved</li>
       <li>MIT License</li>
     </ul>
   </li>
-  <li><b>Operating Systems:</b>
+  <li><strong>Operating Systems:</strong>
     <ul>
       <li>Full Library: OS Independent</li>
     </ul>
   </li>
-  <li><b>Supported Python Versions:</b>
+  <li><strong>Supported Python Versions:</strong>
     <ul>
       <li>Python 3.13</li>
       <li>Python 3.12</li>
@@ -49,7 +49,7 @@
       <li>Python 3.10</li>
     </ul>
   </li>
-  <li><b>Topics:</b>
+  <li><strong>Topics:</strong>
     <ul>
       <li>Libraries</li>
       <li>Python Modules</li>
@@ -63,4 +63,4 @@
 <a href="https://github.com/XulbuX"><img src="https://github.com/XulbuX/XulbuX/blob/main/img/XulbuX.svg?raw=true" alt="The XulbuX Logo"></a>
 
 <hr>
-<h3><a href="https://pypi.org/project/XulbuX/">View this library on PyPI</a></h3>
+<h3><a href="https://pypi.org/project/XulbuX/">View this library on <strong>PyPI</strong></a></h3>
