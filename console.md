@@ -100,11 +100,11 @@ The `Args` object also has some helpful methods:
 
 Will print a prompt and then pause and/or exit the program.<br>
 **Params:**
-- <code>pause: *bool* = False</code> whether to pause the program at the message or not
+- <code>prompt: *object* = ""</code> the prompt to print before pausing and/or exiting the program
+- <code>pause: *bool* = True</code> whether to pause the program at the message or not
 - <code>exit: *bool* = False</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not
-- <code>prompt: *str* = ""</code> the prompt to print before pausing and/or exiting the program
 - <code>exit_code: *int* = 0</code> the exit code to use if `exit` is true
-- <code>reset_ansi: *bool* = False</code> whether to reset the ANSI codes after the message was printed
+- <code>reset_ansi: *bool* = False</code> whether to reset the ANSI formatting after the `prompt` was printed
 
 **Returns:** *no return value*
 
@@ -123,14 +123,16 @@ Will clear the console in addition to completely resetting the ANSI formats.<br>
 Will print a nicely formatted log message.<br>
 The log message supports special formatting codes. For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
-- <code>title: *str*</code> the title of the log message
+- <code>title: Optional[*str*] = None</code> the title of the log message
 - <code>prompt: *object* = ""</code> the prompt to print before the log message
 - <code>format_linebreaks: *bool* = True</code> whether to format (*indent after*) the line breaks or not
 - <code>start: *str* = ""</code> the string to print before the log message
 - <code>end: *str* = "\n"</code> the string to print after the log message (*default* `\n`)
 - <code>title_bg_color: Optional[Hexa | Rgba] = None</code> the background color of the title
 - <code>default_color: Optional[Hexa | Rgba] = None</code> the default color of the log message
-- <code>_console_tabsize: *int* = 8</code> the tab size of the console (*should not have to be changed, since per default the console uses 8 spaces for tabs*)
+- <code>tab_size: *int* = 8</code> the number of spaces used for the tab, after the `title` and for formatting line breaks
+- <code>title_px: *int* = 1</code> the number of spaces put on the left and right side of the `title`, inside the title background (*horizontal padding*)
+- <code>title_mx: *int* = 2</code> the number of spaces put on the left and right side of the `title`, outside the title background (*horizontal margin*)
 
 **Returns:** *no return value*
 
@@ -140,10 +142,11 @@ The log message supports special formatting codes. For more detailed information
 
 These methods are all presets for the [`Console.log()`](#log) method, with the options to pause at the message and exit the program after the message was printed. That means, they have the same params as the `Console.log()` method, with the two additional ones.<br>
 **Additional Params:**
-- <code>active: *bool*</code> whether to print the message or not, to easily enable/disable debug logs (*not all presets have this parameter*)
-- <code>pause: *bool*</code> whether to pause the program at the message or not (*different default depending on the log preset*)
-- <code>exit: *bool*</code> whether to exit the program after the message was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
-- <code>reset_ansi: *bool*</code> whether to reset the ANSI codes after the message was printed (*not all presets have this parameter* | *different default depending on the log preset*)
+- <code>active: *bool*</code> whether to print the prompt or not, to easily enable/disable debug logs (*only for the* `debug()` *preset*)
+- <code>pause: *bool*</code> whether to pause the program at the prompt or not (*different default depending on the log preset*)
+- <code>exit: *bool*</code> whether to exit the program after the prompt was printed (*and the program was unpaused if* `pause` *is true*) or not (*different default depending on the log preset*)
+- <code>exit_code: *int*</code> the exit code (`0` *or* `1`) to use if `exit` is true (*different default depending on the log preset*)
+- <code>reset_ansi: *bool*</code> whether to reset the ANSI codes after the prompt was printed (*different default depending on the log preset*)
 
 **Returns:** *no return value*
 
@@ -169,7 +172,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 
 ### `log_box_bordered()`
 
-Will print a bordered box, containing a formatted log message.<br>
+Will print a bordered box that can be split with horizontal rules and contains a formatted log message.<br>
 The `*values` can be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
@@ -181,39 +184,70 @@ For more detailed information about formatting codes, see the [`format_codes` do
 - <code>default_color: Optional[Rgba | Hexa] = "#000"</code> the default color of the `*values`
 - <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
 - <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
-- <code>_border_chars: Optional[tuple[*str*,*str*,*str*,*str*,*str*,*str*,*str*,*str*]] = None</code> define your own border characters set (*overwrites* `border_type`)
+- <code>indent: *int* = 0</code> the number of spaces to indent the whole box with
+- <code>_border_chars: Optional[tuple[*str*, ...]] = None</code> define your own border characters set (*overwrites* `border_type`)
 
 **Returns:** *no return value*
 
+#### Horizontal Rules:
+If you want to split the box content with horizontal rules, you can do so by putting `{hr}` inside the `*values` at the position where you want the horizontal rule to be.
+
+*Example:*
+```python
+Console.log_box_bordered(
+    "Content",
+    "{hr}",
+    "More content",
+    "Another line",
+)
+```
+...would output:
+```console
+┌──────────────┐
+│ Content      │
+├──────────────┤
+│ More content │
+│ Another line │
+└──────────────┘
+```
+
 #### Border Types:
 The `border_type` can be one of the following predefined border character sets:<br>
-(*In an actual console the border-line would be connected with **no gaps**.*)
-- `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│')` which looks like this:
+(*In an actual console the border-line would be connected with **no gaps** – here it might not be due to rendering limitations.*)
+- `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│', '├', '─', '┤')` which looks like this:
   ```console
   ┌──────────────┐
   │ Content      │
+  ├──────────────┤
   │ More content │
+  │ Another line │
   └──────────────┘
   ```
-- `rounded` uses the character set `('╭', '─', '╮', '│', '╯', '─', '╰', '│')` which looks like this:
+- `rounded` uses the character set `('╭', '─', '╮', '│', '╯', '─', '╰', '│', '├', '─', '┤')` which looks like this:
   ```console
   ╭──────────────╮
   │ Content      │
+  ├──────────────┤
   │ More content │
+  │ Another line │
   ╰──────────────╯
   ```
-- `strong` uses the character set `('┏', '━', '┓', '┃', '┛', '━', '┗', '┃')` which looks like this:
+- `strong` uses the character set `('┏', '━', '┓', '┃', '┛', '━', '┗', '┃', '┣', '━', '┫')` which looks like this:
   ```console
   ┏━━━━━━━━━━━━━━┓
   ┃ Content      ┃
+  ┣━━━━━━━━━━━━━━┫
   ┃ More content ┃
+  ┃ Another line ┃
   ┗━━━━━━━━━━━━━━┛
   ```
-- `double` uses the character set `('╔', '═', '╗', '║', '╝', '═', '╚', '║')` which looks like this:
+- `double` uses the character set `('╔', '═', '╗', '║', '╝', '═', '╚', '║', '╠', '═', '╣')` which looks like this:
   ```console
   ╔══════════════╗
   ║ Content      ║
+  ╠══════════════╣
   ║ More content ║
+  ║ Another line ║
   ╚══════════════╝
   ```
 
@@ -228,14 +262,19 @@ The characters in the tuple correspond to the following border positions:
 6. bottom border
 7. bottom-left corner
 8. left border
+9. left horizontal rule connector
+10. horizontal rule
+11. right horizontal rule connector
 
 *Example:*
 
-For an even better visual understanding, this is what gets output with the character set `('A', 'b', 'C', 'd', 'E', 'f', 'G', 'h')`:
+For an even better visual understanding, this is what gets output with the character set `('A', 'b', 'C', 'd', 'E', 'f', 'G', 'h', 'I', 'j', 'K')`:
 ```console
 AbbbbbbbbbbbbbbC
 h Content      d
+IjjjjjjjjjjjjjjK
 h More content d
+h Another line d
 GffffffffffffffE
 ```
 
@@ -428,21 +467,26 @@ This method can be used to use the `ProgressBar` instance as a context manager.<
 - <code>total: *int*</code> the total progress value (*must be greater than* `0`)
 - <code>label: Optional[*str*] = None</code> an optional label which is inserted at the `{label}` or `{l}` placeholder
 
-**Returns:** a context manager which yields a method to update the progress
+**Returns:** a context manager which yields a method to update the progress and/or the `label`
 
 #### Usage as Context Manager:
 
-The `ProgressBar` instance can be used as a context manager which yields a method to update the progress within the context.<br>
+The `ProgressBar` instance can be used as a context manager which yields a method to update the progress and/or the `label`, within the context.<br>
 It will also automatically hide the progress bar when exiting the context, even if an error occurs within the context.
 
 *Example:*
+
 ```python
-pb = ProgressBar()
+with ProgressBar().progress_context(500, "Loading...") as update_progress:
+    update_progress(0)  # Show empty bar at start
 
-with pb.progress_context(total=500, label="Loading") as update_progress:
-    for i in range(500):
-
+    for i in range(400):
         # Do some work...
-
         update_progress(i)  # Update progress
+
+    update_progress(label="Finalizing...")  # Update label
+
+    for i in range(400, 500):
+        # Do some work...
+        update_progress(i, f"Finalizing ({i})")  # Update both
 ```
