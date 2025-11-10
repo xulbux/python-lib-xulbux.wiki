@@ -22,9 +22,11 @@ This method is used to get the command arguments, for if the current file is run
 - <code>find_args: *dict*</code> a dictionary that specifies where you are looking for which arguments and under which alias they should be returned
 - <code>allow_spaces: *bool* = False</code> whether to take spaces as separator of arg values or as part of an arg value
 
-**Returns:** an `Args` object, with the specified aliases and two values per alias:
+**Returns:** an `Args` object, with the specified aliases and **two attributes** per alias:
 1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
-2. `value` is the value of the argument as a string, or a list of string values for the `"before"` and `"after"` options (`None` *if the argument has no value and* `[]` *if no* `"before"` *or* `"after"` *arguments were found*)
+2. **Either** `value` **or** `values`:
+   - `value` the argument value as a string (`None` *if no value was provided*) — **only for regular flagged arguments**
+   - `values` a list of string values (`[]` *if no arguments were found*) — **only for positional `"before"`/`"after"` arguments**
 
 > [!NOTE]
 > Argument values are always returned as strings.<br>
@@ -72,7 +74,7 @@ python script.py "/path/to/file1" "/path/to/file2" -c "config.json" --debug
 ```python
 Args(
     # FOUND TWO ARGUMENTS BEFORE THE FIRST FLAG
-    files=ArgResult(exists=True, value=["/path/to/file1", "/path/to/file2"]),
+    files=ArgResult(exists=True, values=["/path/to/file1", "/path/to/file2"]),
     # FOUND ONE OF THE SPECIFIED FLAGS WITH A FOLLOWING VALUE
     config=ArgResult(exists=True, value="config.json"),
     # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND USES DEFAULT VALUE
