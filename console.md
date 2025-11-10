@@ -28,7 +28,7 @@ This method is used to get the command arguments, for if the current file is run
 
 > [!NOTE]
 > Argument values are always returned as strings.<br>
-> If you need to convert them to other types (*like* `int`*,* `float`*,* `bool`*, etc.*), you must do so explicitly.
+> If you need to convert them to other types (*like `int`, `float`, `bool`, etc.*), you must do so explicitly.
 
 #### Find Arguments:
 
