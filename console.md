@@ -24,7 +24,11 @@ This method is used to get the command arguments, for if the current file is run
 
 **Returns:** an `Args` object, with the specified aliases and two values per alias:
 1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
-2. `value` is the value of the argument or a list of values for the `"before"` and `"after"` options (`None` *if the argument has no value and* `[]` *if no* `"before"` *or* `"after"` *arguments were found*)
+2. `value` is the value of the argument as a string, or a list of string values for the `"before"` and `"after"` options (`None` *if the argument has no value and* `[]` *if no* `"before"` *or* `"after"` *arguments were found*)
+
+> [!NOTE]
+> Argument values are always returned as strings.
+> If you need to convert them to other types (*like* `int`*,* `float`*,* `bool`*, etc.*), you must do so explicitly.
 
 #### Find Arguments:
 
