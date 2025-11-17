@@ -145,11 +145,9 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 
 1. **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`
   (*if no* `default_color` *is set, it resets everything, exactly like* `[_]`)
-2. **`[*color]`** will reset the text color, just like `[_color]`, but then also make it `default_color`
-  (*if no* `default_color` *is set, both are treated as invalid formatting codes*)
-3. **`[default]`** will just color the text in `default_color`
+2. **`[default]`** will just color the text in `default_color`
   (*if no* `default_color` *is set, it's treated as an invalid formatting code*)
-4. **`[background:default]` `[BG:default]`** will color the background in `default_color`
+3. **`[background:default]` `[BG:default]`** will color the background in `default_color`
   (*if no* `default_color` *is set, both are treated as invalid formatting codes*)
 
 
@@ -208,6 +206,19 @@ This method converts the formatting codes in a string to ANSI codes.<br>
 
 <br>
 
+### `escape()`
+
+This method escapes all valid formatting codes in the string, so they are visible when output to the console using `FormatCodes.print()`.<br>
+Invalid formatting codes remain unchanged.<br>
+**Params:**
+- <code>string: *str*</code> the string that contains the formatting codes to escape
+- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
+- <code>_escape_char: *str* = "/"</code> the character to use to escape formatting codes (`/` *or* `\\`)
+
+**Returns:** the string with the valid formatting codes escaped
+
+<br>
+
 ### `escape_ansi()`
 
 This method escapes all ANSI codes in a string, so they are visible when output to the console.<br>
@@ -216,41 +227,9 @@ This method escapes all ANSI codes in a string, so they are visible when output 
 
 <br>
 
-### `remove_ansi()`
+### `remove()`
 
-This method removes all ANSI codes from a string.<br>
-**Params:**
-- <code>ansi_string: *str*</code> the string that contains the ANSI codes to remove
-- <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
-- <code>_ignore_linebreaks: *bool* = False</code> whether to ignore line breaks for the removal positions
-
-**Returns:** the cleaned string or a tuple with the cleaned string and the removals
-
-#### Removals:
-
-If `get_removals` is true, the ANSI removals will be returned as a tuple.<br>
-Inside the tuple is another tuple for each removed ANSI code. This tuple contains the removal position and the removed ANSI code.
-
-*Example:*
-
-If we use the method on the string `"\x1b[1mHello \x1b[0mWorld!"`, the returned tuple from the method would look like this:
-```python
-(
-    # CLEANED STRING
-    "Hello World!",
-    # REMOVED CODES
-    (
-        (0, "\x1b[1m"),
-        (6, "\x1b[0m"),
-    ),
-)
-```
-
-<br>
-
-### `remove_formatting()`
-
-This method removes all formatting codes from a string.<br>
+This method removes all formatting codes from a string with optional tracking of removed codes.<br>
 **Params:**
 - <code>string: *str*</code> the string that contains the formatting codes to remove
 - <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
@@ -275,6 +254,38 @@ If we use the method on the string `"[br:red](Hello) [b]World!"`, the returned t
         (0, "\x1b[91m"),
         (5, "\x1b[39m"),  # AUTO RESET CODE
         (6, "\x1b[1m"),
+    ),
+)
+```
+
+<br>
+
+### `remove_ansi()`
+
+This method removes all ANSI codes from the string with optional tracking of removed codes.<br>
+**Params:**
+- <code>ansi_string: *str*</code> the string that contains the ANSI codes to remove
+- <code>get_removals: *bool* = False</code> whether to additionally return a tuple with the removed codes and their removal position
+- <code>_ignore_linebreaks: *bool* = False</code> whether to ignore line breaks for the removal positions
+
+**Returns:** the cleaned string or a tuple with the cleaned string and the removals
+
+#### Removals:
+
+If `get_removals` is true, the ANSI removals will be returned as a tuple.<br>
+Inside the tuple is another tuple for each removed ANSI code. This tuple contains the removal position and the removed ANSI code.
+
+*Example:*
+
+If we use the method on the string `"\x1b[1mHello \x1b[0mWorld!"`, the returned tuple from the method would look like this:
+```python
+(
+    # CLEANED STRING
+    "Hello World!",
+    # REMOVED CODES
+    (
+        (0, "\x1b[1m"),
+        (6, "\x1b[0m"),
     ),
 )
 ```

@@ -167,7 +167,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 - <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before the log box is printed
 - <code>end: *str* = "\n"</code> the string to print after the log box is printed
-- <code>box_bg_color: *str* | Rgba | Hexa = "green"</code> the background color of the box
+- <code>box_bg_color: *str* | Rgba | Hexa = "br:green"</code> the background color of the box
 - <code>default_color: Optional[Rgba | Hexa] = "#000"</code> the default color of the `*values`
 - <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
 - <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
