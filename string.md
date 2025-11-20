@@ -45,10 +45,10 @@ The quotes will be escaped the following way:
 
 ### `is_empty()`
 
-This method will simply check if the input is `None` or an empty string (*or a string consisting only of spaces*).<br>
+This method will simply check if the input is considered an empty string.<br>
 **Params:**
-- <code>string: *str*</code> the string to check if it's empty
-- <code>spaces_are_empty: *bool* = False</code> whether to check if the string is only spaces
+- <code>string: Optional[*str*]</code> the string to check (*or* `None`*, which is considered empty*)
+- <code>spaces_are_empty: *bool* = False</code> if true, strings consisting only of spaces are also considered empty
 
 **Returns:** `True` if the string is empty, `False` otherwise
 
