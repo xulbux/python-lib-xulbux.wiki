@@ -1,6 +1,6 @@
 # `Regex`
 
-This class includes methods that dynamically generate templates for long, complex regex patterns.
+This class provides methods to dynamically generate complex regex patterns for common use cases.
 
 <br>
 

@@ -1,6 +1,6 @@
 # `EnvPath`
 
-This class includes methods to work with the PATH variable from the environment variables.
+This module includes methods to work with the PATH environment variable.
 
 <br>
 

@@ -1,6 +1,7 @@
 # `FormatCodes`
 
-This class includes methods to easily transform formatting codes to ANSI and use them for pretty console output.
+This class provides methods to print and work with strings that contain special formatting codes,
+which are then converted to ANSI codes for pretty console output.
 
 <br>
 
@@ -16,7 +17,7 @@ This here is just unformatted text. [b|u|br:blue](Next we have text that is brig
 
 How all of this exactly works is explained in the sections below. **🠫**
 
-------------------------------
+-------------------------------
 #### Formatting Codes and Keys
 
 In this module, you can apply styles and colors using simple formatting codes.
@@ -28,7 +29,7 @@ they can also be put in a single pair of brackets, separated by pipes (*e.g.* `[
 
 A list of all possible formatting keys can be found under [all possible formatting keys](#all-possible-formatting-keys).
 
-------------------------------------
+-------------------------------------
 #### Auto Resetting Formatting Codes
 
 Certain formatting can automatically be reset, behind a certain amount of text, just like shown in the following example:
@@ -61,7 +62,7 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 
 ![escaped formatting code](img/escaped-formatting-code.png)
 
------------------------------------
+----------------------------------
 #### All possible Formatting Keys
 
 - **RGB Colors:**<br>
@@ -140,7 +141,7 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   This will reset all previously applied formatting codes.
   - `[_]`
 
-------------------------------------------------------
+---------------------------------------------------------------
 #### Additional Formatting Codes when a `default_color` is set
 
 1. **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`

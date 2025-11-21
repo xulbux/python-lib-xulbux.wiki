@@ -1,6 +1,7 @@
 # `Json`
 
-This class includes methods for advanced working with JSON files and data.
+This class provides methods to read, create and update JSON files,
+with support for comments inside the JSON data.
 
 <br>
 

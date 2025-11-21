@@ -1,6 +1,6 @@
 # `String`
 
-This class includes methods for working with strings.
+This class provides various utility methods for string manipulation and conversion.
 
 <br>
 

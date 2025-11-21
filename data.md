@@ -1,6 +1,6 @@
 # `Data`
 
-This class includes methods, used to work with lists, tuples, sets, frozensets and dictionaries.
+This class includes methods to work with nested data structures (*dictionaries and lists*).
 
 <br>
 

@@ -1,6 +1,6 @@
 # `Path`
 
-This class includes methods that are really helpful when working with strings.
+This class provides methods to work with file and directory paths.
 
 <br>
 

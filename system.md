@@ -1,6 +1,6 @@
 # `System`
 
-This class includes methods that are really helpful when working with strings.
+This class provides methods to interact with the underlying operating system.
 
 <br>
 
