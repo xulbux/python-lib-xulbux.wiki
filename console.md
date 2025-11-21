@@ -25,8 +25,8 @@ This method is used to get the command arguments, for if the current file is run
 **Returns:** an `Args` object, with the specified aliases and **two attributes** per alias:
 1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
 2. **Either** `value` **or** `values`:
-   - `value` the argument value as a string (`None` *if no value was provided*) — **only for regular flagged arguments**
-   - `values` a list of string values (`[]` *if no arguments were found*) — **only for positional `"before"`/`"after"` arguments**
+   * `value` the argument value as a string (`None` *if no value was provided*) — **only for regular flagged arguments**
+   * `values` a list of string values (`[]` *if no arguments were found*) — **only for positional `"before"`/`"after"` arguments**
 
 > [!NOTE]
 > Argument values are always returned as strings.<br>
@@ -34,35 +34,35 @@ This method is used to get the command arguments, for if the current file is run
 
 #### Find Arguments:
 
-The `find_args` parameter is a dictionary, where the keys specify under which alias the argument will be returned.
+The `find_args` parameter is a mapping (*`dict`*), where the keys specify under which alias the argument will be returned.<br>
 The value of a key is one of the following options:
 - the literal `"before"` which looks for all non-flagged arguments before the first flagged argument (*can only be used once*)
 - the literal `"after"` which looks for all non-flagged arguments after the value of the last flagged argument (*can only be used once*)
-- a list of strings, which are the arg flags to look for (*e.g.* `["-f", "--file"]`)
-- a dictionary with the following keys:
-  - `flags` (<code>list[*str*]</code>) the arg flags to look for (*e.g.* `["-f", "--file"]`)
-  - `default` (`Any`) the default value of the argument if it is not found
+- a set of strings, which are the arg flags to look for (*e.g.* `{"-f", "--file"}`)
+- a mapping (*`dict`*) with the following keys:
+  * `flags` (<code>set[*str*]</code>) the arg flags to look for (*e.g.* `{"-f", "--file"}`)
+  * `default` (*`str`*) the default string value of the argument if it is not found
 
 *Example:*
 
 If we want to be able to:
 - pass multiple filepaths without a flag
-- specify a config file
+- specify a config file path
 - specify a number
 - activate debugging mode
-- show program help
+- show command help
 
-...the `find_args` could look like this:
+...the `find_args` mapping (*`dict`*) could look like this:
 ```python
 ARGS = Console.get_args({
-    "files": "before",
-    "config": ["-c", "--config"],
-    "number": {
-        "flags": ["-n", "--numbers"],
-        "default": 0,
+    "file_paths": "before",             # Positional args before flagged args
+    "config_file": {"-c", "--config"},  # Just flags
+    "int_number": {                     # With default value
+        "flags": {"-n", "--number"},
+        "default": "0",
     },
-    "debug": ["-d", "--debug"],
-    "help": ["-h", "--help"],
+    "debug_mode": {"-d", "--debug"},    # Just flags
+    "show_help": {"-h", "--help"},      # Just flags
 })
 ```
 
@@ -74,20 +74,20 @@ python script.py "/path/to/file1" "/path/to/file2" -c "config.json" --debug
 ```python
 Args(
     # FOUND TWO ARGUMENTS BEFORE THE FIRST FLAG
-    files=ArgResult(exists=True, values=["/path/to/file1", "/path/to/file2"]),
+    file_paths = ArgResult(exists=True, values=["/path/to/file1", "/path/to/file2"]),
     # FOUND ONE OF THE SPECIFIED FLAGS WITH A FOLLOWING VALUE
-    config=ArgResult(exists=True, value="config.json"),
+    config_file = ArgResult(exists=True, value="config.json"),
     # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND USES DEFAULT VALUE
-    number=ArgResult(exists=False, value=0),
+    int_number = ArgResult(exists=False, value="0"),
     # FOUND ONE OF THE SPECIFIED FLAGS BUT NO FOLLOWING VALUE
-    debug=ArgResult(exists=True, value=None),
+    debug_mode = ArgResult(exists=True, value=None),
     # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND HAS NO DEFAULT VALUE
-    help=ArgResult(exists=False, value=None),
+    show_help = ArgResult(exists=False, value=None),
 )
 ```
-So if we here would want to check the `config` arg's value, we can access it like this:
+So if we here would want to check the `config_file` arg's value, we can access it like this:
 ```python
-ARGS.config.value
+ARGS.config_file.value
 ```
 
 #### Returned `Args` Object:
