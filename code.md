@@ -1,6 +1,6 @@
 # `Code`
 
-This module includes methods to work with code strings.
+This class includes methods to work with code strings.
 
 <br>
 

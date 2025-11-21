@@ -1,10 +1,12 @@
 # `consts`
 
+This module contains constant values used throughout the library.
+
 <br>
 
 ## `COLOR`
 
-This class includes hexa color constants (*string*).
+This class provides hexadecimal color constants as strings.
 
 | Constant     | Color                                                                  |
 | :----------- | :--------------------------------------------------------------------: |
@@ -34,58 +36,201 @@ This class includes hexa color constants (*string*).
 | `ROSE`       | ![](https://img.shields.io/badge/%23FF609F-FF609F?style=for-the-badge) |
 
 <br>
-<br>
 
 ## `CHARS`
 
-This class includes various text character-set constants (*string*).
+This class provides character set constants for text validation and filtering.
 
 | Constant                 | Description                                                                |
 | :----------------------- | :------------------------------------------------------------------------- |
-| `ALL`                    | Code to signal that all characters are allowed.                            |
-| `DIGITS`                 | Digits: `0`-`9`                                                            |
-| `FLOAT_DIGITS`           | Digits: `0`-`9` with decimal point `.`                                     |
-| `HEX_DIGITS`             | Digits: `0`-`9` Letters: `a`-`f` `A`-`F` and a hashtag `#`                 |
-| `LOWERCASE`              | Lowercase letters `a`-`z`                                                  |
-| `LOWERCASE_EXTENDED`     | Lowercase letters `a`-`z` with all lowercase diacritic letters.            |
-| `UPPERCASE`              | Uppercase letters `A`-`Z`                                                  |
-| `UPPERCASE_EXTENDED`     | Uppercase letters `A`-`Z` with all uppercase diacritic letters.            |
-| `LETTERS`                | Lowercase and uppercase letters `a`-`z` and `A`-`Z`                        |
-| `LETTERS_EXTENDED`       | Lowercase and uppercase letters `a`-`z` `A`-`Z` and all diacritic letters. |
-| `SPECIAL_ASCII`          | All ASCII special characters.                                              |
-| `SPECIAL_ASCII_EXTENDED` | All ASCII special characters with the extended ASCII special characters.   |
-| `STANDARD_ASCII`         | All standard ASCII characters.                                             |
-| `FULL_ASCII`             | All characters in the ASCII table.                                         |
+| `ALL`                    | Sentinel value indicating all characters are allowed.                      |
+| `DIGITS`                 | Numeric digits: `0`-`9`                                                    |
+| `FLOAT_DIGITS`           | Numeric digits with decimal point: `0`-`9` and `.`                         |
+| `HEX_DIGITS`             | Hexadecimal digits: `0`-`9`, `a`-`f`, `A`-`F`, and `#`                     |
+| `LOWERCASE`              | Lowercase ASCII letters: `a`-`z`                                           |
+| `LOWERCASE_EXTENDED`     | Lowercase ASCII letters with diacritic marks                               |
+| `UPPERCASE`              | Uppercase ASCII letters: `A`-`Z`                                           |
+| `UPPERCASE_EXTENDED`     | Uppercase ASCII letters with diacritic marks                               |
+| `LETTERS`                | All ASCII letters: `a`-`z` and `A`-`Z`                                     |
+| `LETTERS_EXTENDED`       | All ASCII letters with diacritic marks                                     |
+| `SPECIAL_ASCII`          | Standard ASCII special characters and symbols                              |
+| `SPECIAL_ASCII_EXTENDED` | Standard and extended ASCII special characters                             |
+| `STANDARD_ASCII`         | All standard ASCII characters (*letters, digits, and symbols*)             |
+| `FULL_ASCII`             | Complete ASCII character set including extended characters                 |
 
-<br>
+
 <br>
 
 ## `ANSI`
 
-This class contains constants and methods for use of ANSI escape codes.
+This class provides constants and utilities for working with ANSI escape code sequences.
 
-| Constant       | Description                                       |
-| :------------- | :------------------------------------------------ |
-| `ESCAPED_CHAR` | The printable ANSI escape character.              |
-| `CHAR`         | The ANSI escape character.                        |
-| `START`        | The start of an ANSI escape sequence.             |
-| `SEP`          | The separator between ANSI escape sequence parts. |
-| `END`          | The end of an ANSI escape sequence.               |
-
-#### `COLOR_MAP`
-
-A tuple of the default console color names:<br>
-<code>tuple[*str*, ...]</code>
-
-#### `CODES_MAP`
-
-A dictionary of all custom format keys and their corresponding ANSI format number codes:<br>
-<code>dict[*str* | tuple[*str*, ...], *int*]</code>
+| Constant       | Description                                   |
+| :------------- | :-------------------------------------------- |
+| `ESCAPED_CHAR` | Printable ANSI escape character.              |
+| `CHAR`         | ANSI escape character.                        |
+| `START`        | Start of an ANSI escape sequence.             |
+| `SEP`          | Separator between ANSI escape sequence parts. |
+| `END`          | End of an ANSI escape sequence.               |
 
 <br>
 
 ### `seq`
 
-This method generates an ANSI sequence with `parts` amount of placeholders.<br>
-**Param:** <code>parts: *int* = 1</code> the amount of parts that the generated formattable ANSI sequence should have.<br>
-**Returns:** the generated formattable ANSI sequence
+Generates an ANSI escape sequence with the specified number of placeholders.<br>
+**Param:** <code>placeholders: *int* = 1</code> number of placeholder parts in the sequence<br>
+**Returns:** formattable ANSI escape sequence string
+
+### `SEQ_COLOR`
+
+ANSI escape sequence with three placeholders for setting the RGB text color.
+<code>FormattableString</code>
+
+### `SEQ_BG_COLOR`
+
+ANSI escape sequence with three placeholders for setting the RGB background color.
+<code>FormattableString</code>
+
+<br>
+
+### `COLOR_MAP`
+
+Tuple containing the standard terminal color names:<br>
+<code>tuple[*str*, ...]</code>
+
+### `CODES_MAP`
+
+Dictionary mapping format keys to their corresponding ANSI code numbers:<br>
+<code>dict[*str* | tuple[*str*, ...], *int*]</code>
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+# `exceptions`
+
+This module contains all custom exception classes used throughout the library.
+
+<br>
+
+## `SameContentFileExistsError`
+
+Raised when attempting to create a file that already exists with identical content.
+
+<br>
+
+## `PathNotFoundError`
+
+Raised when a file system path does not exist or cannot be accessed.
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+# `types`
+
+This module contains all custom type definitions used throughout the library.
+
+<br>
+
+## Annotated Types
+
+### `Int_0_100`
+
+Integer constrained to the range [0, 100] inclusive.
+
+### `Int_0_255`
+
+Integer constrained to the range [0, 255] inclusive.
+
+### `Int_0_360`
+
+Integer constrained to the range [0, 360] inclusive.
+
+### `Float_0_1`
+
+Float constrained to the range [0.0, 1.0] inclusive.
+
+<br>
+
+## `FormattableString`
+
+String made to be formatted with the `.format()` method.
+
+<br>
+
+## TypeAliases
+
+### `Pattern`
+
+Matches compiled regex patterns from both the `re` and `regex` libraries.
+
+### `Match`
+
+Matches regex match objects from both the `re` and `regex` libraries.
+
+<br>
+
+### `DataStructure`
+
+Union of supported data structures used in the `data` module.
+
+### `IndexIterable`
+
+Union of all iterable types that support indexing operations.
+
+<br>
+
+### `Rgba`
+
+Matches all supported RGBA color value formats.
+
+### `Hsla`
+
+Matches all supported HSLA color value formats.
+
+### `Hexa`
+
+Matches all supported hexadecimal color value formats.
+
+<br>
+
+### `AnyRgba`
+
+Generic type alias for RGBA color values in any supported format (*type checking disabled*).
+
+### `AnyHsla`
+
+Generic type alias for HSLA color values in any supported format (*type checking disabled*).
+
+### `AnyHexa`
+
+Generic type alias for hexadecimal color values in any supported format (*type checking disabled*).
+
+<br>
+
+## TypedDicts
+
+### `ArgConfigWithDefault`
+
+Configuration schema for a flagged CLI argument that has a specified default value.
+
+### `ArgResultRegular`
+
+Result schema for a parsed regular flagged CLI argument.
+
+### `ArgResultPositional`
+
+Result schema for parsed positional (`"before"`/`"after"`) CLI arguments.
+
+<br>
+
+### `MissingLibsMsgs`
+
+Configuration schema for custom messages in `System.check_libs()` when checking library dependencies.
