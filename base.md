@@ -234,3 +234,11 @@ Result schema for parsed positional (`"before"`/`"after"`) CLI arguments.
 ### `MissingLibsMsgs`
 
 Configuration schema for custom messages in `System.check_libs()` when checking library dependencies.
+
+<br>
+
+## Protocols
+
+### `ProgressUpdater`
+
+Protocol for the progress updater function returned by `ProgressBar.progress_context()`.
