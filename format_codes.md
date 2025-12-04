@@ -8,7 +8,7 @@ which are then converted to ANSI codes for pretty console output.
 ## The Easy Formatting
 
 First, let's take a look at a small example of what a highly styled print string with formatting could look like using this module:
-```regex
+```regexp
 This here is just unformatted text. [b|u|br:blue](Next we have text that is bright blue + bold + underlined.)\n
 [#000|bg:#F67](Then there's also black text with a red background.) And finally the ([i](boring)) plain text again.
 ```
@@ -33,7 +33,7 @@ A list of all possible formatting keys can be found under [all possible formatti
 #### Auto Resetting Formatting Codes
 
 Certain formatting can automatically be reset, behind a certain amount of text, just like shown in the following example:
-```regex
+```regexp
 This is plain text, [br:blue](which is bright blue now.) Now it was automatically reset to plain again.
 ```
 
@@ -41,21 +41,21 @@ This is plain text, [br:blue](which is bright blue now.) Now it was automaticall
 
 This will only reset formatting codes, that have a specific reset (*listed below, under [all possible formatting keys](#all-possible-formatting-keys)*).
 That means if you use it where another formatting is already applied, that formatting is still there after the automatic reset:
-```regex
+```regexp
 [cyan]This is cyan text, [dim](which is dimmed now.) Now it's not dimmed any more but still cyan.
 ```
 
 ![auto style reset](img/auto-style-reset.png)
 
 If you want to ignore the auto-reset functionality of `()` brackets, you can put a `/` or `\\` between them and the formatting code:
-```regex
+```regexp
 [cyan]This is cyan text, [u]\\(which is underlined now.) And now it is still underlined and cyan.
 ```
 
 ![escaped auto reset](img/escaped-auto-reset.png)
 
 You can also escape formatting codes themselves by putting a `/` or `\\` at the beginning, inside the square brackets:
-```regex
+```regexp
 This is a formatting code: [br:green]([\\b|#000|bg:br:green])\n
 And here's what it looks like: [b|#000|bg:br:green]Sample text.
 ```
