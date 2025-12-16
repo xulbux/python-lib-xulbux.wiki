@@ -1,7 +1,12 @@
 # `rgba()`
 
-**An RGBA color:** is a tuple of 3 integers, representing the red (`0`-`255`), green (`0`-`255`), and blue (`0`-`255`).<br>
-It also includes an optional 4th param, which is a float, that represents the alpha channel (`0.0`-`1.0`):
+This class is an RGB/RGBA color object that includes a bunch of methods to manipulate the color.<br>
+**Params:**
+- <code>r: *int*</code> the red channel value in range [0, 255] inclusive<br>
+- <code>g: *int*</code> the green channel value in range [0, 255] inclusive<br>
+- <code>b: *int*</code> the blue channel value in range [0, 255] inclusive<br>
+- <code>a: Optional[*float*] = None</code> the alpha channel value in range [0.0, 1.0] inclusive (*or* `None` *for no alpha channel*)
+
 ```python
 rgba(
     r: int,
@@ -10,6 +15,7 @@ rgba(
     a: Optional[float] = None
 )
 ```
+
 The `rgba()` color object can be treated like a list/tuple with the items:<br>
 `0` = red channel value<br>
 `1` = green channel value<br>
@@ -195,8 +201,13 @@ This method will get the complementary color of the current color (*180 degrees 
 
 # `hsla()`
 
-**A HSLA color:** is a tuple of 3 integers, representing hue (`0`-`360`), saturation (`0`-`100`), and lightness (`0`-`100`).<br>
-It also includes an optional 4th param, which is a float, that represents the alpha channel (`0.0`-`1.0`).
+This class is a HSL/HSLA color object that includes a bunch of methods to manipulate the color.<br>
+**Params:**
+- <code>h: *int*</code> the hue channel value in range [0, 360] inclusive<br>
+- <code>s: *float*</code> the saturation channel value in range [0, 100] inclusive<br>
+- <code>l: *float*</code> the lightness channel value in range [0, 100] inclusive<br>
+- <code>a: Optional[*float*] = None</code> the alpha channel value in range [0.0, 1.0] inclusive (*or* `None` *for no alpha channel*)
+
 ```python
 hsla(
     h: int,
@@ -205,7 +216,6 @@ hsla(
     a: Optional[float] = None
 )
 ```
-A `hsla()` color object can be initialized with the three or four values mentioned above:
 
 The `hsla()` color object can be treated like a list/tuple with the items:<br>
 `0` = hue channel value<br>
@@ -392,20 +402,14 @@ This method will get the complementary color of the current color (*180 degrees 
 
 # `hexa()`
 
-**A HEXA color:** is a string representing a hexadecimal color code (`0`-`9`, `A`-`F`) with optional alpha channel.
+This class is a HEXA color object that includes a bunch of methods to manipulate the color.<br>
+**Param:** <code>color: *str* | *int*</code> the HEXA color string (*prefix optional*) or HEX integer, in [all supported formats](#all-supported-formats)
+
 ```python
 hexa(
     color: str | int
 )
 ```
-A `hexa()` color can be initialized with a string in the formats:<br>
-`#RGB` short form with no alpha channel<br>
-`#RGBA` short form with alpha channel<br>
-`#RRGGBB` normal form with no alpha channel<br>
-`#RRGGBBAA` normal form with alpha channel<br>
-... or as an integer in the formats:<br>
-`0xRRGGBB` with no alpha channel<br>
-`0xRRGGBBAA` with alpha channel
 
 The `hexa()` color object can be treated like a list/tuple with the items:<br>
 `0` = red channel value<br>
@@ -416,6 +420,15 @@ The `hexa()` color object can be treated like a list/tuple with the items:<br>
 If the `hexa()` color object is treated like a string, it will be the color in the format:<br>
 `#RRGGBB` if the color has no alpha channel<br>
 `#RRGGBBAA` if the color has an alpha channel
+
+#### All Supported Formats:
+
+- `RGB` short format without alpha (*only for strings*)
+- `RGBA` short format with alpha (*only for strings*)
+- `RRGGBB` long format without alpha (*for strings and HEX integers*)
+- `RRGGBBAA` long format with alpha (*for strings and HEX integers*)
+
+A HEXA color string can have the prefixes `#` or `0x` or no prefix at all.<br>
 
 <br>
 
@@ -445,7 +458,7 @@ This method will get the color components as separate values `R`, `G`, `B` and o
 ### `.to_rgba()`
 
 This method will convert the current color to an RGBA color.<br>
-**Params:** <code>round_alpha: *bool*</code> whether to round the alpha channel to 2 decimals, after conversion, or not<br>
+**Param:** <code>round_alpha: *bool*</code> whether to round the alpha channel to 2 decimals, after conversion, or not<br>
 **Returns:** the converted color as a `rgba()` color object
 
 <br>
@@ -453,7 +466,7 @@ This method will convert the current color to an RGBA color.<br>
 ### `.to_hsla()`
 
 This method will convert the current color to a HSLA color.<br>
-**Params:** <code>round_alpha: *bool*</code> whether to round the alpha channel to 2 decimals, after conversion, or not<br>
+**Param:** <code>round_alpha: *bool*</code> whether to round the alpha channel to 2 decimals, after conversion, or not<br>
 **Returns:** the converted color as a `hsla()` color object
 
 <br>

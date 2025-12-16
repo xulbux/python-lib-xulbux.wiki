@@ -10,8 +10,8 @@ A class property can be accessed with <code>Console.<*property name*></code>.
 
 `w` the current console width in text characters (*if there's no console it returns the default console width* `80`)<br>
 `h` the current console height in lines (*if there's no console it returns the default console height* `24`)<br>
-`wh` a tuple with the console size as <code>(*columns*, *lines*)</code> (*if there's no console it returns the default console size* `(80, 24)`)<br>
-`usr` the current username
+`size` a tuple with the console size as <code>(*columns*, *lines*)</code> (*if there's no console it returns the default console size* `(80, 24)`)<br>
+`user` the name of the current user as a string
 
 <br>
 
@@ -19,8 +19,8 @@ A class property can be accessed with <code>Console.<*property name*></code>.
 
 This method is used to get the command arguments, for if the current file is run via the console as a command.<br>
 **Params:**
-- <code>find_args: *dict*</code> a dictionary that specifies where you are looking for which arguments and under which alias they should be returned
 - <code>allow_spaces: *bool* = False</code> whether to take spaces as separator of arg values or as part of an arg value
+- <code>**find_args: set[*str*] | dict | Literal["before", "after"]</code> keyword arguments that specify where you are looking for which arguments and under which alias they should be returned
 
 **Returns:** an `Args` object, with the specified aliases and **two attributes** per alias:
 1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
@@ -34,8 +34,8 @@ This method is used to get the command arguments, for if the current file is run
 
 #### Find Arguments:
 
-The `find_args` parameter is a mapping (*`dict`*), where the keys specify under which alias the argument will be returned.<br>
-The value of a key is one of the following options:
+The `find_args` are passed as keyword arguments, where the keys specify under which alias the argument will be returned.<br>
+The value of a `**find_args` keyword argument is one of the following options:
 - the literal `"before"` which looks for all non-flagged arguments before the first flagged argument (*can only be used once*)
 - the literal `"after"` which looks for all non-flagged arguments after the value of the last flagged argument (*can only be used once*)
 - a set of strings, which are the arg flags to look for (*e.g.* `{"-f", "--file"}`)
@@ -54,40 +54,37 @@ If we want to be able to:
 
 ...the `find_args` mapping (*`dict`*) could look like this:
 ```python
-ARGS = Console.get_args({
-    "file_paths": "before",             # Positional args before flagged args
-    "config_file": {"-c", "--config"},  # Just flags
-    "int_number": {                     # With default value
-        "flags": {"-n", "--number"},
-        "default": "0",
+ARGS = Console.get_args(
+    text="before",           # POSITIONAL ARGS BEFORE FLAGGED ARGS
+    arg1={"-a1", "--arg1"},  # JUST FLAGS
+    arg2={"-a2", "--arg2"},  # JUST FLAGS
+    arg3={                   # WITH DEFAULT VALUE
+        "flags": {"-a3", "--arg3"},
+        "default": "default_val"
     },
-    "debug_mode": {"-d", "--debug"},    # Just flags
-    "show_help": {"-h", "--help"},      # Just flags
-})
+)
 ```
 
 The script containing this function could then be executed via the command line like this:
 ```bash
-python script.py "/path/to/file1" "/path/to/file2" -c "config.json" --debug
+python script.py Hello World -a1 "value1" --arg2
 ```
-...and therefore the method would return:
+... and therefore the method would return:
 ```python
 Args(
-    # FOUND TWO ARGUMENTS BEFORE THE FIRST FLAG
-    file_paths = ArgResult(exists=True, values=["/path/to/file1", "/path/to/file2"]),
-    # FOUND ONE OF THE SPECIFIED FLAGS WITH A FOLLOWING VALUE
-    config_file = ArgResult(exists=True, value="config.json"),
-    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND USES DEFAULT VALUE
-    int_number = ArgResult(exists=False, value="0"),
-    # FOUND ONE OF THE SPECIFIED FLAGS BUT NO FOLLOWING VALUE
-    debug_mode = ArgResult(exists=True, value=None),
-    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS AND HAS NO DEFAULT VALUE
-    show_help = ArgResult(exists=False, value=None),
+    # FOUND TWO POSITIONAL ARGUMENTS BEFORE THE FIRST FLAG
+    text = ArgResult(exists=True, values=["Hello", "World"]),
+    # FOUND ONE OF THE SPECIFIED FLAGS WITH A VALUE
+    arg1 = ArgResult(exists=True, value="value1"),
+    # FOUND ONE OF THE SPECIFIED FLAGS WITHOUT A VALUE
+    arg2 = ArgResult(exists=True, value=None),
+    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS BUT HAS A DEFAULT VALUE
+    arg3 = ArgResult(exists=False, value="default_val"),
 )
 ```
-So if we here would want to check the `config_file` arg's value, we can access it like this:
+So if we here would want to check the `arg1` arg's value, we can access it like this:
 ```python
-ARGS.config_file.value
+ARGS.arg1.value
 ```
 
 #### Returned `Args` Object:
@@ -196,6 +193,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 **Returns:** *no return value*
 
 #### Horizontal Rules:
+
 If you want to split the box content with horizontal rules, you can do so by putting `{hr}` inside the `*values` at the position where you want the horizontal rule to be.
 
 *Example:*
@@ -218,6 +216,7 @@ Console.log_box_bordered(
 ```
 
 #### Border Types:
+
 The `border_type` can be one of the following predefined border character sets:<br>
 (*In an actual console the border-line would be connected with **no gaps** – here it might not be due to rendering limitations.*)
 - `standard` uses the character set `('┌', '─', '┐', '│', '┘', '─', '└', '│', '├', '─', '┤')` which looks like this:
@@ -258,6 +257,7 @@ The `border_type` can be one of the following predefined border character sets:<
   ```
 
 #### Border Chars:
+
 You can also define your own border characters set by passing a tuple of 8 strings to the `_border_chars` parameter.
 The characters in the tuple correspond to the following border positions:
 1. top-left corner
@@ -353,6 +353,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 **Raises:** `ValueError` `TypeError` if the input couldn't be converted to the specified `output_type`
 
 #### Validator Function:
+
 The validator function is structured the following way:
 ```python
 def my_validator(user_input: str) -> Optional[str]:
@@ -379,16 +380,26 @@ user_input = Console.input(
 
 # `ProgressBar`
 
-This class can be used to easily display a nice progress bar in the console.
+This class can be used to easily display a nice progress bar in the console.<br>
+**Params:**
+- <code>min_width: *int* = 10</code> the minimum width (*greater or equal to* `1`) of the progress bar
+- <code>max_width: *int* = 50</code> the maximum width (*greater or equal to* `min_width`) of the progress bar
+- <code>bar_format: list[*str*] | tuple[*str*, ...] = …</code> the format strings used to render the progress bar, containing [bar format placeholders](#bar-format-placeholders)
+- <code>limited_bar_format: list[*str*] | tuple[*str*, ...] = …</code> a simplified format strings used when the console width is too small for the normal `bar_format`
+- <code>sep: *str* = " "</code> the separator string used to join multiple format strings
+- <code>chars: tuple[*str*, ...] = …</code> a tuple of characters ordered from full to empty progress (*see [chars](#chars)*)
+
 ```python
 ProgressBar(
     min_width: int = 10,
     max_width: int = 50,
-    bar_format: str = "{l} |{b}| [b]({c})/{t} [dim](([i]({p}%)))",
-    limited_bar_format: str = "|{b}|",
+    bar_format: list[str] | tuple[str, ...] = ["{l}", "|{b}|", "[b]({c})/{t}", "[dim](([i]({p}%)))"],
+    limited_bar_format: list[str] | tuple[str, ...] = ["|{b}|"],
+    sep: str = " ",
     chars: tuple[str, ...] = ("█", "▉", "▊", "▋", "▌", "▍", "▎", "▏", " ")
 )
 ```
+
 The methods of the `ProgressBar` instance can be used to show, update and hide a progress bar in the console.
 
 There's also an option to use the `ProgressBar` instance as a context manager, which has a few advantages, such as auto hiding the progress bar when exiting the context.
@@ -412,14 +423,16 @@ This method can be used to update the `bar_format` and/or the `limited_bar_forma
 The `bar_format` and `limited_bar_format` can additionally be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
 **Params:**
-- <code>bar_format: Optional[*str*] = None</code> the new format of the progress bar (*or* `None` *to not change it*)
-- <code>limited_bar_format: Optional[*str*] = None</code> the new format of the progress bar, used when the console width is too small for the normal `bar_format` (*or* `None` *to not change it*)
+- <code>bar_format: Optional[list[*str*] | tuple[*str*, ...]] = None</code> the format strings used to render the progress bar, containing [bar format placeholders](#bar-format-placeholders) (*or* `None` *to not change it*)
+- <code>limited_bar_format: Optional[list[*str*] | tuple[*str*, ...]] = None</code> the new format strings of the progress bar, used when the console width is too small for the normal `bar_format` (*or* `None` *to not change it*)
+- <code>sep: Optional[*str*] = None</code> the separator string used to join multiple format strings (*or* `None` *to not change it*)
 
 **Returns:** *no return value*
 
 #### Bar Format Placeholders:
+
 The `bar_format` and `limited_bar_format` strings can contain the following placeholders:
-- `{bar}` `{b}` the progress bar itself
+- `{bar}` `{b}` the progress bar itself (*must be present*)
 - `{current}` `{c}` the current progress value
 - `{total}` `{t}` the total progress value
 - `{percent}` `{p}` the current progress in percent
@@ -434,6 +447,7 @@ This method can be used to update the `chars` used to display the progress bar.<
 **Returns:** *no return value*
 
 #### Chars:
+
 The `chars` tuple must contain at least two characters:
 - the first character represents completely filled sections
 - intermediate characters create smooth transitions
@@ -495,4 +509,114 @@ with ProgressBar().progress_context(500, "Loading...") as update_progress:
     for i in range(400, 500):
         # Do some work...
         update_progress(i, f"Finalizing ({i})")  # Update both
+```
+
+<br>
+<br>
+
+# `Spinner`
+
+This class can be used to easily display a nice spinner in the console for indeterminate processes.<br>
+**Params:**
+- <code>label: Optional[*str*] = None</code> an optional label which is inserted at the `{label}` or `{l}` placeholder
+- <code>spinner_format: list[*str*] | tuple[*str*, ...] = …</code> the format strings used to render the spinner, containing [spinner format placeholders](#spinner-format-placeholders)
+- <code>sep: *str* = " "</code> the separator string used to join multiple format strings
+- <code>frames: tuple[*str*, ...] = …</code> a tuple of strings representing the animation frames
+- <code>interval: *float* = 0.2</code> the time in seconds between each animation frame
+
+```python
+Spinner(
+    label: Optional[str] = None,
+    spinner_format: list[str] | tuple[str, ...] = ["{l}", "[b]({a}) "],
+    sep: str = " ",
+    frames: tuple[str, ...] = ("·  ", "·· ", "···", " ··", "  ·", "  ·", " ··", "···", "·· ", "·  "),
+    interval: float = 0.2
+)
+```
+
+The methods of the `Spinner` instance can be used to show, update and hide a spinner in the console.
+
+There's also an option to use the `Spinner` instance as a context manager, which has a few advantages, such as auto hiding the spinner when exiting the context.
+
+<br>
+
+### `.set_format()`
+
+This method can be used to update the `spinner_format` and/or the `sep`.<br>
+The `spinner_format` can additionally be formatted with special formatting codes.
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+**Params:**
+- <code>spinner_format: list[*str*] | tuple[*str*, ...]</code> the format strings used to render the spinner, containing [spinner format placeholders](#spinner-format-placeholders)
+- <code>sep: Optional[*str*] = None</code> the separator string used to join multiple format strings
+
+**Returns:** *no return value*
+
+#### Spinner Format Placeholders:
+
+The `spinner_format` strings can contain the following placeholders:
+- `{label}` `{l}` the optional label
+- `{animation}` `{a}` the spinner animation frame (*must be present*)
+
+<br>
+
+### `.set_frames()`
+
+This method can be used to update the `frames` used for the spinner animation.<br>
+**Param:** <code>frames: tuple[*str*, ...]</code> a tuple of strings representing the animation frames
+**Returns:** *no return value*
+
+<br>
+
+### `.set_interval()`
+
+This method can be used to update the `interval` between each animation frame.<br>
+**Param:** <code>interval: *int* | *float*</code> the time in seconds between each animation frame
+**Returns:** *no return value*
+
+<br>
+
+### `start()`
+
+This method can be used to start the spinner animation and intercept stdout.<br>
+**Param:** <code>label: Optional[*str*] = None</code> the label to display alongside the spinner
+**Returns:** *no return value*
+
+<br>
+
+### `stop()`
+
+This method can be used to stop and hide the spinner and restore normal console output.<br>
+**Params:** *no parameters*<br>
+**Returns:** *no return value*
+
+<br>
+
+### `update_label()`
+
+This method can be used to update the spinner's label text.<br>
+**Param:** <code>label: Optional[*str*]</code> the new label text
+**Returns:** *no return value*
+
+<br>
+
+### `context()`
+
+This method can be used to use the `Spinner` instance as a context manager.<br>
+**Param:** <code>label: Optional[*str*] = None</code> the label to display alongside the spinner
+**Returns:** a context manager which yields a method to update the label
+
+#### Usage as Context Manager:
+
+The `Spinner` instance can be used as a context manager which yields a method to update the label, within the context.<br>
+It will also automatically hide the spinner when exiting the context, even if an error occurs within the context.
+
+*Example:*
+
+```python
+with Spinner().context("Starting...") as update_label:
+    time.sleep(2)
+    update_label("Processing...")
+    time.sleep(3)
+    update_label("Finishing...")
+    time.sleep(2)
 ```

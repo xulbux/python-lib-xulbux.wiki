@@ -37,7 +37,7 @@ Generates a regex pattern, that matches everything inside pairs of brackets, inc
 - <code>bracket1: *str* = "("</code> the opening bracket
 - <code>bracket2: *str* = ")"</code> the closing bracket
 - <code>is_group: *bool* = False</code> whether to make the bracket content a group or not
-- <code>strip_spaces: *bool* = True</code> whether to strip spaces from the content of the brackets or not
+- <code>strip_spaces: *bool* = False</code> whether to strip spaces from the bracket content or not
 - <code>ignore_in_strings: *bool* = True</code> whether to ignore the closing bracket if it inside quotes (*strings*) or not
 
 **Returns:** the generated regex pattern (***Attention:** Requires non-standard library* `regex`*, not standard library* `re`*!*)
@@ -431,4 +431,50 @@ Here, `matches` would be:
     "FF0000",
     "F00"
 ]
+```
+
+<br>
+<br>
+
+# `LazyRegex`
+
+A class that lazily compiles and caches regex patterns on first access.<br>
+**Param:** <code>\*\*patterns: *str*</code> keyword arguments where the key is the name of the pattern and the value is the regex pattern string to compile
+
+```python
+LazyRegex(
+    **patterns: str
+)
+```
+
+This class allows you to define regex patterns as strings, but they are only compiled into regex objects when they are first accessed.
+
+This can improve startup time if you have many complex regex patterns but only use a few of them.<br>
+This also improves performance by avoiding recompilation of the same pattern multiple times, if the pattern is used frequently.
+
+Additionally, the patterns are always compiled using the `regex` library, as it supports more advanced features than the standard library `re`.
+
+#### Usage:
+
+Flags can be included in the pattern strings using the standard regex syntax:
+- `(?i)` for case-insensitive matching
+- `(?m)` for multi-line matching
+- `(?im)` for both case-insensitive and multi-line matching
+- etc.
+
+The defined patterns can be accessed as attributes of the `LazyRegex` instance.
+
+*Example:*
+
+```python
+PATTERNS = LazyRegex(
+    email=r"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}",
+    phone=r"\+?\d{1,3}[-.\s]?\(?\d{1,4}\)?[-.\s]?\d{1,4}[-.\s]?\d{1,9}"
+)
+
+# ACCESSING 'email' COMPILES AND CACHES IT FOR FUTURE USE
+match = PATTERNS.email.match("test@example.com")
+
+# ACCESSING 'phone' COMPILES AND CACHES IT FOR FUTURE USE
+match = PATTERNS.phone.match("+1-555-0199")
 ```
