@@ -8,7 +8,8 @@ This class provides methods to interact with the underlying operating system.
 
 A class property can be accessed with <code>Path.<*property name*></code>.
 
-`is_elevated` is `True` if the current process has elevated privileges and `False` otherwise
+`is_elevated` whether the current process has elevated privileges or not<br>
+`is_win` whether the current operating system is Windows or not
 
 <br>
 

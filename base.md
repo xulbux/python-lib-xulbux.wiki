@@ -67,7 +67,7 @@ This class provides constants and utilities for working with ANSI escape code se
 
 | Constant       | Description                                   |
 | :------------- | :-------------------------------------------- |
-| `ESCAPED_CHAR` | Printable ANSI escape character.              |
+| `CHAR_ESCAPED` | Printable ANSI escape character.              |
 | `CHAR`         | ANSI escape character.                        |
 | `START`        | Start of an ANSI escape sequence.             |
 | `SEP`          | Separator between ANSI escape sequence parts. |
@@ -166,16 +166,6 @@ String made to be formatted with the `.format()` method.
 <br>
 
 ## TypeAliases
-
-### `Pattern`
-
-Matches compiled regex patterns from both the `re` and `regex` libraries.
-
-### `Match`
-
-Matches regex match objects from both the `re` and `regex` libraries.
-
-<br>
 
 ### `DataStructure`
 

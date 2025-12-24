@@ -9,6 +9,7 @@ This class provides methods to work with file and directory paths.
 A class property can be accessed with <code>Path.<*property name*></code>.
 
 `cwd` the path to the current working directory<br>
+`home` the path to the current user's home directory<br>
 `script_dir` the path to the directory of the current script
 
 <br>

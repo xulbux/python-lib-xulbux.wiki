@@ -700,6 +700,19 @@ If `only_first` is false: all found colors as a list of `rgba()` color objects
 
 <br>
 
+### `str_to_hsla()`
+
+This method will try to find HSLA colors in the given string and convert them into a `hsla()` color object.<br>
+**Params:**
+- <code>string: *str*</code> the string to search in
+- <code>only_first: *bool* = False</code> whether to return all found colors as a list or just one
+
+**Returns:**<br>
+If `only_first` is true: the first found color as a `hsla()` color object<br>
+If `only_first` is false: all found colors as a list of `hsla()` color objects
+
+<br>
+
 ### `rgba_to_hex_int()`
 
 This method will convert the given RGBA color to a HEX integer.<br>

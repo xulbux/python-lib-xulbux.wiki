@@ -11,7 +11,9 @@ A class property can be accessed with <code>Console.<*property name*></code>.
 `w` the current console width in text characters (*if there's no console it returns the default console width* `80`)<br>
 `h` the current console height in lines (*if there's no console it returns the default console height* `24`)<br>
 `size` a tuple with the console size as <code>(*columns*, *lines*)</code> (*if there's no console it returns the default console size* `(80, 24)`)<br>
-`user` the name of the current user as a string
+`user` the name of the current user as a string<br>
+`is_tty` whether the current output is a terminal/console or not<br>
+`supports_color` whether the current console supports ANSI color codes or not
 
 <br>
 
@@ -22,11 +24,7 @@ This method is used to get the command arguments, for if the current file is run
 - <code>allow_spaces: *bool* = False</code> whether to take spaces as separator of arg values or as part of an arg value
 - <code>**find_args: set[*str*] | dict | Literal["before", "after"]</code> keyword arguments that specify where you are looking for which arguments and under which alias they should be returned
 
-**Returns:** an `Args` object, with the specified aliases and **two attributes** per alias:
-1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
-2. **Either** `value` **or** `values`:
-   * `value` the argument value as a string (`None` *if no value was provided*) — **only for regular flagged arguments**
-   * `values` a list of string values (`[]` *if no arguments were found*) — **only for positional `"before"`/`"after"` arguments**
+**Returns:** an [`Args` object](#args-object), containing a [`ArgResult`](#argresult-object) for each specified argument alias
 
 > [!NOTE]
 > Argument values are always returned as strings.<br>
@@ -52,7 +50,7 @@ If we want to be able to:
 - activate debugging mode
 - show command help
 
-...the `find_args` mapping (*`dict`*) could look like this:
+… the `find_args` mapping (*`dict`*) could look like this:
 ```python
 ARGS = Console.get_args(
     text="before",           # POSITIONAL ARGS BEFORE FLAGGED ARGS
@@ -69,7 +67,7 @@ The script containing this function could then be executed via the command line 
 ```bash
 python script.py Hello World -a1 "value1" --arg2
 ```
-... and therefore the method would return:
+… and therefore the method would return:
 ```python
 Args(
     # FOUND TWO POSITIONAL ARGUMENTS BEFORE THE FIRST FLAG
@@ -87,15 +85,29 @@ So if we here would want to check the `arg1` arg's value, we can access it like 
 ARGS.arg1.value
 ```
 
-#### Returned `Args` Object:
+#### `Args` Object:
 
 This is the object that stores found command arguments under their aliases with their results.
+
 The `Args` object also has some helpful methods:
-- `len(ARGS)` returns the number of args (*aliases*) stored in the object
-- `ARGS.dict()` returns the stored args as a dictionary
-- `ARGS.keys()` returns the aliases of the stored args as `dict_keys([...])`
-- `ARGS.values()` returns the results of the stored args as `dict_values([...])`
-- `ARGS.items()` returns the aliases and results of the stored args as `dict_items([...])`
+- `dict()` returns the stored args as a dictionary
+- `get()` get an arg by its alias or a default value if the alias doesn't exist
+- `keys()` returns the aliases of the stored args as `dict_keys([…])`
+- `values()` returns the results of the stored args as `dict_values([…])`
+- `items()` yields tuples of `(alias, ArgResult)`
+- `existing()` yields tuples of `(alias, ArgResult)` for existing args only
+- `missing()` yields tuples of `(alias, ArgResult)` for missing args only
+
+#### `ArgResult` Object:
+
+This object represents the result of a parsed command-line argument, containing the following attributes:
+1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
+2. Either `value` or `values`:
+   * `value` the flagged argument value or `None` if no value was provided
+   * `values` the list of values for positional `"before"`/`"after"` arguments
+3. `is_positional` whether the argument is a positional `"before"`/`"after"` argument or not
+
+The `ArgResult` instance too has the `dict()` method, which returns its attributes as a dictionary.
 
 <br>
 
@@ -205,7 +217,7 @@ Console.log_box_bordered(
     "Another line",
 )
 ```
-...would output:
+… would output:
 ```console
 ┌──────────────┐
 │ Content      │
@@ -433,9 +445,9 @@ For more detailed information about formatting codes, see the [`format_codes` do
 
 The `bar_format` and `limited_bar_format` strings can contain the following placeholders:
 - `{bar}` `{b}` the progress bar itself (*must be present*)
-- `{current}` `{c}` the current progress value
-- `{total}` `{t}` the total progress value
-- `{percent}` `{p}` the current progress in percent
+- `{current}` `{c}` the current progress value (*optional* `:<char>` *format specifier for thousands separator, e.g.* `{c:,}`)
+- `{total}` `{t}` the total progress value (*optional* `:<char>` *format specifier for thousands separator, e.g.* `{t:,}`)
+- `{percent}` `{p}` the current progress in percent (*optional* `:.<num>f` *format specifier to round to specified number of decimal places, e.g.* `{p:.1f}`)
 - `{label}` `{l}` the optional label
 
 <br>

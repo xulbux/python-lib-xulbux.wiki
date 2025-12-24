@@ -105,7 +105,7 @@ Here, `matches` would be:
 
 ### `outside_strings()`
 
-Generates a regex pattern that matches the given pattern only when it is not found inside a string (`'...'` *or* `"..."`).<br>
+Generates a regex pattern that matches the given pattern only when it is not found inside a string (`'…'` *or* `"…"`).<br>
 **Param:** <code>pattern: *str* = r".\*"</code> the pattern to match outside strings<br>
 **Returns:** the generated regex pattern
 
@@ -134,7 +134,7 @@ The number `456` is not matched because it's inside a string.
 
 ### `all_except()`
 
-Generates a regex pattern that matches everything except a specified pattern, unless the pattern is found inside a string (`'...'` *or* `"..."`).<br>
+Generates a regex pattern that matches everything except a specified pattern, unless the pattern is found inside a string (`'…'` *or* `"…"`).<br>
 **Params:**
 - <code>disallowed_pattern: *str*</code> the pattern that should not be matched
 - <code>ignore_pattern: *str* = ""</code> a pattern that is always ignored (*useful for exceptions*)

@@ -25,7 +25,7 @@ This method will create a nicely formatted JSON file from a dictionary.<br>
 - <code>json_file: *str*</code> the file name or path, with or without file extension
 - <code>data: *dict*</code> the data to be written to the file
 - <code>indent: *int* = 2</code> the amount of spaces to use for indentation
-- <code>compactness: *int* = 1</code> how compact the data should be formatted (*see* [`Data.to_str()`](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/data#compactness))
+- <code>compactness: *int* = 1</code> how compact the data should be formatted (*see* [`Data.render()`](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/data#compactness))
 - <code>force: *bool* = False</code> whether to overwrite the file if it already exists
 
 **Returns:** the absolute path of the created file
@@ -59,7 +59,7 @@ For this JSON data:
   }
 }
 ```
-... the `update_values` dictionary could look like this:
+… the `update_values` dictionary could look like this:
 ```python
 {
     # CHANGE VALUE "apples" TO "strawberries"

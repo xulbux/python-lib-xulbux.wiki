@@ -102,19 +102,19 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
   *Examples:*
   - `[bright:black]` `[BR:black]`
   - `[bright:red]` `[BR:red]`
-  - ...
+  - …
 - **Background Console Colors:**<br>
   Use the prefix `background:` `BG:` to set the background to a standard console color. (*Not all consoles support bright standard colors.*)<br>
   *Examples:*
   - `[background:black]` `[BG:black]`
   - `[background:red]` `[BG:red]`
-  - ...
+  - …
 - **Bright Background Console Colors:**<br>
   Combine the prefixes `background:` / `BG:` and `bright:` / `BR:` to set the background to a bright console color. (*The order of the prefixes doesn't matter.*)<br>
   *Examples:*
   - `[background:bright:black]` `[BG:BR:black]`
   - `[background:bright:red]` `[BG:BR:red]`
-  - ...
+  - …
 - **Text Styles:**<br>
   Use the built-in text formatting to change the style of the text. There are long and short forms for each formatting code. (*Not all consoles support all text styles.*)
   - `[bold]` `[b]`
@@ -157,11 +157,11 @@ Unlike the standard console colors (*under [all possible formatting keys](#all-p
 - **`[l]`** will lighten the `default_color` text by `brightness_steps`%
 - **`[ll]`** will lighten the `default_color` text by `2 × brightness_steps`%
 - **`[lll]`** will lighten the `default_color` text by `3 × brightness_steps`%
-- ... etc. Same thing for darkening:
+- … etc. Same thing for darkening:
 - **`[d]`** will darken the `default_color` text by `brightness_steps`%
 - **`[dd]`** will darken the `default_color` text by `2 × brightness_steps`%
 - **`[ddd]`** will darken the `default_color` text by `3 × brightness_steps`%
-- ... etc.
+- … etc.
 Per default, you can also use `+` and `-` to get lighter and darker `default_color` versions.
 All of these lighten/darken formatting codes are treated as invalid if no `default_color` is set.
 

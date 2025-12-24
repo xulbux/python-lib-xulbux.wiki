@@ -25,7 +25,7 @@ This method will replace all special space characters with normal spaces.<br>
 
 ### `escape()`
 
-This method will escape all of Python's special characters (*e.g.* `\n`*,* `\t`*, ...*) and quotes inside a string.<br>
+This method will escape all of Python's special characters (*e.g.* `\n`*,* `\t`*, …*) and quotes inside a string.<br>
 **Params:**
 - <code>string: *str*</code> the string to escape
 - <code>str_quotes: *str* = '"'</code> the quotes, the string will later be inside of

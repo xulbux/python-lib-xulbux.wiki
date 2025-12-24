@@ -159,7 +159,7 @@ To more easily explain `value_paths`, we'll take this data structure for an exam
     }
 }
 ```
-... if we would want to target the list item `"apples"`, our value-path would be `healthy->fruit->apples`. This is because the item `"apples"` is under the key `"fruit"` with the parent dictionary `"healthy"`.<br>
+… if we would want to target the list item `"apples"`, our value-path would be `healthy->fruit->apples`. This is because the item `"apples"` is under the key `"fruit"` with the parent dictionary `"healthy"`.<br>
 If we don't know that the list item is `"apples"` we can also use the list index of that item, so `healthy->fruit->0`, since the index of `"apples"` in the list under `healthy->fruit` is `0`.
 
 #### Path Separator:
@@ -202,7 +202,7 @@ The `update_values` parameter is a dictionary with the path IDs as keys and the 
 
 <br>
 
-### `to_str()`
+### `render()`
 
 This method converts a nested data structure into a nicely formatted string.<br>
 **Params:**
@@ -212,15 +212,16 @@ This method converts a nested data structure into a nicely formatted string.<br>
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
 - <code>as_json: *bool* = False</code> whether to format the data structure in JSON format
+- <code>syntax_highlighting: dict[*str*, *str*] | *bool* = False</code> a dictionary defining the syntax highlighting styles (*see* [`Data.print()`](#syntax-highlighting)) or `False`/`None` to disable syntax highlighting
 
 **Returns:** the formatted data structure as a string
 
 #### Compactness:
 
-The `compactness` parameter can be set to three different levels:<br>
- `0` expands everything possible<br>
- `1` only expands if there are other data structures inside the current item/value or if a line's characters amount is more than `max_width`<br>
- `2` keeps everything collapsed (all on one line)
+The `compactness` parameter can be set to three different levels:
+- `0` expands everything possible
+- `1` only expands if there are other data structures inside the current item/value or if a line's characters amount is more than `max_width`
+- `2` keeps everything collapsed (*everything on one line*)
 
 <br>
 
@@ -230,34 +231,37 @@ This method prints a nested data structure in a nicely formatted way, including 
 **Params:**
 - <code>data: DataStructure</code> the data structure to print
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
-- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.to_str()`](#compactness))
+- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.render()`](#compactness))
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
 - <code>end: *str* = "\n"</code> the string to use at the end of the formatted data structure
 - <code>as_json: *bool* = False</code> whether to print the data structure in JSON format
-- <code>syntax_highlighting: dict[*str*, *str*] | *bool* = {}</code> the syntax highlighting colors to apply to the data structure
+- <code>syntax_highlighting: dict[*str*, *str*] | *bool* = {}</code> a dictionary defining the syntax highlighting styles (*see below*) or `False`/`None` to disable syntax highlighting
 
 **Returns:** *no return value*
 
 #### Syntax Highlighting:
 
-The `syntax_highlighting` parameter can be set to a dictionary with a key for each part of the data structure.
-The key's values are the colors and styles (*see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes)*) to apply to that part of the data structure:<br>
- `str` the color of strings in the data structure (*default is* `COLOR.BLUE`)<br>
- `number` the color of numbers in the data structure (*default is* `COLOR.MAGENTA`)<br>
- `literal` the color of literals in the data structure (*default is* `COLOR.CYAN`)<br>
- `type` the color of displayed types (*e.g.* `bytes(...)`) in the data structure (*default is* `"i|" + COLOR.LIGHT_BLUE`)<br>
- `punctuation` the color of punctuation in the data structure (*default is* `COLOR.DARK_GRAY`)
+The `syntax_highlighting` dictionary has 5 keys for each part of the data.<br>
+The key's values are the formatting codes (*see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes)*) to apply to this data part.<br>
+
+The 5 keys are:
+- `str` the color of strings in the data structure (*default is* `"br:blue"`)
+- `number` the color of numbers in the data structure (*default is* `"br:magenta"`)
+- `literal` the color of literals in the data structure (*default is* `"magenta"`)
+- `type` the color of displayed types (*e.g.* `bytes`) in the data structure (*default is* `"i|green"`)
+- `punctuation` the color of punctuation in the data structure (*default is* `"br:black"`)
 
 The keys put in the dictionary from the `syntax_highlighting` parameter will overwrite the default styles.
 
-*Example:*<br>
-To only change the color of strings from the default `COLOR.BLUE` to for example `u|#00FF00` (*underlined & green*), we just add that one dictionary key with the style we want to the param `syntax_highlighting`:<br>
+*Example:*
+
+To only change the color of strings from the default `"br:blue"` to for example `u|#0F0` (*underlined & green*), we just add that one dictionary key with the style we want to the param `syntax_highlighting`:<br>
 ```python
 Data.print(
     data,
     syntax_highlighting={
-        "str": "u|#00FF00"
+        "str": "u|#0F0"
     },
 )
 ```
