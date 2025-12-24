@@ -212,7 +212,7 @@ This method converts a nested data structure into a nicely formatted string.<br>
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
 - <code>as_json: *bool* = False</code> whether to format the data structure in JSON format
-- <code>syntax_highlighting: dict[*str*, *str*] | *bool* = False</code> a dictionary defining the syntax highlighting styles (*see* [`Data.print()`](#syntax-highlighting)) or `False`/`None` to disable syntax highlighting
+- <code>syntax_highlighting: dict[*str*, *str*] | *bool* = False</code> a dictionary defining the [syntax highlighting styles](#syntax-highlighting) or `True` to apply default syntax highlighting styles or `False`/`None` to disable syntax highlighting
 
 **Returns:** the formatted data structure as a string
 
@@ -231,7 +231,7 @@ This method prints a nested data structure in a nicely formatted way, including 
 **Params:**
 - <code>data: DataStructure</code> the data structure to print
 - <code>indent: *int* = 4</code> the number of spaces used to indent the data structure
-- <code>compactness: *int* = 1</code> the level of compactness of the data structure (*see* [`Data.render()`](#compactness))
+- <code>compactness: *int* = 1</code> the [level of compactness](#compactness) of the data structure
 - <code>max_width: *int* = 127</code> the maximum amount of characters a line in the formatted data structure can have
 - <code>sep: *str* = ", "</code> the separator to use inside the formatted data structure
 - <code>end: *str* = "\n"</code> the string to use at the end of the formatted data structure
