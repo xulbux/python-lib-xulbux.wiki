@@ -1,4 +1,4 @@
-<div id="top">
+<div id="top"></div>
 
 > [!NOTE]<br>
 > This documentation is **written by hand** and not generated automatically.<br>
