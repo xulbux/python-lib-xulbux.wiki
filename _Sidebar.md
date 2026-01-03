@@ -43,6 +43,7 @@
   </li>
   <li><strong>Supported Python Versions:</strong>
     <ul>
+      <li>Python 3.14</li>
       <li>Python 3.13</li>
       <li>Python 3.12</li>
       <li>Python 3.11</li>

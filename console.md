@@ -26,7 +26,7 @@ This method is used to get the command arguments, for if the current file is run
 
 **Returns:** an [`Args` object](#args-object), containing a [`ArgResult`](#argresult-object) for each specified argument alias
 
-> [!NOTE]
+> [!NOTE]<br>
 > Argument values are always returned as strings.<br>
 > If you need to convert them to other types (*like `int`, `float`, `bool`, etc.*), you must do so explicitly.
 
