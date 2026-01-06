@@ -181,7 +181,7 @@ Here, the `->` arrow is allowed even though it contains `>`, so `matches` would 
 ### `func_call()`
 
 Generates a regex pattern that matches function calls and returns two groups: the function name and its arguments.<br>
-**Param:** <code>func_name: Optional[*str*] = None</code> the specific function name to match (*if* `None`*, matches any function*)<br>
+**Param:** <code>func_name: *Optional*[*str*] = None</code> the specific function name to match (*if* `None`*, matches any function*)<br>
 **Returns:** the generated regex pattern (***Attention:** Requires non-standard library* `regex`*, not standard library* `re`*!*)
 
 #### Usage:

@@ -15,10 +15,11 @@
 <h3>Testing and Formatting</h3>
 
 <ul>
-  <li><a href="https://pypi.org/project/black/">black</a></li>
-  <li><a href="https://pypi.org/project/flake8/">flake8</a></li>
-  <li><a href="https://pypi.org/project/isort/">isort</a></li>
-  <li><a href="https://pypi.org/project/pytest/">pytest</a></li>
+  <li><a href="https://github.com/google/yapf">yapf</a></li>
+  <li><a href="https://pypi.org/project/flake8">flake8</a></li>
+  <li><a href="https://pypi.org/project/mypy">mypy</a></li>
+  <li><a href="https://pypi.org/project/pytest">pytest</a></li>
+  <li><a href="https://docs.python.org/3/library/unittest">unittest</a></li>
 </ul>
 
 

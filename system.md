@@ -6,7 +6,7 @@ This class provides methods to interact with the underlying operating system.
 
 ### Class Properties
 
-A class property can be accessed with <code>Path.<*property name*></code>.
+A class property can be accessed with <code>System.<*property_name*></code>.
 
 `is_elevated` whether the current process has elevated privileges or not<br>
 `is_win` whether the current operating system is Windows or not
@@ -33,9 +33,9 @@ This method restarts the system with some advanced options.<br>
 
 This method checks if all libraries in a given list are installed and optionally installs the missing ones.<br>
 **Params:**
-- <code>lib_names: list[*str*]</code> a list of library names to check
+- <code>lib_names: *list*[*str*]</code> a list of library names to check
 - <code>install_missing: *bool* = False</code> whether to directly missing libraries will be installed automatically using pip
-- <code>missing_libs_msgs: tuple[*str*, *str*] = ("The following required libraries are missing:", "Do you want to install them now?")</code> two messages: the first one is displayed when missing libraries are found, the second one is the confirmation message before installing missing libraries
+- <code>missing_libs_msgs: *tuple*[*str*, *str*] = ("The following required libraries are missing:", "Do you want to install them now?")</code> two messages: the first one is displayed when missing libraries are found, the second one is the confirmation message before installing missing libraries
 - <code>confirm_install: *bool* = True</code> whether the user will be asked for confirmation before installing missing libraries
 
 **Returns:** a list of missing libraries or `None` if all libraries are installed (*or were installed successfully*)
@@ -46,8 +46,8 @@ This method checks if all libraries in a given list are installed and optionally
 
 This method restarts the current Python script with elevated privileges and the option to pass arguments to the new process.<br>
 **Params:**
-- <code>win_title: Optional[*str*] = None</code> the title of the window of the new process
-- <code>args: list[*str*] = []</code> a list of arguments to pass to the new process
+- <code>win_title: *Optional*[*str*] = None</code> the title of the window of the new process
+- <code>args: *list*[*str*] = []</code> a list of arguments to pass to the new process
 
 **Returns:** `True` if the process was successfully restarted with elevated privileges and `False` otherwise<br>
 **Raises:** `PermissionError` if the user refused to grant elevated privileges or the elevation failed for some other reason

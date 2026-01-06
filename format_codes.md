@@ -187,7 +187,7 @@ This is a print function, whose print values can be formatted using formatting c
 This is an input function, whose input prompt can be formatted using formatting codes.<br>
 **Params:**
 - <code>prompt: *object* = ""</code> the prompt to display
-- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
+- <code>default_color: *Optional*[*Rgba* | *Hexa*] = None</code> the default text color to use if no other text color was applied
 - <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
 - <code>reset_ansi: *bool* = False</code> whether the ANSI formatting should be reset after the user confirms the input and the program continues to run
 
@@ -200,7 +200,7 @@ This is an input function, whose input prompt can be formatted using formatting 
 This method converts the formatting codes in a string to ANSI codes.<br>
 **Params:**
 - <code>string: *str*</code> the string that contains the formatting codes to convert
-- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
+- <code>default_color: *Optional*[*Rgba* | *Hexa*] = None</code> the default text color to use if no other text color was applied
 - <code>brightness_steps: *int* = 20</code> the amount (%) to lighten/darken the default color after a `[l]` or `[d]` formatting code
 
 **Returns:** the string with the valid formatting codes converted to ANSI codes
@@ -213,7 +213,7 @@ This method escapes all valid formatting codes in the string, so they are visibl
 Invalid formatting codes remain unchanged.<br>
 **Params:**
 - <code>string: *str*</code> the string that contains the formatting codes to escape
-- <code>default_color: Optional[Rgba | Hexa] = None</code> the default text color to use if no other text color was applied
+- <code>default_color: *Optional*[*Rgba* | *Hexa*] = None</code> the default text color to use if no other text color was applied
 - <code>_escape_char: *str* = "/"</code> the character to use to escape formatting codes (`/` *or* `\\`)
 
 **Returns:** the string with the valid formatting codes escaped

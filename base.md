@@ -96,12 +96,34 @@ ANSI escape sequence with three placeholders for setting the RGB background colo
 ### `COLOR_MAP`
 
 Tuple containing the standard terminal color names:<br>
-<code>tuple[*str*, ...]</code>
+<code>*tuple*[*str*, ...]</code>
 
 ### `CODES_MAP`
 
 Dictionary mapping format keys to their corresponding ANSI code numbers:<br>
-<code>dict[*str* | tuple[*str*, ...], *int*]</code>
+<code>*dict*[*str* | *tuple*[*str*, ...], *int*]</code>
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+# `decorators`
+
+This module contains custom decorators used throughout the library.
+
+<br>
+
+## `@mypyc_attr`
+
+A custom decorator that wraps `mypy_extensions.mypyc_attr` when available,
+or acts as a no-op decorator when `mypy_extensions` is not installed.<br>
+This allows the use of `mypyc` compilation hints for compiling without making
+`mypy_extensions` a required dependency.<br>
+**Params:**
+- <code>\*\*kwargs: *Any*</code> keyword arguments to pass to `mypy_extensions.mypyc_attr` if available
 
 
 <br>
@@ -166,6 +188,10 @@ String made to be formatted with the `.format()` method.
 <br>
 
 ## TypeAliases
+
+### `PathsList`
+
+Union of all supported list types for a list of paths.
 
 ### `DataStructure`
 

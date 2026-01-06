@@ -47,7 +47,7 @@ The quotes will be escaped the following way:
 
 This method will simply check if the input is considered an empty string.<br>
 **Params:**
-- <code>string: Optional[*str*]</code> the string to check (*or* `None`*, which is considered empty*)
+- <code>string: *Optional*[*str*]</code> the string to check (*or* `None`*, which is considered empty*)
 - <code>spaces_are_empty: *bool* = False</code> if true, strings consisting only of spaces are also considered empty
 
 **Returns:** `True` if the string is empty, `False` otherwise
