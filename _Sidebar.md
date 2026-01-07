@@ -62,7 +62,7 @@
 
 
 <br>
-<a href="https://github.com/XulbuX"><img src="https://github.com/XulbuX/XulbuX/blob/main/assets/img/xulbux_logo.webp?raw=true" alt="The XulbuX Logo"></a>
+<a href="https://github.com/XulbuX"><img src="https://github.com/XulbuX/XulbuX/blob/main/assets/img/xulbux_logo.svg?raw=true" alt="The XulbuX Logo"></a>
 
 <hr>
 <h3><a href="https://pypi.org/project/XulbuX">View this library on <strong>PyPI</strong></a></h3>
