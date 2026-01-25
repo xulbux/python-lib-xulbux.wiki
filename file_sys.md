@@ -8,9 +8,9 @@ This class provides methods to work with file and directory paths.
 
 A class property can be accessed with <code>FileSys.<*property_name*></code>.
 
-`cwd` the path to the current working directory<br>
-`home` the path to the current user's home directory<br>
-`script_dir` the path to the directory of the current script
+- <code>cwd: *Path*</code> － The path to the current working directory.
+- <code>home: *Path*</code> － The path to the current user's home directory.
+- <code>script_dir: *Path*</code> － The path to the directory of the current script.
 
 <br>
 
@@ -46,7 +46,7 @@ If the `rel_path` wasn't found in any of those directories, the method will sear
 search_in = [
     "C:\\Users\\User\\Documents",
     "C:\\Users\\User\\Desktop",
-    "D:\\other\\Path\\to\\Custom\\SearchDirectory"
+    "D:\\other\\path\\to\\custom\\SearchDirectory"
 ]
 ```
 

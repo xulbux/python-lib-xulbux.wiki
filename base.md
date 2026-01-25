@@ -231,19 +231,25 @@ Generic type alias for hexadecimal color values in any supported format (*type c
 
 <br>
 
+### `ArgParseConfig`
+
+Matches the command-line-parsing configuration of a single argument.
+
+### `ArgParseConfigs`
+
+Matches the command-line-parsing configurations of multiple arguments, packed in a dictionary.
+
+<br>
+
 ## TypedDicts
 
 ### `ArgConfigWithDefault`
 
-Configuration schema for a flagged CLI argument that has a specified default value.
+Configuration schema for a flagged command-line argument that has a specified default value.
 
-### `ArgResultRegular`
+### `ArgData`
 
-Result schema for a parsed regular flagged CLI argument.
-
-### `ArgResultPositional`
-
-Result schema for parsed positional (`"before"`/`"after"`) CLI arguments.
+Schema for the resulting data of parsing a single command-line argument.
 
 <br>
 

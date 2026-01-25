@@ -8,8 +8,18 @@ This class provides methods to interact with the underlying operating system.
 
 A class property can be accessed with <code>System.<*property_name*></code>.
 
-`is_elevated` whether the current process has elevated privileges or not<br>
-`is_win` whether the current operating system is Windows or not
+- <code>is_elevated: *bool*</code> － Whether the current process has elevated privileges or not.
+- <code>is_win: *bool*</code> － Whether the current operating system is Windows or not.
+- <code>is_linux: *bool*</code> － Whether the current operating system is Linux or not.
+- <code>is_mac: *bool*</code> － Whether the current operating system is macOS or not.
+- <code>is_unix: *bool*</code> － Whether the current operating system is a Unix-like OS (*Linux, macOS, BSD, …*) or not.
+- <code>hostname: *str*</code> － The network hostname of the current machine.
+- <code>username: *str*</code> － The name of the current user.
+- <code>os_name: *str*</code> － The name of the operating system (*e.g.* `Windows`*,* `Linux`*, …*)<br>
+- <code>os_version: *str*</code> － The version of the operating system.
+- <code>architecture: *str*</code> － The CPU architecture (*e.g.* `x86_64`*,* `ARM`*, …*).
+- <code>cpu_count: *int*</code> － The number of CPU cores available.
+- <code>python_version: *str*</code> － The version string of the currently running Python interpreter (*e.g.* `3.10.4`).
 
 <br>
 

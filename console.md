@@ -8,106 +8,105 @@ This class includes methods for logging and other actions within the console.
 
 A class property can be accessed with <code>Console.<*property_name*></code>.
 
-`w` the current console width in text characters (*if there's no console it returns the default console width* `80`)<br>
-`h` the current console height in lines (*if there's no console it returns the default console height* `24`)<br>
-`size` a tuple with the console size as <code>(*columns*, *lines*)</code> (*if there's no console it returns the default console size* `(80, 24)`)<br>
-`user` the name of the current user as a string<br>
-`is_tty` whether the current output is a terminal/console or not<br>
-`supports_color` whether the current console supports ANSI color codes or not
+- <code>w: *int*</code> － The current console width in text characters (*if there's no console it returns the default console width* `80`).
+- <code>h: *int*</code> － The current console height in lines (*if there's no console it returns the default console height* `24`).
+- <code>size: *tuple*[*int*, *int*]</code> － A tuple with the console size as <code>(*columns*, *lines*)</code> (*if there's no console it returns the default console size* `(80, 24)`).
+- <code>user: *str*</code> － The name of the current user as a string.
+- <code>is_tty: *bool*</code> － Whether the current output is a terminal/console or not.
+- <code>encoding: *str*</code> － The encoding used by the console (*e.g.* `utf-8`*,* `cp1252`*, …*).
+- <code>supports_color: *bool*</code> － Whether the current console supports ANSI color codes or not.
 
 <br>
 
 ### `get_args()`
 
-This method is used to get the command arguments, for if the current file is run via the console as a command.<br>
+This method is used to search for the specified args in the command-line arguments and return the results as a special `ParsedArgs` object.<br>
 **Params:**
-- <code>allow_spaces: *bool* = False</code> whether to take spaces as separator of arg values or as part of an arg value
-- <code>**find_args: *set*[*str*] | *dict* | *Literal*["before", "after"]</code> keyword arguments that specify where you are looking for which arguments and under which alias they should be returned
+- <code>arg_parse_configs: *ArgParseConfigs*</code> a dictionary where each key is an alias name for the argument and the key's value is the parsing configuration for that argument
+- <code>flag_value_sep: *str* = "="</code> the character/s used to separate flags from their values
 
-**Returns:** an [`Args` object](#args-object), containing a [`ArgResult`](#argresult-object) for each specified argument alias
+**Returns:** a [`ParsedArgs` object](#parsedargs-object), containing a [`ParsedArgData`](#parsedargdata-object) for each configured argument alias
 
 > [!NOTE]<br>
-> Argument values are always returned as strings.<br>
-> If you need to convert them to other types (*like `int`, `float`, `bool`, etc.*), you must do so explicitly.
+> Argument values are always returned as lists of strings.<br>
+> If you need to convert them to other types (*like `int`, `float`, `bool`, …*), you must do so explicitly.
 
-#### Find Arguments:
+#### Arg Parse Configs:
 
-The `find_args` are passed as keyword arguments, where the keys specify under which alias the argument will be returned.<br>
-The value of a `**find_args` keyword argument is one of the following options:
-- the literal `"before"` which looks for all non-flagged arguments before the first flagged argument (*can only be used once*)
-- the literal `"after"` which looks for all non-flagged arguments after the value of the last flagged argument (*can only be used once*)
-- a set of strings, which are the arg flags to look for (*e.g.* `{"-f", "--file"}`)
-- a mapping (*`dict`*) with the following keys:
-  * `flags` (<code>*set*[*str*]</code>) the arg flags to look for (*e.g.* `{"-f", "--file"}`)
-  * `default` (*`str`*) the default string value of the argument if it is not found
+The `arg_parse_configs` dictionary can have the following structures for each item:
+1. Simple set of flags (*when no default value is needed*):
+```python
+"alias_name": {"-f", "--flag"}
+```
+2. Dictionary with the`"flags"` set, plus a specified `"default"` value:
+```python
+"alias_name": {
+    "flags": {"-f", "--flag"},
+    "default": "some_value",
+}
+```
+3. Positional value collection using the literals `"before"` or `"after"`:
+```python
+# COLLECT ALL NON-FLAGGED VALUES THAT APPEAR BEFORE THE FIRST FLAG
+"alias_name": "before"
+# COLLECT ALL NON-FLAGGED VALUES THAT APPEAR AFTER THE LAST FLAG'S VALUE
+"alias_name": "after"
+```
 
 *Example:*
 
-If we want to be able to:
-- pass multiple filepaths without a flag
-- specify a config file path
-- specify a number
-- activate debugging mode
-- show command help
-
-… the `find_args` mapping (*`dict`*) could look like this:
+If you call the `get_args()` method in your script like this:
 ```python
-ARGS = Console.get_args(
-    text="before",           # POSITIONAL ARGS BEFORE FLAGGED ARGS
-    arg1={"-a1", "--arg1"},  # JUST FLAGS
-    arg2={"-a2", "--arg2"},  # JUST FLAGS
-    arg3={                   # WITH DEFAULT VALUE
-        "flags": {"-a3", "--arg3"},
-        "default": "default_val"
+parsed_args = Console.get_args({
+    "text_before": "before",   # POSITIONAL VALUES BEFORE FIRST FLAG
+    "arg1": {"-A", "--arg1"},  # NORMAL FLAGS
+    "arg2": {                  # FLAGS WITH SPECIFIED DEFAULT VALUE
+        "flags": {"-B", "--arg2"},
+        "default": "default value"
     },
-)
+    "text_after": "after",     # POSITIONAL VALUES AFTER LAST FLAG'S VALUE
+})
 ```
-
-The script containing this function could then be executed via the command line like this:
-```bash
-python script.py Hello World -a1 "value1" --arg2
+… and execute the script via the command line like this:
+```shell
+python script.py "Hello" "World" --arg1=42 "Goodbye"
 ```
-… and therefore the method would return:
+… the `get_args()` method would return a `ParsedArgs` object with the following structure:
 ```python
-Args(
-    # FOUND TWO POSITIONAL ARGUMENTS BEFORE THE FIRST FLAG
-    text = ArgResult(exists=True, values=["Hello", "World"]),
+ParsedArgs(
+    # FOUND 2 VALUES BEFORE THE FIRST FLAG
+    text_before = ParsedArgData(exists=True, is_pos=True, values=["Hello", "World"], flag=None),
     # FOUND ONE OF THE SPECIFIED FLAGS WITH A VALUE
-    arg1 = ArgResult(exists=True, value="value1"),
-    # FOUND ONE OF THE SPECIFIED FLAGS WITHOUT A VALUE
-    arg2 = ArgResult(exists=True, value=None),
-    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS BUT HAS A DEFAULT VALUE
-    arg3 = ArgResult(exists=False, value="default_val"),
+    arg1 = ParsedArgData(exists=True, is_pos=False, values=["42"], flag="--arg1"),
+    # DIDN'T FIND ANY OF THE SPECIFIED FLAGS, USED THE DEFAULT VALUE
+    arg2 = ParsedArgData(exists=False, is_pos=False, values=["default value"], flag=None),
+    # FOUND 1 VALUE AFTER THE LAST FLAG'S VALUE
+    text_after = ParsedArgData(exists=True, is_pos=True, values=["Goodbye"], flag=None),
 )
 ```
-So if we here would want to check the `arg1` arg's value, we can access it like this:
-```python
-ARGS.arg1.value
-```
 
-#### `Args` Object:
+#### `ParsedArgs` Object:
 
-This is the object that stores found command arguments under their aliases with their results.
+This is the container for parsed command-line arguments, allowing attribute-style access.
 
-The `Args` object also has some helpful methods:
+The `ParsedArgs` object also has some helpful methods:
 - `dict()` returns the stored args as a dictionary
 - `get()` get an arg by its alias or a default value if the alias doesn't exist
 - `keys()` returns the aliases of the stored args as `dict_keys([…])`
 - `values()` returns the results of the stored args as `dict_values([…])`
-- `items()` yields tuples of `(alias, ArgResult)`
-- `existing()` yields tuples of `(alias, ArgResult)` for existing args only
-- `missing()` yields tuples of `(alias, ArgResult)` for missing args only
+- `items()` yields tuples of `(alias, ParsedArgData)`
+- `existing()` yields tuples of `(alias, ParsedArgData)` for existing args only
+- `missing()` yields tuples of `(alias, ParsedArgData)` for missing args only
 
-#### `ArgResult` Object:
+#### `ParsedArgData` Object:
 
-This object represents the result of a parsed command-line argument, containing the following attributes:
-1. `exists` is `True` if one of the listed arguments is found and `False` otherwise
-2. Either `value` or `values`:
-   * `value` the flagged argument value or `None` if no value was provided
-   * `values` the list of values for positional `"before"`/`"after"` arguments
-3. `is_positional` whether the argument is a positional `"before"`/`"after"` argument or not
+This object represents the result of a parsed command-line argument, containing the following attributes listed:
+- <code>exists: *bool*</code> whether the argument was found in the command-line arguments or not
+- <code>is_pos: *bool*</code> whether the argument is a positional `"before"`/`"after"` argument or not
+- <code>values: *list*[*str*]</code> the list of values associated with the argument
+- <code>flag: *Optional*[*str*]</code> the specific flag that was found (*e.g.* `-v`*,* `-vv`*,* `-vvv`), or `None` for positional args
 
-The `ArgResult` instance too has the `dict()` method, which returns its attributes as a dictionary.
+The `ParsedArgData` instance too has the `dict()` method, which returns its attributes as a dictionary.
 
 <br>
 
