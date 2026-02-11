@@ -1,14 +1,14 @@
-<h2>★⠀<em>Python Library by <a href="https://github.com/XulbuX"><strong>XulbuX</strong></a></em>⠀★</h2>
+<h2>★⠀<em>Python Library by <a href="https://github.com/xulbux"><strong>XulbuX</strong></a></em>⠀★</h2>
 
 
 <h3>Project Links</h3>
 
 <ul>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX">Homepage</a></li>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/tree/main/src">Source Code</a></li>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/blob/main/CHANGELOG.md">Changelog</a></li>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/issues">Bug Reports</a></li>
-  <li><a href="https://github.com/XulbuX/PythonLibraryXulbuX/blob/main/LICENSE">License</a></li>
+  <li><a href="https://github.com/xulbux/python-lib-xulbux">Homepage</a></li>
+  <li><a href="https://github.com/xulbux/python-lib-xulbux/tree/main/src">Source Code</a></li>
+  <li><a href="https://github.com/xulbux/python-lib-xulbux/blob/main/CHANGELOG.md">Changelog</a></li>
+  <li><a href="https://github.com/xulbux/python-lib-xulbux/issues">Bug Reports</a></li>
+  <li><a href="https://github.com/xulbux/python-lib-xulbux/blob/main/LICENSE">License</a></li>
 </ul>
 
 
@@ -62,7 +62,7 @@
 
 
 <br>
-<a href="https://github.com/XulbuX"><img src="https://github.com/XulbuX/XulbuX/blob/main/assets/img/xulbux_logo.svg?raw=true" alt="The XulbuX Logo"></a>
+<a href="https://github.com/xulbux"><img src="https://github.com/xulbux/XulbuX/blob/main/assets/img/xulbux_logo.svg?raw=true" alt="The XulbuX Logo"></a>
 
 <hr>
 <h3><a href="https://pypi.org/project/XulbuX">View this library on <strong>PyPI</strong></a></h3>

@@ -135,7 +135,7 @@ Will clear the console in addition to completely resetting the ANSI formats.<br>
 ### `log()`
 
 Will print a nicely formatted log message.<br>
-The log message supports special formatting codes. For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+The log message supports special formatting codes. For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>title: *Optional*[*str*] = None</code> the title of the log message
 - <code>prompt: *object* = ""</code> the prompt to print before the log message
@@ -170,7 +170,7 @@ These methods are all presets for the [`Console.log()`](#log) method, with the o
 
 Will print a box with a colored background, containing a formatted log message.<br>
 The `*values` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before the log box is printed
@@ -188,7 +188,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 
 Will print a bordered box that can be split with horizontal rules and contains a formatted log message.<br>
 The `*values` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before
@@ -301,7 +301,7 @@ GffffffffffffffE
 
 This method can be used to ask a yes/no question.<br>
 The `prompt` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>prompt: *object*</code> the input prompt (*question*)
 - <code>start: *str* = ""</code> the string to print before the question-input
@@ -321,7 +321,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 
 This method allows for user input including linebreaks.<br>
 The `prompt` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>prompt: *object*</code> the input prompt
 - <code>start: *str* = ""</code> the string to print before the input
@@ -344,7 +344,7 @@ This method acts like a standard Python `input()` with the advantage, that you c
 - reset the ANSI formatting codes after the user continues
 
 The `prompt` can be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>prompt: *object*</code> the input prompt
 - <code>start: *str* = ""</code> the string to print before the input
@@ -432,7 +432,7 @@ This method can be used to update the `min_width` and/or the `max_width`.<br>
 
 This method can be used to update the `bar_format` and/or the `limited_bar_format`.<br>
 The `bar_format` and `limited_bar_format` can additionally be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>bar_format: *Optional*[*list*[*str*] | *tuple*[*str*, ...]] = None</code> the format strings used to render the progress bar, containing [bar format placeholders](#bar-format-placeholders) (*or* `None` *to not change it*)
 - <code>limited_bar_format: *Optional*[*list*[*str*] | *tuple*[*str*, ...]] = None</code> the new format strings of the progress bar, used when the console width is too small for the normal `bar_format` (*or* `None` *to not change it*)
@@ -555,7 +555,7 @@ There's also an option to use the `Spinner` instance as a context manager, which
 
 This method can be used to update the `spinner_format` and/or the `sep`.<br>
 The `spinner_format` can additionally be formatted with special formatting codes.
-For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/XulbuX/PythonLibraryXulbuX/wiki/format_codes).<br>
+For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
 - <code>spinner_format: *list*[*str*] | *tuple*[*str*, ...]</code> the format strings used to render the spinner, containing [spinner format placeholders](#spinner-format-placeholders)
 - <code>sep: *Optional*[*str*] = None</code> the separator string used to join multiple format strings
