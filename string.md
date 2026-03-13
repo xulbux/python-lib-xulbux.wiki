@@ -38,8 +38,8 @@ If the string is later placed in double-quotes like `"some string"` then `str_qu
 The same thing goes for a string like `'another string'`, in which case `str_quotes` should be `'`.
 
 The quotes will be escaped the following way:
-1. If `str_quotes` is `"` and the given string is `some "string" inside a string`, the quotes will be escaped, so the output is `some \"string\" inside a string`.
-2. If `str_quotes` is `'`, though, and the given string is `some "string" inside a string`, the quotes will not be escaped because their not the same type of quotes.
+1.  If `str_quotes` is `"` and the given string is `some "string" inside a string`, the quotes will be escaped, so the output is `some \"string\" inside a string`.
+2.  If `str_quotes` is `'`, though, and the given string is `some "string" inside a string`, the quotes will not be escaped because their not the same type of quotes.
 
 <br>
 
@@ -56,14 +56,12 @@ This method will simply check if the input is considered an empty string.<br>
 
 ### `single_char_repeats()`
 
-This method checks if the given string consists of only the same character and if yes, returns the number of times that character is present.<br>
+This method checks if the given string consists of only the same character and returns the number of times that character is present.<br>
 **Params:**
 - <code>string: *str*</code> the string to check
 - <code>char: *str*</code> the character to check for
 
-**Returns:**<br>
-if the string consists of only the same `char`, it returns the number of times the character is present<br>
-if the string doesn't consist of only the same character, it returns `False`
+**Returns:** the number of times the character is present if the string consists of only that character, `0` otherwise
 
 <br>
 

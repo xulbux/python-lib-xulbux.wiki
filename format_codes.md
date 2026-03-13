@@ -144,12 +144,12 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 ---------------------------------------------------------------
 #### Additional Formatting Codes when a `default_color` is set
 
-1. **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`
-  (*if no* `default_color` *is set, it resets everything, exactly like* `[_]`)
-2. **`[default]`** will just color the text in `default_color`
-  (*if no* `default_color` *is set, it's treated as an invalid formatting code*)
-3. **`[background:default]` `[BG:default]`** will color the background in `default_color`
-  (*if no* `default_color` *is set, both are treated as invalid formatting codes*)
+1.  **`[*]`** resets everything, just like `[_]`, but the text color will remain in `default_color`
+    (*if no* `default_color` *is set, it resets everything, exactly like* `[_]`)
+2.  **`[default]`** will just color the text in `default_color`
+    (*if no* `default_color` *is set, it's treated as an invalid formatting code*)
+3.  **`[background:default]` `[BG:default]`** will color the background in `default_color`
+    (*if no* `default_color` *is set, both are treated as invalid formatting codes*)
 
 
 Unlike the standard console colors (*under [all possible formatting keys](#all-possible-formatting-keys)*), the default color can be changed by using the following modifiers:

@@ -187,8 +187,8 @@ Generates a regex pattern that matches function calls and returns two groups: th
 #### Usage:
 
 The `func_call()` pattern returns two groups:
-1. The function name
-2. The function's arguments (*content inside the parentheses*)
+1.  The function name
+2.  The function's arguments (*content inside the parentheses*)
 
 *Example:*
 

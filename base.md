@@ -193,13 +193,21 @@ String made to be formatted with the `.format()` method.
 
 Union of all supported list types for a list of paths.
 
-### `DataStructure`
+### `DataObj`
 
 Union of supported data structures used in the `data` module.
+
+### `DataObjTT`
+
+Tuple of supported data structures used in the `data` module.
 
 ### `IndexIterable`
 
 Union of all iterable types that support indexing operations.
+
+### `IndexIterableTT`
+
+Tuple of all iterable types that support indexing operations.
 
 <br>
 

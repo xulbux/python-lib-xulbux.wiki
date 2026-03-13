@@ -34,18 +34,18 @@ This method is used to search for the specified args in the command-line argumen
 #### Arg Parse Configs:
 
 The `arg_parse_configs` dictionary can have the following structures for each item:
-1. Simple set of flags (*when no default value is needed*):
+1.  Simple set of flags (*when no default value is needed*):
 ```python
 "alias_name": {"-f", "--flag"}
 ```
-2. Dictionary with the`"flags"` set, plus a specified `"default"` value:
+2.  Dictionary with the`"flags"` set, plus a specified `"default"` value:
 ```python
 "alias_name": {
     "flags": {"-f", "--flag"},
     "default": "some_value",
 }
 ```
-3. Positional value collection using the literals `"before"` or `"after"`:
+3.  Positional value collection using the literals `"before"` or `"after"`:
 ```python
 # COLLECT ALL NON-FLAGGED VALUES THAT APPEAR BEFORE THE FIRST FLAG
 "alias_name": "before"
@@ -271,15 +271,15 @@ The `border_type` can be one of the following predefined border character sets:<
 
 You can also define your own border characters set by passing a tuple of 8 strings to the `_border_chars` parameter.
 The characters in the tuple correspond to the following border positions:
-1. top-left corner
-2. top border
-3. top-right corner
-4. right border
-5. bottom-right corner
-6. bottom border
-7. bottom-left corner
-8. left border
-9. left horizontal rule connector
+1.  top-left corner
+2.  top border
+3.  top-right corner
+4.  right border
+5.  bottom-right corner
+6.  bottom border
+7.  bottom-left corner
+8.  left border
+9.  left horizontal rule connector
 10. horizontal rule
 11. right horizontal rule connector
 
@@ -525,54 +525,54 @@ with ProgressBar().progress_context(500, "Loading...") as update_progress:
 <br>
 <br>
 
-# `Spinner`
+# `Throbber`
 
-This class can be used to easily display a nice spinner in the console for indeterminate processes.<br>
+This class can be used to easily display a nice throbber in the console for indeterminate processes.<br>
 **Params:**
 - <code>label: *Optional*[*str*] = None</code> an optional label which is inserted at the `{label}` or `{l}` placeholder
-- <code>spinner_format: *list*[*str*] | *tuple*[*str*, ...] = …</code> the format strings used to render the spinner, containing [spinner format placeholders](#spinner-format-placeholders)
+- <code>throbber_format: *list*[*str*] | *tuple*[*str*, ...] = …</code> the format strings used to render the throbber, containing [throbber format placeholders](#throbber-format-placeholders)
 - <code>sep: *str* = " "</code> the separator string used to join multiple format strings
 - <code>frames: *tuple*[*str*, ...] = …</code> a tuple of strings representing the animation frames
 - <code>interval: *float* = 0.2</code> the time in seconds between each animation frame
 
 ```python
-Spinner(
+Throbber(
     label: Optional[str] = None,
-    spinner_format: list[str] | tuple[str, ...] = ["{l}", "[b]({a}) "],
+    throbber_format: list[str] | tuple[str, ...] = ["{l}", "[b]({a}) "],
     sep: str = " ",
     frames: tuple[str, ...] = ("·  ", "·· ", "···", " ··", "  ·", "  ·", " ··", "···", "·· ", "·  "),
     interval: float = 0.2
 )
 ```
 
-The methods of the `Spinner` instance can be used to show, update and hide a spinner in the console.
+The methods of the `Throbber` instance can be used to show, update and hide a throbber in the console.
 
-There's also an option to use the `Spinner` instance as a context manager, which has a few advantages, such as auto hiding the spinner when exiting the context.
+There's also an option to use the `Throbber` instance as a context manager, which has a few advantages, such as auto hiding the throbber when exiting the context.
 
 <br>
 
 ### `.set_format()`
 
-This method can be used to update the `spinner_format` and/or the `sep`.<br>
-The `spinner_format` can additionally be formatted with special formatting codes.
+This method can be used to update the `throbber_format` and/or the `sep`.<br>
+The `throbber_format` can additionally be formatted with special formatting codes.
 For more detailed information about formatting codes, see the [`format_codes` documentation](https://github.com/xulbux/python-lib-xulbux/wiki/format_codes).<br>
 **Params:**
-- <code>spinner_format: *list*[*str*] | *tuple*[*str*, ...]</code> the format strings used to render the spinner, containing [spinner format placeholders](#spinner-format-placeholders)
+- <code>throbber_format: *list*[*str*] | *tuple*[*str*, ...]</code> the format strings used to render the throbber, containing [throbber format placeholders](#throbber-format-placeholders)
 - <code>sep: *Optional*[*str*] = None</code> the separator string used to join multiple format strings
 
 **Returns:** *no return value*
 
-#### Spinner Format Placeholders:
+#### Throbber Format Placeholders:
 
-The `spinner_format` strings can contain the following placeholders:
+The `throbber_format` strings can contain the following placeholders:
 - `{label}` `{l}` the optional label
-- `{animation}` `{a}` the spinner animation frame (*must be present*)
+- `{animation}` `{a}` the throbber animation frame (*must be present*)
 
 <br>
 
 ### `.set_frames()`
 
-This method can be used to update the `frames` used for the spinner animation.<br>
+This method can be used to update the `frames` used for the throbber animation.<br>
 **Param:** <code>frames: *tuple*[*str*, ...]</code> a tuple of strings representing the animation frames
 **Returns:** *no return value*
 
@@ -588,15 +588,15 @@ This method can be used to update the `interval` between each animation frame.<b
 
 ### `start()`
 
-This method can be used to start the spinner animation and intercept stdout.<br>
-**Param:** <code>label: *Optional*[*str*] = None</code> the label to display alongside the spinner
+This method can be used to start the throbber animation and intercept stdout.<br>
+**Param:** <code>label: *Optional*[*str*] = None</code> the label to display alongside the throbber
 **Returns:** *no return value*
 
 <br>
 
 ### `stop()`
 
-This method can be used to stop and hide the spinner and restore normal console output.<br>
+This method can be used to stop and hide the throbber and restore normal console output.<br>
 **Params:** *no parameters*<br>
 **Returns:** *no return value*
 
@@ -604,7 +604,7 @@ This method can be used to stop and hide the spinner and restore normal console 
 
 ### `update_label()`
 
-This method can be used to update the spinner's label text.<br>
+This method can be used to update the throbber's label text.<br>
 **Param:** <code>label: *Optional*[*str*]</code> the new label text
 **Returns:** *no return value*
 
@@ -612,19 +612,19 @@ This method can be used to update the spinner's label text.<br>
 
 ### `context()`
 
-This method can be used to use the `Spinner` instance as a context manager.<br>
-**Param:** <code>label: *Optional*[*str*] = None</code> the label to display alongside the spinner
+This method can be used to use the `Throbber` instance as a context manager.<br>
+**Param:** <code>label: *Optional*[*str*] = None</code> the label to display alongside the throbber
 **Returns:** a context manager which yields a method to update the label
 
 #### Usage as Context Manager:
 
-The `Spinner` instance can be used as a context manager which yields a method to update the label, within the context.<br>
-It will also automatically hide the spinner when exiting the context, even if an error occurs within the context.
+The `Throbber` instance can be used as a context manager which yields a method to update the label, within the context.<br>
+It will also automatically hide the throbber when exiting the context, even if an error occurs within the context.
 
 *Example:*
 
 ```python
-with Spinner().context("Starting...") as update_label:
+with Throbber().context("Starting...") as update_label:
     time.sleep(2)
     update_label("Processing...")
     time.sleep(3)

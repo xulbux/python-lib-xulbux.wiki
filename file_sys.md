@@ -32,11 +32,11 @@ This method tries to resolve and extend a relative path to an absolute path.<br>
 #### Search in:
 
 When the method tries to locate and extend a relative path, it first searches through the following directories:
-1. the drive root or the root directory
-2. the current working directory
-3. the script directory, where the script is running from
-4. the user's home directory
-5. the system temporary directory
+1.  the drive root or the root directory
+2.  the current working directory
+3.  the script directory, where the script is running from
+4.  the user's home directory
+5.  the system temporary directory
 
 If the `rel_path` wasn't found in any of those directories, the method will search in the `search_in` directory/s, which is a single or multiple absolute directory path/s.
 
