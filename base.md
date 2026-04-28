@@ -95,8 +95,13 @@ ANSI escape sequence with three placeholders for setting the RGB background colo
 
 ### `COLOR_MAP`
 
-Tuple containing the standard terminal color names:<br>
-<code>*tuple*[*str*, ...]</code>
+Set containing all standard terminal color names:<br>
+<code>*set*[*str*]</code>
+
+### `COLOR_VARIANTS_MAP`
+
+Set containing all color variants that can be used in formatting:<br>
+<code>*set*[*str*]</code>
 
 ### `CODES_MAP`
 

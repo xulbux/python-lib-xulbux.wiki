@@ -89,9 +89,9 @@ ParsedArgs(
 
 This is the container for parsed command-line arguments, allowing attribute-style access.
 
-The `ParsedArgs` object also has some helpful methods:
-- `dict()` returns the stored args as a dictionary
+**Methods:**
 - `get()` get an arg by its alias or a default value if the alias doesn't exist
+- `dict()` returns all stored args as a dictionary
 - `keys()` returns the aliases of the stored args as `dict_keys([…])`
 - `values()` returns the results of the stored args as `dict_values([…])`
 - `items()` yields tuples of `(alias, ParsedArgData)`
@@ -100,13 +100,17 @@ The `ParsedArgs` object also has some helpful methods:
 
 #### `ParsedArgData` Object:
 
-This object represents the result of a parsed command-line argument, containing the following attributes listed:
+This object represents the result of a parsed command-line argument.
+
+**Properties:**
 - <code>exists: *bool*</code> whether the argument was found in the command-line arguments or not
 - <code>is_pos: *bool*</code> whether the argument is a positional `"before"`/`"after"` argument or not
 - <code>values: *list*[*str*]</code> the list of values associated with the argument
 - <code>flag: *Optional*[*str*]</code> the specific flag that was found (*e.g.* `-v`*,* `-vv`*,* `-vvv`), or `None` for positional args
 
-The `ParsedArgData` instance too has the `dict()` method, which returns its attributes as a dictionary.
+**Methods:**
+- `get()` shortcut to directly access a value at a specified index and return a default value if the index is out of range
+- `dict()` returns all attributes as a dictionary
 
 <br>
 
@@ -142,7 +146,7 @@ The log message supports special formatting codes. For more detailed information
 - <code>format_linebreaks: *bool* = True</code> whether to format (*indent after*) the line breaks or not
 - <code>start: *str* = ""</code> the string to print before the log message
 - <code>end: *str* = "\n"</code> the string to print after the log message (*default* `\n`)
-- <code>title_bg_color: *Optional*[*Hexa* | *Rgba*] = None</code> the background color of the title
+- <code>title_bg_color: *Optional*[*str* | *Hexa* | *Rgba*] = None</code> the background color of the title (*console color, RGBA, or HEXA*)
 - <code>default_color: *Optional*[*Hexa* | *Rgba*] = None</code> the default color of the log message
 - <code>tab_size: *int* = 8</code> the number of spaces used for the tab, after the `title` and for formatting line breaks
 - <code>title_px: *int* = 1</code> the number of spaces put on the left and right side of the `title`, inside the title background (*horizontal padding*)
@@ -175,7 +179,7 @@ For more detailed information about formatting codes, see the [`format_codes` do
 - <code>*values: *object*</code> the box content (*each value is on a new line*)
 - <code>start: *str* = ""</code> the string to print before the log box is printed
 - <code>end: *str* = "\n"</code> the string to print after the log box is printed
-- <code>box_bg_color: *str* | *Rgba* | *Hexa* = "br:green"</code> the background color of the box
+- <code>box_bg_color: *Optional*[*str* | *Rgba* | *Hexa*] = None</code> the background color of the box (*console color, RGBA, or HEXA*)
 - <code>default_color: *Optional*[*Rgba* | *Hexa*] = "#000"</code> the default color of the `*values`
 - <code>w_padding: *int* = 2</code> the horizontal padding (*in chars*) to the box content
 - <code>w_full: *bool* = False</code> whether to make the box be the full console width or not
