@@ -140,6 +140,12 @@ And here's what it looks like: [b|#000|bg:br:green]Sample text.
 - **Total Reset:**<br>
   This will reset all previously applied formatting codes.
   - `[_]`
+- **Hyperlinks:**<br>
+  Create a clickable hyperlink using the `link:` prefix followed by any URL.<br>
+  Auto-reset braces are required to define the visible, clickable text.<br>
+  *Examples:*
+  - `[link:file:///C:/path/to/file.txt](open file)`
+  - `[link:https://example.com|br:blue](click here)`
 
 ---------------------------------------------------------------
 #### Additional Formatting Codes when a `default_color` is set
