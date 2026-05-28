@@ -8,7 +8,7 @@
 ranging from console logging and working with colors to file management and system operations.
 The library is designed to simplify common programming tasks and improve code readability through its collection of tools.
 
-For the libraries latest changes and updates, see the [**change log**](https://github.com/xulbux/python-lib-xulbux/blob/main/CHANGELOG.md).
+For the library's latest changes and updates, see the [**change log**](https://github.com/xulbux/python-lib-xulbux/blob/main/CHANGELOG.md).
 
 ### The best modules, you have to check out:
 
@@ -21,11 +21,13 @@ For the libraries latest changes and updates, see the [**change log**](https://g
 Run the following commands in a console with administrator privileges, so the actions take effect for all users.
 
 Install the library and all its dependencies with the command:
+
 ```console
 pip install xulbux
 ```
 
 Upgrade the library and all its dependencies to their latest available version with the command:
+
 ```console
 pip install --upgrade xulbux
 ```
@@ -44,11 +46,13 @@ When the library is installed, the following commands are available in the conso
 ## Usage
 
 Import the full library under the alias `xx`, so its modules and main classes are accessible with `xx.module.Class`, `xx.MainClass.method()`:
+
 ```python
 import xulbux as xx
 ```
 
 So you don't have to import the full library under an alias, you can also import only certain parts of the library's contents:
+
 ```python
 # LIBRARY SUB MODULES
 from xulbux.base.consts import COLOR, CHARS, ANSI
@@ -158,6 +162,7 @@ from xulbux.color import rgba, hsla, hexa
 ## Example Usage
 
 This is what it could look like using this library for a simple but ultra good-looking color converter:
+
 ```python
 from xulbux.base.consts import COLOR, CHARS
 from xulbux.color import hexa
