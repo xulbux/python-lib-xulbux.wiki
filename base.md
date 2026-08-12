@@ -128,7 +128,7 @@ or acts as a no-op decorator when `mypy_extensions` is not installed.<br>
 This allows the use of `mypyc` compilation hints for compiling without making
 `mypy_extensions` a required dependency.<br>
 **Params:**
-- <code>\*\*kwargs: *Any*</code> keyword arguments to pass to `mypy_extensions.mypyc_attr` if available
+-   <code>\*\*kwargs: *Any*</code> keyword arguments to pass to `mypy_extensions.mypyc_attr` if available
 
 
 <br>

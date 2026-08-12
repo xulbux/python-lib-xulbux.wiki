@@ -16,8 +16,8 @@ This method will try to convert a string to a fitting Python type or structure (
 
 This method will replace all special space characters with normal spaces.<br>
 **Params:**
-- <code>string: *str*</code> the string to normalize
-- <code>tab_spaces: *int* = 4</code> the amount of spaces to replace tab characters with (*default* `4`)
+-   <code>string: *str*</code> the string to normalize
+-   <code>tab_spaces: *int* = 4</code> the amount of spaces to replace tab characters with (*default* `4`)
 
 **Returns:** the string with all spaces normalized
 
@@ -27,8 +27,8 @@ This method will replace all special space characters with normal spaces.<br>
 
 This method will escape all of Python's special characters (*e.g.* `\n`*,* `\t`*, …*) and quotes inside a string.<br>
 **Params:**
-- <code>string: *str*</code> the string to escape
-- <code>str_quotes: *str* = '"'</code> the quotes, the string will later be inside of
+-   <code>string: *str*</code> the string to escape
+-   <code>str_quotes: *str* = '"'</code> the quotes, the string will later be inside of
 
 **Returns:** The string with special characters and quotes escaped
 
@@ -47,8 +47,8 @@ The quotes will be escaped the following way:
 
 This method will simply check if the input is considered an empty string.<br>
 **Params:**
-- <code>string: *Optional*[*str*]</code> the string to check (*or* `None`*, which is considered empty*)
-- <code>spaces_are_empty: *bool* = False</code> if true, strings consisting only of spaces are also considered empty
+-   <code>string: *Optional*[*str*]</code> the string to check (*or* `None`*, which is considered empty*)
+-   <code>spaces_are_empty: *bool* = False</code> if true, strings consisting only of spaces are also considered empty
 
 **Returns:** `True` if the string is empty, `False` otherwise
 
@@ -58,8 +58,8 @@ This method will simply check if the input is considered an empty string.<br>
 
 This method checks if the given string consists of only the same character and returns the number of times that character is present.<br>
 **Params:**
-- <code>string: *str*</code> the string to check
-- <code>char: *str*</code> the character to check for
+-   <code>string: *str*</code> the string to check
+-   <code>char: *str*</code> the character to check for
 
 **Returns:** the number of times the character is present if the string consists of only that character, `0` otherwise
 
@@ -69,9 +69,9 @@ This method checks if the given string consists of only the same character and r
 
 This method will decompose a cased string into its individual parts.<br>
 **Params:**
-- <code>case_string: *str*</code> the string to decompose
-- <code>seps: *str* = "-_"</code> the characters that separate the parts
-- <code>lower_all: *bool* = True</code> whether to lowercase all the parts
+-   <code>case_string: *str*</code> the string to decompose
+-   <code>seps: *str* = "-_"</code> the characters that separate the parts
+-   <code>lower_all: *bool* = True</code> whether to lowercase all the parts
 
 **Returns:** a list with the decomposed string parts
 
@@ -81,8 +81,8 @@ This method will decompose a cased string into its individual parts.<br>
 
 This method will convert a string of any type of casing to UpperCamelCase or lowerCamelCase.<br>
 **Params:**
-- <code>string: *str*</code> the string to convert
-- <code>upper: *bool* = True</code> whether to convert to UpperCamelCase
+-   <code>string: *str*</code> the string to convert
+-   <code>upper: *bool* = True</code> whether to convert to UpperCamelCase
 
 **Returns:** the string with the new casing
 
@@ -92,9 +92,9 @@ This method will convert a string of any type of casing to UpperCamelCase or low
 
 This method will convert a string of any type of casing to a delimited string.<br>
 **Params:**
-- <code>string: *str*</code> the string to convert
-- <code>delimiter: *str* = "_"</code> the delimiter to use
-- <code>screaming: *bool* = False</code> whether to use screaming case (*all parts in uppercase*)
+-   <code>string: *str*</code> the string to convert
+-   <code>delimiter: *str* = "_"</code> the delimiter to use
+-   <code>screaming: *bool* = False</code> whether to use screaming case (*all parts in uppercase*)
 
 **Returns:** the string with the new delimited casing
 
@@ -104,8 +104,8 @@ This method will convert a string of any type of casing to a delimited string.<b
 
 This method will split the given string by newlines and optionally remove empty lines.<br>
 **Params:**
-- <code>string: *str*</code> the string to split
-- <code>remove_empty_lines: *bool* = False</code> whether to remove empty lines
+-   <code>string: *str*</code> the string to split
+-   <code>remove_empty_lines: *bool* = False</code> whether to remove empty lines
 
 **Returns:** a list with the split lines
 
@@ -115,8 +115,8 @@ This method will split the given string by newlines and optionally remove empty 
 
 This method will remove consecutive empty lines from the given string, up to `max_consecutive` empty lines.<br>
 **Params:**
-- <code>string: *str*</code> the string to remove consecutive empty lines from
-- <code>max_consecutive: *int* = 0</code> the maximum amount of consecutive empty lines to keep
+-   <code>string: *str*</code> the string to remove consecutive empty lines from
+-   <code>max_consecutive: *int* = 0</code> the maximum amount of consecutive empty lines to keep
 
 **Returns:** the string with consecutive empty lines removed
 
@@ -126,7 +126,7 @@ This method will remove consecutive empty lines from the given string, up to `ma
 
 This method will split the given string every `count` characters.<br>
 **Params:**
-- <code>string: *str*</code> the string to split
-- <code>count: *int*</code> the number of characters by which the string is split
+-   <code>string: *str*</code> the string to split
+-   <code>count: *int*</code> the number of characters by which the string is split
 
 **Returns:** a list with the split string parts

@@ -22,13 +22,13 @@ Run the following commands in a console with administrator privileges, so the ac
 
 Install the library and all its dependencies with the command:
 
-```console
+```bash
 pip install xulbux
 ```
 
 Upgrade the library and all its dependencies to their latest available version with the command:
 
-```console
+```bash
 pip install --upgrade xulbux
 ```
 

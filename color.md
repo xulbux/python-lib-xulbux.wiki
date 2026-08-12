@@ -2,10 +2,10 @@
 
 This class is an RGB/RGBA color object that includes a bunch of methods to manipulate the color.<br>
 **Params:**
-- <code>r: *int*</code> the red channel value in range [0, 255] inclusive<br>
-- <code>g: *int*</code> the green channel value in range [0, 255] inclusive<br>
-- <code>b: *int*</code> the blue channel value in range [0, 255] inclusive<br>
-- <code>a: *Optional*[*float*] = None</code> the alpha channel value in range [0.0, 1.0] inclusive (*or* `None` *for no alpha channel*)
+-   <code>r: *int*</code> the red channel value in range [0, 255] inclusive<br>
+-   <code>g: *int*</code> the green channel value in range [0, 255] inclusive<br>
+-   <code>b: *int*</code> the blue channel value in range [0, 255] inclusive<br>
+-   <code>a: *Optional*[*float*] = None</code> the alpha channel value in range [0.0, 1.0] inclusive (*or* `None` *for no alpha channel*)
 
 ```python
 rgba(
@@ -33,6 +33,7 @@ If the `rgba()` color object is treated like a string, it will be the color in t
 This method will get the color components as a dictionary with keys `'r'`, `'g'`, `'b'` and optionally `'a'`.<br>
 **Params:** *no parameters*<br>
 **Returns:** the color as a dictionary:
+
 ```python
 {
     'r': red,
@@ -136,9 +137,9 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *Rgba*</code> the color to blend with
-- <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
-- <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
+-   <code>other: *Rgba*</code> the color to blend with
+-   <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
+-   <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `rgba()` color
 
@@ -203,10 +204,10 @@ This method will get the complementary color of the current color (*180 degrees 
 
 This class is a HSL/HSLA color object that includes a bunch of methods to manipulate the color.<br>
 **Params:**
-- <code>h: *int*</code> the hue channel value in range [0, 360] inclusive<br>
-- <code>s: *float*</code> the saturation channel value in range [0, 100] inclusive<br>
-- <code>l: *float*</code> the lightness channel value in range [0, 100] inclusive<br>
-- <code>a: *Optional*[*float*] = None</code> the alpha channel value in range [0.0, 1.0] inclusive (*or* `None` *for no alpha channel*)
+-   <code>h: *int*</code> the hue channel value in range [0, 360] inclusive<br>
+-   <code>s: *float*</code> the saturation channel value in range [0, 100] inclusive<br>
+-   <code>l: *float*</code> the lightness channel value in range [0, 100] inclusive<br>
+-   <code>a: *Optional*[*float*] = None</code> the alpha channel value in range [0.0, 1.0] inclusive (*or* `None` *for no alpha channel*)
 
 ```python
 hsla(
@@ -234,6 +235,7 @@ If the `hsla()` color object is treated like a string, it will be the color in t
 This method will get the color components as a dictionary with keys `'h'`, `'s'`, `'l'` and optionally `'a'`.<br>
 **Params:** *no parameters*<br>
 **Returns:** the color as a dictionary:
+
 ```python
 {
     'h': hue,
@@ -337,9 +339,9 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *Rgba*</code> the color to blend with
-- <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
-- <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
+-   <code>other: *Rgba*</code> the color to blend with
+-   <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
+-   <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `hsla()` color
 
@@ -423,10 +425,10 @@ If the `hexa()` color object is treated like a string, it will be the color in t
 
 #### All Supported Formats:
 
-- `RGB` short format without alpha (*only for strings*)
-- `RGBA` short format with alpha (*only for strings*)
-- `RRGGBB` long format without alpha (*for strings and HEX integers*)
-- `RRGGBBAA` long format with alpha (*for strings and HEX integers*)
+-   `RGB` short format without alpha (*only for strings*)
+-   `RGBA` short format with alpha (*only for strings*)
+-   `RRGGBB` long format without alpha (*for strings and HEX integers*)
+-   `RRGGBBAA` long format with alpha (*for strings and HEX integers*)
 
 A HEXA color string can have the prefixes `#` or `0x` or no prefix at all.<br>
 
@@ -436,6 +438,7 @@ A HEXA color string can have the prefixes `#` or `0x` or no prefix at all.<br>
 
 This method will get the color components (*hexadecimal as strings*) as a dictionary with keys `'r'`, `'g'`, `'b'` and optionally `'a'`.<br>
 **Returns:** the color as a dictionary:
+
 ```python
 {
     'r': red_hexa,
@@ -539,9 +542,9 @@ This method will convert the current color to grayscale (*using the luminance fo
 
 This method will blend (*additive*) the current color with another color.<br>
 **Params:**
-- <code>other: *Rgba*</code> the color to blend with
-- <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
-- <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
+-   <code>other: *Rgba*</code> the color to blend with
+-   <code>ratio: *float* = 0.5</code> the weight of each color when blending (`0.0`-`1.0`)
+-   <code>additive_alpha: *bool* = False</code> whether to blend the alpha channels additively as well or not
 
 **Returns:** the blended `hexa()` color
 
@@ -612,8 +615,8 @@ This class includes methods to work with colors in different formats.
 
 This method will confirm if the given color is a valid RGBA color.<br>
 **Params:**
-- <code>color: *AnyRgba*</code> the color to check
-- <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
+-   <code>color: *AnyRgba*</code> the color to check
+-   <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 
 **Returns:** `True` if the color is valid, `False` otherwise
 
@@ -623,8 +626,8 @@ This method will confirm if the given color is a valid RGBA color.<br>
 
 This method will confirm if the given color is a valid HSLA color.<br>
 **Params:**
-- <code>color: *AnyHsla*</code> the color to check
-- <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
+-   <code>color: *AnyHsla*</code> the color to check
+-   <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 
 **Returns:** `True` if the color is valid, `False` otherwise
 
@@ -634,9 +637,9 @@ This method will confirm if the given color is a valid HSLA color.<br>
 
 This method will confirm if the given color is a valid HEXA color.<br>
 **Params:**
-- <code>color: *AnyHexa*</code> the color to check
-- <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
-- <code>get_prefix: *bool* = False</code> whether to additionally return the HEX prefix if the color is valid
+-   <code>color: *AnyHexa*</code> the color to check
+-   <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
+-   <code>get_prefix: *bool* = False</code> whether to additionally return the HEX prefix if the color is valid
 
 **Returns:**<br>
 if `get_prefix` is false: `True` if the color is valid, `False` otherwise<br>
@@ -648,8 +651,8 @@ if `get_prefix` is true: `(True, <prefix>)` if the color is valid, `(False, No
 
 This method will confirm if the color is a valid RGBA, HSLA or HEXA color.<br>
 **Params:**
-- <code>color: *AnyRgba* | *AnyHsla* | *AnyHexa*</code> the color to check
-- <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
+-   <code>color: *AnyRgba* | *AnyHsla* | *AnyHexa*</code> the color to check
+-   <code>allow_alpha: *bool* = True</code> whether to allow alpha channel or not
 
 **Returns:** `True` if the color is valid, `False` otherwise
 
@@ -691,8 +694,8 @@ This method will convert the given color to a `hexa()` color object.<br>
 
 This method will try to find RGBA colors in the given string and convert them into a `rgba()` color object.<br>
 **Params:**
-- <code>string: *str*</code> the string to search in
-- <code>only_first: *bool* = False</code> whether to return all found colors as a list or just one
+-   <code>string: *str*</code> the string to search in
+-   <code>only_first: *bool* = False</code> whether to return all found colors as a list or just one
 
 **Returns:**<br>
 If `only_first` is true: the first found color as a `rgba()` color object<br>
@@ -704,8 +707,8 @@ If `only_first` is false: all found colors as a list of `rgba()` color objects
 
 This method will try to find HSLA colors in the given string and convert them into a `hsla()` color object.<br>
 **Params:**
-- <code>string: *str*</code> the string to search in
-- <code>only_first: *bool* = False</code> whether to return all found colors as a list or just one
+-   <code>string: *str*</code> the string to search in
+-   <code>only_first: *bool* = False</code> whether to return all found colors as a list or just one
 
 **Returns:**<br>
 If `only_first` is true: the first found color as a `hsla()` color object<br>
@@ -717,11 +720,11 @@ If `only_first` is false: all found colors as a list of `hsla()` color objects
 
 This method will convert the given RGBA color to a HEX integer.<br>
 **Params:**
-- <code>r: *int*</code> the red channel
-- <code>g: *int*</code> the green channel
-- <code>b: *int*</code> the blue channel
-- <code>a: *Optional*[*float*] = None</code> an optional alpha channel
-- <code>preserve_original: *bool* = False</code> whether to preserve the exact original color ([*not recommended setting this to true*](#preserve-original-rgba-to-hex-int))
+-   <code>r: *int*</code> the red channel
+-   <code>g: *int*</code> the green channel
+-   <code>b: *int*</code> the blue channel
+-   <code>a: *Optional*[*float*] = None</code> an optional alpha channel
+-   <code>preserve_original: *bool* = False</code> whether to preserve the exact original color ([*not recommended setting this to true*](#preserve-original-rgba-to-hex-int))
 
 **Returns:** the converted color as a HEX integer
 
@@ -744,8 +747,8 @@ If you don't want this behavior, set the `preserve_original` param to `True`.
 
 This method will convert the given HEX integer to RGBA color channels.
 **Params:**
-- <code>hex_int: *int*</code> the red channel
-- <code>preserve_original: *bool* = False</code> whether to preserve the exact original color ([*not recommended setting this to true*](#preserve-original-hex-int-to-rgba))
+-   <code>hex_int: *int*</code> the red channel
+-   <code>preserve_original: *bool* = False</code> whether to preserve the exact original color ([*not recommended setting this to true*](#preserve-original-hex-int-to-rgba))
 
 **Returns:** the converted RGBA color channels
 
@@ -761,11 +764,11 @@ To handle this when converting back to an RGBA color, if `preserve_original` is 
 
 This method will calculate the luminance of the given `R`, `G` and `B` values.<br>
 **Params:**
-- <code>r: *int*</code> the red channel
-- <code>g: *int*</code> the green channel
-- <code>b: *int*</code> the blue channel
-- <code>output_type: *Optional*[*type*] = None</code> the type/range of the returned luminance value
-- <code>method: *Literal*["wcag2", "wcag3", "simple", "bt601"] = "wcag2"</code> the luminance calculation method to use
+-   <code>r: *int*</code> the red channel
+-   <code>g: *int*</code> the green channel
+-   <code>b: *int*</code> the blue channel
+-   <code>output_type: *Optional*[*type*] = None</code> the type/range of the returned luminance value
+-   <code>method: *Literal*["wcag2", "wcag3", "simple", "bt601"] = "wcag2"</code> the luminance calculation method to use
 
 **Returns:**<br>
 the luminance value of the given `RGB` values as:<br>
@@ -774,11 +777,12 @@ the luminance value of the given `RGB` values as:<br>
  integer in `[0, 255]` if `output_type` is `None`
 
 #### Method:
+
 The `method` param can be set to any of the following luminance calculation methods:
-- `"wcag2"` WCAG 2.0 standard (*default and most accurate for perception*)
-- `"wcag3"` Draft WCAG 3.0 standard with improved coefficients
-- `"simple"` Simple arithmetic mean (*less accurate*)
-- `"bt601"` ITU-R BT.601 standard (*older TV standard*)
+-   `"wcag2"` WCAG 2.0 standard (*default and most accurate for perception*)
+-   `"wcag3"` Draft WCAG 3.0 standard with improved coefficients
+-   `"simple"` Simple arithmetic mean (*less accurate*)
+-   `"bt601"` ITU-R BT.601 standard (*older TV standard*)
 
 <br>
 
@@ -798,8 +802,8 @@ the color black or white in the format of the given background color:<br>
 
 This method will adjust the lightness of the given color.<br>
 **Params:**
-- <code>color: *Rgba* | *Hexa*</code> the color to adjust
-- <code>lightness_change: *float*</code> the amount to adjust the lightness by, between `-1.0` (*darken by 100%*) and `1.0` (*lighten by 100%*)
+-   <code>color: *Rgba* | *Hexa*</code> the color to adjust
+-   <code>lightness_change: *float*</code> the amount to adjust the lightness by, between `-1.0` (*darken by 100%*) and `1.0` (*lighten by 100%*)
 
 **Returns:**<br>
 the adjusted color as a `rgba()` color object, if the given color is an RGBA color<br>
@@ -811,8 +815,8 @@ the adjusted color as a `hexa()` color object, if the given color is a HEXA colo
 
 This method will adjust the saturation of the given color.<br>
 **Params:**
-- <code>color: *Rgba* | *Hexa*</code> the color to adjust
-- <code>saturation_change: *float*</code> the amount to adjust the saturation by, between `-1.0` (*desaturate by 100%*) and `1.0` (*saturate by 100%)
+-   <code>color: *Rgba* | *Hexa*</code> the color to adjust
+-   <code>saturation_change: *float*</code> the amount to adjust the saturation by, between `-1.0` (*desaturate by 100%*) and `1.0` (*saturate by 100%)
 
 **Returns:**<br>
 the adjusted color as a `rgba()` color object, if the given color is an RGBA color<br>

@@ -16,9 +16,9 @@ This method will return the PATH variable as a string or a list with the separat
 
 This method will check if a path is present in the PATH variable.<br>
 **Params:**
-- <code>path: *Optional*[*str*] = None</code> the path to check
-- <code>cwd: *bool* = False</code> whether to check if CWD path is present
-- <code>base_dir: *bool* = False</code> whether to check if the base directory path is present
+-   <code>path: *Optional*[*str*] = None</code> the path to check
+-   <code>cwd: *bool* = False</code> whether to check if CWD path is present
+-   <code>base_dir: *bool* = False</code> whether to check if the base directory path is present
 
 **Returns:** `True` if the path is present in the PATH variable, `False` otherwise
 
@@ -28,9 +28,9 @@ This method will check if a path is present in the PATH variable.<br>
 
 This method will add a path to the PATH variable (*if it's not already present*).<br>
 **Params:**
-- <code>path: *Optional*[*str*] = None</code> the path to add
-- <code>cwd: *bool* = False</code> whether to add the current working directory path
-- <code>base_dir: *bool* = False</code> whether to add the base directory path
+-   <code>path: *Optional*[*str*] = None</code> the path to add
+-   <code>cwd: *bool* = False</code> whether to add the current working directory path
+-   <code>base_dir: *bool* = False</code> whether to add the base directory path
 
 **Returns:** *no return value*
 
@@ -40,8 +40,8 @@ This method will add a path to the PATH variable (*if it's not already present*)
 
 This method will remove a path from the PATH variable (*if it's present*).<br>
 **Params:**
-- <code>path: *Optional*[*str*] = None</code> the path to remove
-- <code>cwd: *bool* = False</code> whether to remove the current working directory path
-- <code>base_dir: *bool* = False</code> whether to remove the base directory path
+-   <code>path: *Optional*[*str*] = None</code> the path to remove
+-   <code>cwd: *bool* = False</code> whether to remove the current working directory path
+-   <code>base_dir: *bool* = False</code> whether to remove the base directory path
 
 **Returns:** *no return value*

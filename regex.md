@@ -23,10 +23,11 @@ pattern = Regex.quotes()
 text = "Some text with 'single quotes' and \"double quotes\"."
 matches = regex.match(pattern, text):
 ```
+
 For this example you would be able to refer to the matched groups as follows:
-- `matches.group(0)` is `'single quotes'`
-- `matches.group('quote')` is `'`
-- `matches.group('string')` is `single quotes`
+-   `matches.group(0)` is `'single quotes'`
+-   `matches.group('quote')` is `'`
+-   `matches.group('string')` is `single quotes`
 
 <br>
 
@@ -34,23 +35,26 @@ For this example you would be able to refer to the matched groups as follows:
 
 Generates a regex pattern, that matches everything inside pairs of brackets, including other nested brackets.<br>
 **Params:**
-- <code>bracket1: *str* = "("</code> the opening bracket
-- <code>bracket2: *str* = ")"</code> the closing bracket
-- <code>is_group: *bool* = False</code> whether to make the bracket content a group or not
-- <code>strip_spaces: *bool* = False</code> whether to strip spaces from the bracket content or not
-- <code>ignore_in_strings: *bool* = True</code> whether to ignore the closing bracket if it inside quotes (*strings*) or not
+-   <code>bracket1: *str* = "("</code> the opening bracket
+-   <code>bracket2: *str* = ")"</code> the closing bracket
+-   <code>is_group: *bool* = False</code> whether to make the bracket content a group or not
+-   <code>strip_spaces: *bool* = False</code> whether to strip spaces from the bracket content or not
+-   <code>ignore_in_strings: *bool* = True</code> whether to ignore the closing bracket if it inside quotes (*strings*) or not
 
 **Returns:** the generated regex pattern (***Attention:** Requires non-standard library* `regex`*, not standard library* `re`*!*)
 
 *Example:*
 
 Matching the default brackets `()`, including the brackets:
+
 ```python
 pattern = Regex.brackets()
 text = "This (is a test) with (nested (brackets))."
 matches = regex.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "(is a test)",
@@ -60,12 +64,15 @@ Here, `matches` would be:
 ```
 
 Matching custom brackets `[]` and treating the content as a group:
+
 ```python
 pattern = Regex.brackets(bracket1="[", bracket2="]", is_group=True)
 text = "List items [item1] and [item2 [nested item]]."
 matches = regex.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "item1",
@@ -75,12 +82,15 @@ Here, `matches` would be:
 ```
 
 Matching brackets while ignoring closing brackets inside strings:
+
 ```python
 pattern = Regex.brackets(ignore_in_strings=False)
 text = 'func(param = "f(x)")'
 matches = regex.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "(param = \"f(x)\")"
@@ -88,12 +98,15 @@ Here, `matches` would be:
 ```
 
 Matching brackets without stripping spaces of the content:
+
 ```python
 pattern = Regex.brackets(strip_spaces=False)
 text = "Text with ( spaced content ) and (regular content)."
 matches = regex.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "( spaced content )",
@@ -114,6 +127,7 @@ Generates a regex pattern that matches the given pattern only when it is not fou
 *Example:*
 
 Matching numbers that are not inside strings:
+
 ```python
 import re
 
@@ -121,13 +135,16 @@ pattern = Regex.outside_strings(r"\d+")
 text = 'Number 123 and "string 456" and 789'
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "123",
     "789"
 ]
 ```
+
 The number `456` is not matched because it's inside a string.
 
 <br>
@@ -136,9 +153,9 @@ The number `456` is not matched because it's inside a string.
 
 Generates a regex pattern that matches everything except a specified pattern, unless the pattern is found inside a string (`'…'` *or* `"…"`).<br>
 **Params:**
-- <code>disallowed_pattern: *str*</code> the pattern that should not be matched
-- <code>ignore_pattern: *str* = ""</code> a pattern that is always ignored (*useful for exceptions*)
-- <code>is_group: *bool* = False</code> whether to make the matched content a group or not
+-   <code>disallowed_pattern: *str*</code> the pattern that should not be matched
+-   <code>ignore_pattern: *str* = ""</code> a pattern that is always ignored (*useful for exceptions*)
+-   <code>is_group: *bool* = False</code> whether to make the matched content a group or not
 
 **Returns:** the generated regex pattern
 
@@ -147,6 +164,7 @@ Generates a regex pattern that matches everything except a specified pattern, un
 *Example:*
 
 Matching everything until the disallowed pattern `>` is hit:
+
 ```python
 import re
 
@@ -154,7 +172,9 @@ pattern = Regex.all_except(">")
 text = "Hello > World"
 matches = re.match(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "Hello "
@@ -162,6 +182,7 @@ Here, `matches` would be:
 ```
 
 Using the `ignore_pattern` parameter to allow a certain pattern, even though it contains the disallowed pattern:
+
 ```python
 import re
 
@@ -169,7 +190,9 @@ pattern = Regex.all_except(">", "->")
 text = "Arrow -> and greater > sign"
 match = re.match(pattern, text)
 ```
+
 Here, the `->` arrow is allowed even though it contains `>`, so `matches` would be:
+
 ```python
 [
     "Arrow -> and greater "
@@ -193,6 +216,7 @@ The `func_call()` pattern returns two groups:
 *Example:*
 
 Matching any function call:
+
 ```python
 import regex
 
@@ -200,7 +224,9 @@ pattern = Regex.func_call()
 text = "Call print('hello') and input('prompt')"
 matches = regex.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("print", "'hello'"),
@@ -209,6 +235,7 @@ Here, `matches` would be:
 ```
 
 Matching a specific function:
+
 ```python
 import regex
 
@@ -216,7 +243,9 @@ pattern = Regex.func_call("print")
 text = "Call print('hello') and input('prompt') and print('world')"
 matches = regex.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("print", "'hello'"),
@@ -230,30 +259,31 @@ Here, `matches` would be:
 
 Generates a regex pattern that matches RGBA color values inside a string.<br>
 **Params:**
-- <code>fix_sep: *str* = ","</code> the separator between color values (*if empty, any non-alphanumeric char can be used*)
-- <code>allow_alpha: *bool* = True</code> whether to allow the alpha (*opacity*) channel or not
+-   <code>fix_sep: *str* = ","</code> the separator between color values (*if empty, any non-alphanumeric char can be used*)
+-   <code>allow_alpha: *bool* = True</code> whether to allow the alpha (*opacity*) channel or not
 
 **Returns:** the generated regex pattern
 
 #### Usage:
 
 **The RGBA color can be in the formats (*for*** `fix_sep = ','`**):**
-- `rgba(r, g, b)`
-- `rgba(r, g, b, a)` (*if* `allow_alpha=True`)
-- `(r, g, b)`
-- `(r, g, b, a)` (*if* `allow_alpha=True`)
-- `r, g, b`
-- `r, g, b, a` (*if* `allow_alpha=True`)
+-   `rgba(r, g, b)`
+-   `rgba(r, g, b, a)` (*if* `allow_alpha=True`)
+-   `(r, g, b)`
+-   `(r, g, b, a)` (*if* `allow_alpha=True`)
+-   `r, g, b`
+-   `r, g, b, a` (*if* `allow_alpha=True`)
 
 **Valid ranges:**
-- `r` 0-255 (*int: red*)
-- `g` 0-255 (*int: green*)
-- `b` 0-255 (*int: blue*)
-- `a` 0.0-1.0 (*float: opacity*)
+-   `r` 0-255 (*int: red*)
+-   `g` 0-255 (*int: green*)
+-   `b` 0-255 (*int: blue*)
+-   `a` 0.0-1.0 (*float: opacity*)
 
 *Example:*
 
 Matching RGBA colors with default separator:
+
 ```python
 import re
 
@@ -261,7 +291,9 @@ pattern = Regex.rgba_str()
 text = "Color rgba(255, 128, 0) and (100, 200, 50, 0.5)"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("255", "128", "0", ""),
@@ -270,6 +302,7 @@ Here, `matches` would be:
 ```
 
 Matching RGB colors without alpha channel:
+
 ```python
 import re
 
@@ -277,7 +310,9 @@ pattern = Regex.rgba_str(allow_alpha=False)
 text = "Color with rgb(255, 128, 0, 0.5) and without opacity rgb(255, 0, 0)"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("255", "128", "0"),
@@ -286,6 +321,7 @@ Here, `matches` would be:
 ```
 
 Using a custom separator:
+
 ```python
 import re
 
@@ -293,7 +329,9 @@ pattern = Regex.rgba_str(fix_sep="|")
 text = "Color 255|128|0"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("255", "128", "0", "")
@@ -306,30 +344,31 @@ Here, `matches` would be:
 
 Generates a regex pattern that matches HSLA color values inside a string.<br>
 **Params:**
-- <code>fix_sep: *str* = ","</code> the separator between color values (*if empty, any non-alphanumeric char can be used*)
-- <code>allow_alpha: *bool* = True</code> whether to allow the alpha (*opacity*) channel or not
+-   <code>fix_sep: *str* = ","</code> the separator between color values (*if empty, any non-alphanumeric char can be used*)
+-   <code>allow_alpha: *bool* = True</code> whether to allow the alpha (*opacity*) channel or not
 
 **Returns:** the generated regex pattern
 
 #### Usage:
 
 **The HSLA color can be in the formats (*for*** `fix_sep = ','`**):**
-- `hsla(h, s, l)`
-- `hsla(h, s, l, a)` (*if* `allow_alpha=True`)
-- `(h, s, l)`
-- `(h, s, l, a)` (*if* `allow_alpha=True`)
-- `h, s, l`
-- `h, s, l, a` (*if* `allow_alpha=True`)
+-   `hsla(h, s, l)`
+-   `hsla(h, s, l, a)` (*if* `allow_alpha=True`)
+-   `(h, s, l)`
+-   `(h, s, l, a)` (*if* `allow_alpha=True`)
+-   `h, s, l`
+-   `h, s, l, a` (*if* `allow_alpha=True`)
 
 **Valid ranges:**
-- `h` 0-360 (*int: hue, optional trailing degree* `°` *sign*)
-- `s` 0-100 (*int: saturation, optional trailing percent* `%` *sign*)
-- `l` 0-100 (*int: lightness, optional trailing percent* `%` *sign*)
-- `a` 0.0-1.0 (*float: opacity*)
+-   `h` 0-360 (*int: hue, optional trailing degree* `°` *sign*)
+-   `s` 0-100 (*int: saturation, optional trailing percent* `%` *sign*)
+-   `l` 0-100 (*int: lightness, optional trailing percent* `%` *sign*)
+-   `a` 0.0-1.0 (*float: opacity*)
 
 *Example:*
 
 Matching HSLA colors with default separator:
+
 ```python
 import re
 
@@ -337,7 +376,9 @@ pattern = Regex.hsla_str()
 text = "Color hsla(240°, 100%, 50%) and (120, 80, 60, 0.8)"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("240", "100", "50", ""),
@@ -346,6 +387,7 @@ Here, `matches` would be:
 ```
 
 Matching HSL colors without alpha channel:
+
 ```python
 import re
 
@@ -353,7 +395,9 @@ pattern = Regex.hsla_str(allow_alpha=False)
 text = "Color with hsl(240, 100%, 50%, 0.5) and without opacity hsl(360, 100%, 50%)"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("240", "100", "50"),
@@ -362,6 +406,7 @@ Here, `matches` would be:
 ```
 
 Using a custom separator:
+
 ```python
 import re
 
@@ -369,7 +414,9 @@ pattern = Regex.hsla_str(fix_sep=" ")
 text = "Color 240 100% 50%"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     ("240", "100", "50", "")
@@ -387,17 +434,18 @@ Generates a regex pattern that matches hexadecimal color values inside a string.
 #### Usage:
 
 **The HEXA color can be in the formats (*with optional*** `#` **or** `0x` **prefix):**
-- `RGB` (*3-digit short form*)
-- `RGBA` (*4-digit short form, if* `allow_alpha=True`)
-- `RRGGBB` (*6-digit full form*)
-- `RRGGBBAA` (*8-digit full form, if* `allow_alpha=True`)
+-   `RGB` (*3-digit short form*)
+-   `RGBA` (*4-digit short form, if* `allow_alpha=True`)
+-   `RRGGBB` (*6-digit full form*)
+-   `RRGGBBAA` (*8-digit full form, if* `allow_alpha=True`)
 
 **Valid ranges:**
-- Every channel from 0-9 and A-F (*case-insensitive*)
+-   Every channel from 0-9 and A-F (*case-insensitive*)
 
 *Example:*
 
 Matching HEXA colors with alpha channel:
+
 ```python
 import re
 
@@ -405,7 +453,9 @@ pattern = Regex.hexa_str()
 text = "Colors: #FF0000, 0xABCDEF, F00 and FF000080"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "FF0000",
@@ -416,6 +466,7 @@ Here, `matches` would be:
 ```
 
 Matching HEXA colors without alpha channel:
+
 ```python
 import re
 
@@ -423,7 +474,9 @@ pattern = Regex.hexa_str(allow_alpha=False)
 text = "Without #FF0000 #F00 and with opacity #FF000080 #F008"
 matches = re.findall(pattern, text)
 ```
+
 Here, `matches` would be:
+
 ```python
 [
     "FF0000",
@@ -457,10 +510,10 @@ Additionally, the patterns are always compiled using the `regex` library, as it 
 #### Usage:
 
 Flags can be included in the pattern strings using the standard regex syntax:
-- `(?i)` for case-insensitive matching
-- `(?m)` for multi-line matching
-- `(?im)` for both case-insensitive and multi-line matching
-- etc.
+-   `(?i)` for case-insensitive matching
+-   `(?m)` for multi-line matching
+-   `(?im)` for both case-insensitive and multi-line matching
+-   etc.
 
 The defined patterns can be accessed as attributes of the `LazyRegex` instance.
 
